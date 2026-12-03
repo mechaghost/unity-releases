@@ -105,7 +105,7 @@ test("event cards and guides share the feature layout and site navigation", asyn
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${href}$`));
     await expect(page.getByRole("link", { name: "Watch the keynote", exact: true })).toHaveAttribute("href", `https://www.youtube.com/watch?v=${event.keynote}`);
     await expect(page.getByRole("link", { name: "Watch the roadmap session", exact: true })).toHaveAttribute("href", `https://www.youtube.com/watch?v=${event.roadmap}`);
-    const images = page.locator(`main img[src^="/images/${event.slug}/"]`);
+    const images = page.locator("main .release-guide img");
     await expect(images).toHaveCount(3);
     for (const image of await images.all()) {
       await image.scrollIntoViewIfNeeded();

@@ -1,8 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
+// The issue-report fixture adds a newer Editor release for its search tests.
+const latestEditorRelease = process.env.ISSUE_REPORT_SEARCH_ENABLED === "true"
+  ? { version: "6000.3.23f1", date: "2026-08-26" }
+  : { version: "6000.0.2f1", date: "2026-07-15" };
+
 const populated = [
-  { section: "Editor releases", title: "Unity 6000.0.2f1", date: "2026-07-15", destination: ".releases-table tbody tr", match: "6000.0.2f1" },
+  { section: "Editor releases", title: `Unity ${latestEditorRelease.version}`, date: latestEditorRelease.date, destination: ".releases-table tbody tr", match: latestEditorRelease.version },
   { section: "Packages", title: "Input System 1.11.2", date: "2026-07-10", destination: ".dense-table tbody tr", match: "Input System" },
   { section: "Editor tools", title: "Unity Hub 3.14.0", date: "2026-07-24", destination: ".product-update-list > li", match: "Unity Hub 3.14.0" },
   { section: "Product updates", title: "Pagination Product 1.0.1", date: "2026-07-27", destination: ".product-update-list > li", match: "Pagination Product 1.0.1" },

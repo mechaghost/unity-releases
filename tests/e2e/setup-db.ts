@@ -1,5 +1,5 @@
 import { seedIssueReportFixture } from "./issue-report-fixture";
-import { readFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import pg from "pg";
@@ -30,7 +30,12 @@ export async function setupE2eDatabase() {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  setupE2eDatabase().catch((error) => {
+  setupE2eDatabase().then(async () => {
+    // Next keeps cached query results across builds, even when fixtures change.
+    if (process.env.NEXT_DIST_DIR === ".next-e2e") {
+      await rm(join(process.cwd(), ".next-e2e", "cache", "fetch-cache"), { recursive: true, force: true });
+    }
+  }).catch((error) => {
     console.error(error);
     process.exitCode = 1;
   });

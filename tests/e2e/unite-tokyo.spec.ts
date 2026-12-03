@@ -18,7 +18,7 @@ test("Unite Tokyo guide is discoverable and labels tool availability", async ({ 
   await expect(page.getByRole("link", { name: "Watch the roadmap session" })).toHaveAttribute(
     "href", "https://www.youtube.com/watch?v=gJV4fZ7dpQw"
   );
-  const images = page.locator('main img[src^="/images/unite-tokyo-2026/"]');
+  const images = page.locator("main .release-guide img");
   await expect(images).toHaveCount(3);
   for (const image of await images.all()) {
     await image.scrollIntoViewIfNeeded();
