@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { loadIndexedSuccessor } from "@/lib/indexed-unity67";
 import { findReleaseGuide, guideHref, guideNotesHref, guideStatus, RELEASE_GUIDES, SUPPORT_SOURCE } from "@/lib/release-guides";
 import { pageSocialMetadata } from "@/lib/site";
 import { formatGuideDate } from "@/lib/release-guides";
@@ -19,12 +20,13 @@ export default async function ReleaseGuidePage({ params }: Props) {
   const guide = findReleaseGuide((await params).slug);
   if (!guide) notFound();
   const now = new Date();
-  const status = guideStatus(guide, now);
+  const indexedSuccessor = await loadIndexedSuccessor(guide);
+  const status = guideStatus(guide, now, indexedSuccessor);
   return <article className="release-guide">
     <nav className="guide-breadcrumb" aria-label="Breadcrumb"><a href="/whats-new">What’s new</a><span aria-hidden="true"> / </span><span>Unity {guide.version}</span></nav>
     <header className="guide-hero">
       <h1>What’s new in Unity {guide.version}?</h1>
-      <GuideBadges guide={guide} now={now} />
+      <GuideBadges guide={guide} now={now} indexedSuccessor={indexedSuccessor} />
     </header>
     <section aria-label="Features">
       <div className="guide-grid">{guideFeatures(guide).map((feature, index) => <FeatureCard key={feature.id} guide={guide} feature={feature} eager={index < 2} />)}</div>

@@ -25,6 +25,13 @@ VALUES
     'https://unity.com/releases/editor/whats-new/6000.0.2',
     'https://unity.com/releases/editor/whats-new/6000.0.2',
     '{}'::jsonb, 'e2e-v1', 'e2e-release-2'
+  ),
+  (
+    '6000.7.0b11', '6000', '6000.7', 0, 'b', 11, 'beta',
+    '2026-11-26T09:50:51Z',
+    'https://unity.com/releases/editor/beta/6000.7.0b11',
+    'https://unity.com/releases/editor/beta/6000.7.0b11',
+    '{}'::jsonb, 'e2e-v1', 'e2e-release-6.7-beta'
   );
 
 INSERT INTO release_note_items (

@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { loadIndexedSuccessor } from "@/lib/indexed-unity67";
 import { findReleaseGuide, formatGuideDate, guideHref } from "@/lib/release-guides";
 import { featureHref, featureTools, findGuideFeature, relatedFeatures } from "@/lib/release-features";
 import { pageSocialMetadata } from "@/lib/site";
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: Props) {
 export default async function FeaturePage({ params }: Props) {
   const { guide, feature } = await resolveFeature(params);
   const details = feature.details;
+  const indexedSuccessor = await loadIndexedSuccessor(guide);
   const notes = details.notes.length ? details.notes : feature.limitation ? [feature.limitation] : [];
   const tools = featureTools(guide, feature);
   const related = relatedFeatures(guide, feature);
@@ -43,7 +45,7 @@ export default async function FeaturePage({ params }: Props) {
     <header className="guide-hero">
       <h1>{feature.title}</h1>
       <p className="feature-intro">{feature.benefit}</p>
-      <div className="feature-release"><a href={guideHref(guide)}>Unity {guide.version}</a><GuideBadges guide={guide} now={new Date()} /></div>
+      <div className="feature-release"><a href={guideHref(guide)}>Unity {guide.version}</a><GuideBadges guide={guide} now={new Date()} indexedSuccessor={indexedSuccessor} /></div>
       <a className="feature-primary-link btn btn--secondary" href={details.links[0].url}>{details.links[0].label} <span aria-hidden="true">↗</span></a>
     </header>
     <div className="feature-detail-layout">

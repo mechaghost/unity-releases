@@ -20,6 +20,8 @@ Sources checked November 17, 2026. Unity specifies standard support through Octo
 
 An Update is superseded when a later released family in the reviewed catalog exists. If the newest Update has not been reviewed in over 30 days, show Check current support instead of retaining a positive claim. Pages render per request so deadlines do not freeze at build time. Review this catalog whenever a new family launches, even if its full editorial guide is not yet ready; remove stale claims before publishing highlights. Previews remain accessible through Editor Releases.
 
+What’s New features Unity 6.7 using the indexed Editor releases. Once a stable 6.7 build is indexed, the card links to its release notes and Unity 6.6 moves to Past releases. The published Unity 6.7 guide takes over the card when it is ready.
+
 ## Verification
 
 Run npm test and npm run typecheck. Run npm run test:e2e with the local Postgres test database available; the guide suite covers all routes, 404s, selected navigation, keyboard disclosures, 320px overflow, and light/dark accessibility. Review actual desktop and mobile screenshots, including the overview. Check print preview when changing guide layout. The sitemap includes reviewed guide URLs even if the database is unavailable.

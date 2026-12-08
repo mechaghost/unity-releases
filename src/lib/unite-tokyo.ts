@@ -75,18 +75,19 @@ const UNITE_TOKYO_SECTIONS: EventSection[] = [
       {
         slug: "unity-6-7-and-unity-7",
         title: "Unity 6.7 LTS and Unity 7",
-        teaser: "Find both Editor lines, their release notes, and Unity’s upgrade guidance.",
-        status: "6.7 beta · 7.0 alpha",
-        summary: "Unity targets late 2026 for 6.7 LTS and early 2027 for Unity 7. Unity 6.7 is in beta and Unity 7 is in alpha. Unity plans an upgrade similar to a Unity 6 update, with specific breaking changes to check before moving.",
+        teaser: "Find Unity 6.7 beta downloads, release notes, and demos from Unite Tokyo.",
+        status: "At Unite Tokyo · 6.7 beta · 7.0 alpha",
+        summary: "At Unite Tokyo, Unity showed Surface Cache GI in URP, updates to Physics Core 2D, and experimental CoreCLR support for desktop players in the Unity 6.7 beta. Unity was targeting late 2026 for 6.7 LTS and early 2027 for Unity 7. Check Unity’s upgrade guidance for planned breaking changes in 7.0.",
         links: [
           ["Search 6.7 release notes", "/explorer?minorLine=6000.7"],
           ["URP lighting in the Atrio sample", `${UNITE_TOKYO_PATH}/atrio-urp-lighting`],
           ["Physics Core 2D in the Bunny Blitz sample", `${UNITE_TOKYO_PATH}/physics-core-2d-and-bunny-blitz`],
+          ["Experimental desktop CoreCLR", `${UNITE_TOKYO_PATH}/coreclr-upgrade`],
           ["Search 7.0 release notes", "/explorer?minorLine=7000.0"],
-          ["Unity 6.7 beta manual", `${docs}/engine/6000.7/manual`],
-          ["Unity 7 alpha manual", `${docs}/engine/7000.0/manual`],
-          ["Unity 6.7 beta downloads", `${unity}/releases/editor/beta`],
-          ["Unity 7 alpha downloads", `${unity}/releases/editor/alpha`],
+          ["Unity 6.7 manual", `${docs}/engine/6000.7/manual`],
+          ["Unity 7 manual", `${docs}/engine/7000.0/manual`],
+          ["Unity 6.7 beta downloads (6000.7.0b11)", `${unity}/releases/editor/beta/6000.7.0b11`],
+          ["Unity Editor alpha downloads", `${unity}/releases/editor/alpha`],
           ["Unity 7 release page", `${unity}/releases/unity-7`],
           ["Planned Unity 7.0 breaking changes", `${discussions}/planned-breaking-changes-in-unity-7-0/1740094`]
         ]

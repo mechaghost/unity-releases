@@ -129,7 +129,7 @@ export function guideNotesHref(guide: ReleaseGuide) {
   return `/explorer?minorLine=6000.${guide.version.split(".")[1]}`;
 }
 export type GuideStatus = { label: "Supported now" | "Superseded" | "Standard support ended" | "Check current support" | "Upcoming"; detail: string; active: boolean };
-export function guideStatus(guide: ReleaseGuide, now = new Date()): GuideStatus {
+export function guideStatus(guide: ReleaseGuide, now = new Date(), indexedSuccessor?: string): GuideStatus {
   const today = now.toISOString().slice(0, 10);
   if (today < guide.released) return { label: "Upcoming", detail: "This release has not launched yet.", active: false };
   if (guide.kind === "lts" && guide.supportThrough) {
@@ -138,7 +138,7 @@ export function guideStatus(guide: ReleaseGuide, now = new Date()): GuideStatus 
       detail: `Standard support through ${supportMonth(guide.supportThrough)}. Enterprise and Industry support through ${supportMonth(guide.extendedThrough!)}.` };
   }
   const successor = RELEASE_GUIDES.find(g => g.released > guide.released && g.released <= today);
-  if (successor) return { label: "Superseded", active: false, detail: "This Update release has been replaced. Its regular support window has ended." };
+  if (successor || indexedSuccessor) return { label: "Superseded", active: false, detail: "This Update release has been replaced. Its regular support window has ended." };
   if (now.getTime() - Date.parse(guide.reviewed + "T00:00:00Z") > 30 * 86_400_000) {
     return { label: "Check current support", active: false, detail: "Our support check is over 30 days old. Confirm the current release with Unity before choosing it." };
   }
@@ -155,7 +155,7 @@ export function formatGuideDate(day: string): string {
 }
 
 /** Quiet card copy using published support months and the first stable successor. */
-export function guideSupportLines(guide: ReleaseGuide, now = new Date()): string[] {
+export function guideSupportLines(guide: ReleaseGuide, now = new Date(), indexedSuccessor?: string): string[] {
   const today = now.toISOString().slice(0, 10);
   const month = (value: string) => new Intl.DateTimeFormat("en-US", {
     month: "short", year: "numeric", timeZone: "UTC"
@@ -169,12 +169,13 @@ export function guideSupportLines(guide: ReleaseGuide, now = new Date()): string
       `Enterprise / Industry: ${label(guide.extendedThrough)} ${month(guide.extendedThrough)}`
     ];
   }
-  if (guideStatus(guide, now).label === "Check current support") {
-    return [`Support last checked ${formatGuideDate(guide.reviewed)}`];
-  }
   const successor = RELEASE_GUIDES
     .filter(candidate => candidate.released > guide.released && candidate.released <= today)
     .sort((a, b) => a.released.localeCompare(b.released))[0];
-  return [successor ? `Support ended ${month(successor.released.slice(0, 7))}`
-    : "Supported until the next stable version releases"];
+  if (successor) return [`Support ended ${month(successor.released.slice(0, 7))}`];
+  if (indexedSuccessor) return [`Replaced by ${indexedSuccessor}`];
+  if (guideStatus(guide, now).label === "Check current support") {
+    return [`Support last checked ${formatGuideDate(guide.reviewed)}`];
+  }
+  return ["Supported until the next stable version releases"];
 }
