@@ -8,6 +8,17 @@ import { RELEASE_GUIDES } from "../../src/lib/release-guides";
 test("release overview opens each guide and keeps support types separate", async ({ page }, testInfo) => {
   await page.goto("/whats-new");
   await expect(page.getByRole("heading", { level: 1, name: "What’s new in Unity?" })).toBeVisible();
+  const featured = page.locator("#release-guides .guide-grid > article").first();
+  await expect(featured.getByRole("heading", { name: "Unity 6.7", exact: true })).toBeVisible();
+  await expect(featured.getByText("Beta", { exact: true })).toBeVisible();
+  await expect.poll(() => featured.locator("img").evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  await featured.getByRole("link", { name: "Unity 6.7", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "Unity 6.7 LTS and Unity 7", level: 1 })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Search 6.7 release notes" })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
+  await expect(page.getByRole("link", { name: "URP lighting in the Atrio sample" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Physics Core 2D in the Bunny Blitz sample" })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Unity 6.7 beta downloads" })).toBeVisible();
+  await page.goBack();
   await expect(page.locator("#release-guides .guide-card")).toHaveCount(3);
   await expect(page.getByRole("link", { name: "Read the Unity 6.6 guide", exact: true })).toHaveAttribute("href", "/whats-new/unity-6-6");
   await expectGuideCardsNearTop(page);

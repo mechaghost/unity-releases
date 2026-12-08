@@ -12,13 +12,13 @@ export function GuideBadges({ guide, now }: { guide: ReleaseGuide; now: Date }) 
   </div>;
 }
 
-export function GuideCard({ guide, now, eager = false, highPriority }: { guide: ReleaseGuide; now: Date; eager?: boolean; highPriority?: boolean }) {
+export function GuideCard({ guide, now, eager = false }: { guide: ReleaseGuide; now: Date; eager?: boolean }) {
   return <article className="guide-card">
     <a className="guide-release-link" href={guideHref(guide)} aria-label={`Read the Unity ${guide.version} guide`}>
     <h2>Unity {guide.version}{guide.kind === "lts" ? " LTS" : ""}</h2>
     <GuideBadges guide={guide} now={now} />
     <div className="guide-card-support">{guideSupportLines(guide, now).map(line => <span key={line}>{line}</span>)}</div>
-    <CardImage image={guide.highlights[0].image} eager={eager} highPriority={highPriority} />
+    <CardImage image={guide.highlights[0].image} eager={eager} />
     <p className="guide-card-summary">{guide.summary}</p>
     <span className="guide-read" aria-hidden="true">View features →</span>
     </a>
@@ -35,7 +35,7 @@ export function FeatureImage({ image, eager = false, guide }: { image: GuideImag
 }
 
 export function GuideHighlightCard({
-  href, headingId, title, summary, image, beforeTitle, action, children, eager = false, headingLevel = 2
+  href, headingId, title, summary, image, beforeTitle, action, children, eager = false, highPriority, headingLevel = 2
 }: {
   href: string;
   headingId: string;
@@ -46,12 +46,13 @@ export function GuideHighlightCard({
   action: string;
   children: ReactNode;
   eager?: boolean;
+  highPriority?: boolean;
   headingLevel?: 2 | 3;
 }) {
   const Heading = headingLevel === 3 ? "h3" : "h2";
   return <article className="guide-highlight">
     <a className="guide-feature-link" href={href} aria-labelledby={headingId}>
-      {image && <CardImage image={image} eager={eager} />}
+      {image && <CardImage image={image} eager={eager} highPriority={highPriority} />}
       <div className="guide-highlight-copy">
         {beforeTitle}
         <Heading className="guide-feature-title" id={headingId}>{title}</Heading>

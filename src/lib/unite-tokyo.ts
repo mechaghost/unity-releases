@@ -28,17 +28,19 @@ const UNITE_TOKYO_KEYNOTE_IMAGE: GuideImage = {
   source: keynoteRecap
 };
 
+export const UNITE_TOKYO_ATRIO_IMAGE: GuideImage = {
+  src: "/images/unite-tokyo-2026/atrio.webp",
+  alt: "Sunlit courtyard with stone arches and climbing plants in Unity’s Atrio sample",
+  width: 960,
+  height: 640,
+  original: "https://assetstorev1-prd-cdn.unity3d.com/key-image/a126be60-befa-4f24-9602-f53c4d08cf92.jpg?v=1",
+  source: atrioSample
+};
+
 const UNITE_TOKYO_GRAPHICS_DEMOS: EventDemo[] = [
   {
     topicSlug: "atrio-urp-lighting",
-    image: {
-      src: "/images/unite-tokyo-2026/atrio.webp",
-      alt: "Sunlit courtyard with stone arches and climbing plants in Unity’s Atrio sample",
-      width: 960,
-      height: 640,
-      original: "https://assetstorev1-prd-cdn.unity3d.com/key-image/a126be60-befa-4f24-9602-f53c4d08cf92.jpg?v=1",
-      source: atrioSample
-    },
+    image: UNITE_TOKYO_ATRIO_IMAGE,
     video: ["Watch the Atrio lighting demo", "https://www.youtube.com/watch?v=QfXsGwrBgVg"],
     credit: "Atrio on the Asset Store"
   },
@@ -78,6 +80,8 @@ const UNITE_TOKYO_SECTIONS: EventSection[] = [
         summary: "Unity targets late 2026 for 6.7 LTS and early 2027 for Unity 7. Unity 6.7 is in beta and Unity 7 is in alpha. Unity plans an upgrade similar to a Unity 6 update, with specific breaking changes to check before moving.",
         links: [
           ["Search 6.7 release notes", "/explorer?minorLine=6000.7"],
+          ["URP lighting in the Atrio sample", `${UNITE_TOKYO_PATH}/atrio-urp-lighting`],
+          ["Physics Core 2D in the Bunny Blitz sample", `${UNITE_TOKYO_PATH}/physics-core-2d-and-bunny-blitz`],
           ["Search 7.0 release notes", "/explorer?minorLine=7000.0"],
           ["Unity 6.7 beta manual", `${docs}/engine/6000.7/manual`],
           ["Unity 7 alpha manual", `${docs}/engine/7000.0/manual`],
