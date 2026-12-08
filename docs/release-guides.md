@@ -20,7 +20,7 @@ Sources checked November 17, 2026. Unity specifies standard support through Octo
 
 An Update is superseded when a later released family in the reviewed catalog exists. If the newest Update has not been reviewed in over 30 days, show Check current support instead of retaining a positive claim. Pages render per request so deadlines do not freeze at build time. Review this catalog whenever a new family launches, even if its full editorial guide is not yet ready; remove stale claims before publishing highlights. Previews remain accessible through Editor Releases.
 
-What’s New features Unity 6.7 using the indexed Editor releases. Once a stable 6.7 build is indexed, the card links to its release notes and Unity 6.6 moves to Past releases. The published Unity 6.7 guide takes over the card when it is ready.
+What’s New features Unity 6.7 using the indexed Editor releases. The guide at `/whats-new/unity-6-7` collects the preview features and sample projects. Once a stable 6.7 build is indexed, the guide links directly to its release notes and Unity 6.6 moves to Past releases. The published launch guide takes over the same URL when it is ready.
 
 ## Verification
 

@@ -19,6 +19,8 @@ export type ReleaseGuide = {
   highlights: GuideHighlight[];
 };
 export const SUPPORT_SOURCE = "https://unity.com/releases/unity-6/support";
+export const UNITY_67_GUIDE_SLUG = "unity-6-7";
+export const UNITY_67_GUIDE_PATH = `/whats-new/${UNITY_67_GUIDE_SLUG}`;
 export const RELEASE_GUIDES_REVIEWED = "2026-11-17";
 const highlight = (category: string, title: string, benefit: string, limitation?: string): HighlightCopy =>
   ({ category, title, benefit, limitation });

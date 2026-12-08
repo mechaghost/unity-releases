@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, expect, test, vi } from "vitest";
 import WhatsNewPage from "../../src/app/whats-new/page";
 import PastReleasesPage from "../../src/app/whats-new/past-releases/page";
+import { Unity67Preview } from "../../src/app/whats-new/Unity67Preview";
 import { getTrackedVersionLines } from "../../src/lib/db/repositories";
 import { RELEASE_GUIDES, type ReleaseGuide } from "../../src/lib/release-guides";
 
@@ -35,17 +36,22 @@ test("features a beta until an indexed final build is available", async () => {
   const card = (await renderOverview()).first();
   expect(card.find("h2").text()).toBe("Unity 6.7");
   expect(card.find("a").attr("aria-label")).toBe("Explore the Unity 6.7 beta");
+  expect(card.find("a").attr("href")).toBe("/whats-new/unity-6-7");
   expect(card.find(".guide-badge").text()).toBe("Beta");
 });
 
-test("links to stable release notes as soon as an indexed final build is available", async () => {
+test("keeps the guide featured and links to stable notes after a final build is indexed", async () => {
   trackedLines.mockResolvedValue([{ minorLine: "6000.7", latestVersion: "6000.7.0f1", stream: "LTS", releaseCount: 2 }]);
   const cards = await renderOverview();
   const card = cards.first();
   expect(card.find("h2").text()).toBe("Unity 6.7 LTS");
-  expect(card.find("a").attr("href")).toBe("/releases/6000.7.0f1");
+  expect(card.find("a").attr("href")).toBe("/whats-new/unity-6-7");
   expect(card.find(".guide-badge").text()).toBe("Stable release");
   expect(cards.find('a[href="/whats-new/unity-6-6"]')).toHaveLength(0);
+
+  const preview = load(renderToStaticMarkup(await Unity67Preview()));
+  expect(preview('a[href="/releases/6000.7.0f1"]').text()).toBe("Release notes");
+  expect(preview(".guide-badges").first().text()).toContain("Long-term support");
 
   const $ = load(renderToStaticMarkup(await PastReleasesPage()));
   const superseded = $('a[href="/whats-new/unity-6-6"]');
@@ -58,7 +64,7 @@ test("gives the published Unity 6.7 guide priority over the indexed release", as
   try {
     const cards = await renderOverview();
     expect(cards.first().find("a").attr("href")).toBe("/whats-new/unity-6-7");
-    expect(cards.find('a[href="/whats-new/unite-tokyo-2026/unity-6-7-and-unity-7"]')).toHaveLength(0);
+    expect(cards.find('a[href="/whats-new/unity-6-7"]')).toHaveLength(1);
     expect(trackedLines).not.toHaveBeenCalled();
   } finally {
     fixtures.guides.shift();
@@ -69,7 +75,7 @@ test("keeps a stage-neutral overview when the indexed release is unavailable", a
   vi.spyOn(console, "error").mockImplementation(() => {});
   trackedLines.mockRejectedValue(new Error("Offline"));
   const card = (await renderOverview()).first();
-  expect(card.find("a").attr("aria-label")).toBe("View the Unity 6.7 overview");
+  expect(card.find("a").attr("aria-label")).toBe("View what’s new in Unity 6.7");
   expect(card.find(".guide-badge")).toHaveLength(0);
 });
 
@@ -79,6 +85,6 @@ test.each([
 ])("keeps a stage-neutral overview with $status", async ({ lines }) => {
   trackedLines.mockResolvedValue(lines);
   const card = (await renderOverview()).first();
-  expect(card.find("a").attr("aria-label")).toBe("View the Unity 6.7 overview");
+  expect(card.find("a").attr("aria-label")).toBe("View what’s new in Unity 6.7");
   expect(card.find(".guide-badge")).toHaveLength(0);
 });

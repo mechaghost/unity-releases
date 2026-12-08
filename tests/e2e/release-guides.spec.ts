@@ -20,13 +20,8 @@ test("release overview opens each guide and keeps support types separate", async
   const preview = featured.getByRole("link", { name: "Explore the Unity 6.7 beta", exact: true });
   await preview.focus();
   await page.keyboard.press("Enter");
-  await expect(page.getByRole("heading", { name: "Unity 6.7 LTS and Unity 7", level: 1 })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Search 6.7 release notes" })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
-  await expect(page.getByRole("link", { name: "URP lighting in the Atrio sample" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Physics Core 2D in the Bunny Blitz sample" })).toBeVisible();
-  await expect(page.getByRole("link", { name: "Experimental desktop CoreCLR" })).toHaveAttribute("href", "/whats-new/unite-tokyo-2026/coreclr-upgrade");
-  await expect(page.getByRole("link", { name: "Unity 6.7 beta downloads (6000.7.0b11)", exact: true }))
-    .toHaveAttribute("href", "https://unity.com/releases/editor/beta/6000.7.0b11");
+  await expect(page).toHaveURL(/\/whats-new\/unity-6-7$/);
+  await expect(page.getByRole("heading", { name: "What’s new in Unity 6.7?", level: 1 })).toBeVisible();
   await page.goBack();
   await expect(page.locator("#release-guides .guide-card")).toHaveCount(4);
   await expect(page.getByRole("link", { name: "Read the Unity 6.6 guide", exact: true })).toHaveAttribute("href", "/whats-new/unity-6-6");
@@ -73,6 +68,35 @@ test("release overview opens each guide and keeps support types separate", async
   }
   await page.evaluate(() => window.scrollTo(0, 0));
   await page.screenshot({ path: testInfo.outputPath("overview.png"), fullPage: true });
+});
+
+test("Unity 6.7 covers sample projects and engine changes with working release actions", async ({ page, request }, testInfo) => {
+  const path = "/whats-new/unity-6-7";
+  if (testInfo.project.name.startsWith("mobile")) await page.setViewportSize({ width: 320, height: 850 });
+  await page.goto(path);
+  await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
+  await expect(page.getByRole("link", { name: "Download the beta", exact: true }))
+    .toHaveAttribute("href", "https://unity.com/releases/editor/beta/6000.7.0b11");
+  await expect(page.getByRole("link", { name: "Release notes", exact: true })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
+  const samples = page.getByRole("region", { name: "Sample projects" });
+  await expect(samples.getByRole("article")).toHaveCount(2);
+  for (const name of ["Atrio", "Bunny Blitz Physics"]) {
+    await expect(samples.getByRole("link", { name: `Get ${name}`, exact: true })).toBeVisible();
+    await expect(samples.getByRole("link", { name: `${name} walkthrough`, exact: true })).toBeVisible();
+  }
+  for (const image of await samples.locator("img").all()) await image.evaluate((element: HTMLImageElement) => element.decode());
+  const features = page.getByRole("region", { name: "More changes in 6.7" });
+  await expect(features.getByRole("article")).toHaveCount(4);
+  await expect(features.getByText("Experimental", { exact: true })).toHaveCount(2);
+  for (const theme of ["light", "dark"]) {
+    await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
+    await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect((await new AxeBuilder({ page }).include("main").withTags(["wcag2a", "wcag2aa", "wcag21aa"]).analyze()).violations).toEqual([]);
+    await page.screenshot({ path: testInfo.outputPath(`unity-6-7-${theme}.png`) });
+  }
+  const sitemap = await request.get("/sitemap.xml");
+  expect((await sitemap.text()).match(/\/whats-new\/unity-6-7<\/loc>/g)).toHaveLength(1);
 });
 
 test("guide details work by keyboard and the layout fits small screens in both themes", async ({ page }) => {

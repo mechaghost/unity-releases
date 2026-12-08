@@ -1,4 +1,4 @@
-import type { GuideImage } from "./release-guides";
+import { UNITY_67_GUIDE_PATH, type GuideImage } from "./release-guides";
 import type { EventDemo, EventLink, EventSection, UniteEvent } from "./unite-events";
 import { UNITE_TOKYO_PATH } from "./unite-event-paths";
 
@@ -37,6 +37,15 @@ export const UNITE_TOKYO_ATRIO_IMAGE: GuideImage = {
   source: atrioSample
 };
 
+export const UNITE_TOKYO_BUNNY_BLITZ_IMAGE: GuideImage = {
+  src: "/images/unite-tokyo-2026/bunny-blitz.webp",
+  alt: "The Bunny Blitz Physics rabbit holds a lit bomb in a stylized stone chamber",
+  width: 960,
+  height: 640,
+  original: "https://assetstorev1-prd-cdn.unity3d.com/key-image/3842ba2a-3496-411e-81c8-87b48dad5a10.jpg?v=1",
+  source: bunnyBlitzSample
+};
+
 const UNITE_TOKYO_GRAPHICS_DEMOS: EventDemo[] = [
   {
     topicSlug: "atrio-urp-lighting",
@@ -46,14 +55,7 @@ const UNITE_TOKYO_GRAPHICS_DEMOS: EventDemo[] = [
   },
   {
     topicSlug: "physics-core-2d-and-bunny-blitz",
-    image: {
-      src: "/images/unite-tokyo-2026/bunny-blitz.webp",
-      alt: "The Bunny Blitz Physics rabbit holds a lit bomb in a stylized stone chamber",
-      width: 960,
-      height: 640,
-      original: "https://assetstorev1-prd-cdn.unity3d.com/key-image/3842ba2a-3496-411e-81c8-87b48dad5a10.jpg?v=1",
-      source: bunnyBlitzSample
-    },
+    image: UNITE_TOKYO_BUNNY_BLITZ_IMAGE,
     video: ["Watch Unity’s 2D feature demo", "https://www.youtube.com/watch?v=MKs5XZl5G9Y"],
     credit: "Bunny Blitz Physics on the Asset Store"
   }
@@ -79,6 +81,7 @@ const UNITE_TOKYO_SECTIONS: EventSection[] = [
         status: "At Unite Tokyo · 6.7 beta · 7.0 alpha",
         summary: "At Unite Tokyo, Unity showed Surface Cache GI in URP, updates to Physics Core 2D, and experimental CoreCLR support for desktop players in the Unity 6.7 beta. Unity was targeting late 2026 for 6.7 LTS and early 2027 for Unity 7. Check Unity’s upgrade guidance for planned breaking changes in 7.0.",
         links: [
+          ["What’s new in Unity 6.7", UNITY_67_GUIDE_PATH],
           ["Search 6.7 release notes", "/explorer?minorLine=6000.7"],
           ["URP lighting in the Atrio sample", `${UNITE_TOKYO_PATH}/atrio-urp-lighting`],
           ["Physics Core 2D in the Bunny Blitz sample", `${UNITE_TOKYO_PATH}/physics-core-2d-and-bunny-blitz`],

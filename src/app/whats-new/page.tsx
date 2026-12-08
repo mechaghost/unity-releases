@@ -1,9 +1,9 @@
 import { LocalUpdatedTime } from "../_components/LocalUpdatedTime";
 import { indexedSuccessor, loadIndexedUnity67 } from "@/lib/indexed-unity67";
 import { lastDataUpdate } from "@/lib/last-data-update";
-import { RELEASE_GUIDES, RELEASE_GUIDES_REVIEWED, formatGuideDate, guideStatus } from "@/lib/release-guides";
+import { RELEASE_GUIDES, RELEASE_GUIDES_REVIEWED, UNITY_67_GUIDE_PATH, UNITY_67_GUIDE_SLUG, formatGuideDate, guideStatus } from "@/lib/release-guides";
 import { pageSocialMetadata } from "@/lib/site";
-import { UNITY_EVENTS_PATH, UNITE_TOKYO_PATH } from "@/lib/unite-event-paths";
+import { UNITY_EVENTS_PATH } from "@/lib/unite-event-paths";
 import { UNITE_TOKYO_ATRIO_IMAGE } from "@/lib/unite-tokyo";
 import { GuideCard, ReleaseOverviewCard } from "./GuideParts";
 import { ToolingCards } from "./ToolingGuides";
@@ -24,14 +24,13 @@ function Unity67Card({ release }: { release: Awaited<ReturnType<typeof loadIndex
   const stable = release?.stable ? release : null;
   const isBeta = release?.stream === "beta";
   const title = stable?.stream === "LTS" ? "Unity 6.7 LTS" : "Unity 6.7";
-  const href = stable ? `/releases/${encodeURIComponent(stable.latestVersion)}` : `${UNITE_TOKYO_PATH}/unity-6-7-and-unity-7`;
-  const action = stable ? "View release notes" : isBeta ? "Explore the beta" : "View overview";
-  const linkLabel = stable ? `View release notes for ${title}` : isBeta ? "Explore the Unity 6.7 beta" : "View the Unity 6.7 overview";
+  const action = isBeta ? "Explore the beta" : "View features";
+  const linkLabel = isBeta ? "Explore the Unity 6.7 beta" : `View what’s new in ${title}`;
   const summary = stable
-    ? "Changes, fixes, and known issues in the latest Unity 6.7 build."
+    ? "Lighting, 2D physics, and UI Toolkit changes, with release notes and sample projects."
     : "Surface Cache GI in URP, Physics Core 2D improvements, and experimental CoreCLR for desktop players.";
 
-  return <ReleaseOverviewCard title={title} href={href} linkLabel={linkLabel} action={action} summary={summary}
+  return <ReleaseOverviewCard title={title} href={UNITY_67_GUIDE_PATH} linkLabel={linkLabel} action={action} summary={summary}
     image={UNITE_TOKYO_ATRIO_IMAGE} eager highPriority>
     {(stable || isBeta) && <div className="guide-badges">
       <span className="guide-badge guide-badge--quiet">{stable ? "Stable release" : "Beta"}</span>
@@ -44,7 +43,7 @@ function Unity67Card({ release }: { release: Awaited<ReturnType<typeof loadIndex
 export default async function WhatsNewPage() {
   const now = new Date();
   const published = RELEASE_GUIDES.filter(guide => guide.released <= now.toISOString().slice(0, 10));
-  const hasUnity67Guide = published.some(guide => guide.version === "6.7");
+  const hasUnity67Guide = published.some(guide => guide.slug === UNITY_67_GUIDE_SLUG);
   const [updatedAt, unity67] = await Promise.all([lastDataUpdate(), hasUnity67Guide ? null : loadIndexedUnity67()]);
   const current = published.filter(guide => guideStatus(guide, now, indexedSuccessor(guide, unity67)).label !== "Superseded");
   return <div className="release-guide">

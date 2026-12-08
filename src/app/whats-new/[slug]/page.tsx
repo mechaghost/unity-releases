@@ -1,23 +1,28 @@
 import { notFound } from "next/navigation";
 import { loadIndexedSuccessor } from "@/lib/indexed-unity67";
-import { findReleaseGuide, guideHref, guideNotesHref, guideStatus, RELEASE_GUIDES, SUPPORT_SOURCE } from "@/lib/release-guides";
+import { findReleaseGuide, guideHref, guideNotesHref, guideStatus, RELEASE_GUIDES, SUPPORT_SOURCE, UNITY_67_GUIDE_SLUG } from "@/lib/release-guides";
 import { pageSocialMetadata } from "@/lib/site";
 import { formatGuideDate } from "@/lib/release-guides";
 import { ExternalLink } from "../../_components/ExternalLink";
 import { GuideBadges, FeatureCard } from "../GuideParts";
 import { guideFeatures } from "@/lib/release-features";
+import { Unity67Preview, unity67PreviewMetadata } from "../Unity67Preview";
 
 export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ slug: string }> };
 export async function generateMetadata({ params }: Props) {
-  const guide = findReleaseGuide((await params).slug);
+  const { slug } = await params;
+  const guide = findReleaseGuide(slug);
+  if (!guide && slug === UNITY_67_GUIDE_SLUG) return unity67PreviewMetadata;
   if (!guide) return { title: "Guide not found" };
   const title = `What’s new in Unity ${guide.version}${guide.kind === "lts" ? " LTS" : ""}`;
   return { title, description: guide.summary, alternates: { canonical: guideHref(guide) },
     ...pageSocialMetadata({ title, description: guide.summary, path: guideHref(guide) }) };
 }
 export default async function ReleaseGuidePage({ params }: Props) {
-  const guide = findReleaseGuide((await params).slug);
+  const { slug } = await params;
+  const guide = findReleaseGuide(slug);
+  if (!guide && slug === UNITY_67_GUIDE_SLUG) return <Unity67Preview />;
   if (!guide) notFound();
   const now = new Date();
   const indexedSuccessor = await loadIndexedSuccessor(guide);

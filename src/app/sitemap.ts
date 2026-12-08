@@ -1,5 +1,5 @@
 import { TOOLING_GUIDES, TOOLING_REVIEWED } from "@/lib/tooling-guides";
-import { RELEASE_GUIDES, guideHref } from "@/lib/release-guides";
+import { RELEASE_GUIDES, UNITY_67_GUIDE_PATH, UNITY_67_GUIDE_SLUG, guideHref } from "@/lib/release-guides";
 import { featureHref, guideFeatures } from "@/lib/release-features";
 import { ENGINE_FEATURE_AREAS, ENGINE_FEATURES_PATH, engineFeatureHref } from "@/lib/engine-features";
 import type { MetadataRoute } from "next";
@@ -34,6 +34,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticEntries: MetadataRoute.Sitemap = [
     ...TOOLING_GUIDES.map(guide => ({ url: `${origin}/whats-new/${guide.slug}`, lastModified: new Date(TOOLING_REVIEWED), changeFrequency: "weekly" as const, priority: 0.8 })),
     ...RELEASE_GUIDES.map(guide => ({ url: `${origin}${guideHref(guide)}`, lastModified: new Date(guide.reviewed), changeFrequency: "weekly" as const, priority: 0.8 })),
+    ...(!RELEASE_GUIDES.some(guide => guide.slug === UNITY_67_GUIDE_SLUG)
+      ? [{ url: `${origin}${UNITY_67_GUIDE_PATH}`, changeFrequency: "weekly" as const, priority: 0.8 }]
+      : []),
     ...RELEASE_GUIDES.flatMap(guide => guideFeatures(guide).map(feature => ({ url: `${origin}${featureHref(guide, feature)}`, lastModified: new Date(guide.reviewed), changeFrequency: "monthly" as const, priority: 0.7 }))),
     { url: `${origin}/`, changeFrequency: "daily", priority: 1.0 },
     { url: `${origin}${UNITY_EVENTS_PATH}`, changeFrequency: "monthly", priority: 0.8 },
