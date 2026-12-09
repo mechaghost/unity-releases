@@ -198,7 +198,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     notes: ["Platform-specific partner upscalers such as NVIDIA DLSS and PlayStation PSSR require compatible hardware, platform SDK access, and their corresponding packages."],
     links: [
       { label: "URP Asset Quality settings", url: `${UNITY_67_MANUAL}/render-pipelines/universal-render-pipeline/urp-reference/universalrp-asset#quality` },
-      { label: "Introduction to changing resolution scale", url: `${UNITY_67_MANUAL}/cameras/resolution-scale/introduction` },
+      { label: "Changing resolution scale", url: `${UNITY_67_MANUAL}/cameras/resolution-scale/introduction` },
       { label: "Upscaling improvements and framework discussion", url: "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195" }
     ],
     searchTerms: ["Upscaler Priority", "DLSS", "PSSR", "STP"],
@@ -277,7 +277,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
       { label: "MainToolbarCustomElement API", url: "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityeditor/toolbars/maintoolbarcustomelement" },
       { label: "Customizable Main Toolbar 6.7 improvements discussion", url: "https://discussions.unity.com/t/customizable-main-toolbar-unity-6-7-improvements/1733331" }
     ],
-    searchTerms: ["Main Toolbar", "toolbar picker", "MainToolbarCustomElement"]
+    searchTerms: ["Main Toolbar", "toolbar picker", "MainToolbarCustomElement", "UI Toolkit"]
   },
   "6.7-15": {
     slug: "swift-xcode-projects",
