@@ -12,12 +12,12 @@ describe("release guides", () => {
     expect(formatGuideDate("2026-09-01")).toBe("Sep 1, 2026");
     expect(formatGuideDate("2026-10-24")).toBe("Oct 24, 2026");
   });
-  test("all seven released Unity 6 families have complete sourced guides", () => {
-    expect(RELEASE_GUIDES.map(g => g.version).sort()).toEqual(["6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6"]);
+  test("all eight released Unity 6 families have complete sourced guides", () => {
+    expect(RELEASE_GUIDES.map(g => g.version).sort()).toEqual(["6.0", "6.1", "6.2", "6.3", "6.4", "6.5", "6.6", "6.7"]);
     expect(new Set(RELEASE_GUIDES.map(g => g.slug)).size).toBe(RELEASE_GUIDES.length);
     for (const guide of RELEASE_GUIDES) {
       expect(guide.highlights.length).toBeGreaterThan(0);
-      expect(guide.source).toMatch(/^https:\/\/(unity\.com|discussions\.unity\.com)\//);
+      expect(guide.source).toMatch(/^https:\/\/(unity\.com|discussions\.unity\.com|docs\.unity\.com)\//);
       expect(guide.reviewed >= guide.released).toBe(true);
       expect(findReleaseGuide(guide.slug)).toBe(guide);
       expect(guideHref(guide)).toBe(`/whats-new/${guide.slug}`);
@@ -37,9 +37,9 @@ describe("release guides", () => {
     expect(new Set(features.map(f => f.image.src)).size).toBe(features.length);
     for (const { image } of features) {
       expect(image.alt.length).toBeGreaterThan(10);
-      expect(image.source).toMatch(/^https:\/\/(unity\.com|discussions\.unity\.com|docs\.unity(?:3d)?\.com)\//);
+      expect(image.source).toMatch(/^https:\/\/(unity\.com|discussions\.unity\.com|docs\.unity(?:3d)?\.com|github\.com\/Unity-Technologies)\//);
       expect(image.original).toMatch(/^https:\/\//);
-      expect(image.src).toMatch(/^\/images\/release-guides\/6\.[0-6]-\d+\.webp$/);
+      expect(image.src).toMatch(/^\/images\/release-guides\/6\.[0-7]-\d+\.webp$/);
       const buffer = readFileSync(resolve("public", image.src.slice(1)));
       const metadata = await sharp(buffer).metadata();
       expect(metadata.format).toBe("webp");
@@ -59,7 +59,7 @@ describe("release guides", () => {
     expect(get("6.0").kind).toBe("lts");
   });
   test("an Update cannot claim current support indefinitely without review", () => {
-    const guide = get("6.6");
+    const guide = { ...get("6.6"), released: "2026-12-12", reviewed: "2026-12-12" };
     const lastReviewed = Date.parse(`${guide.reviewed}T00:00:00Z`);
     const fresh = new Date(lastReviewed + 30 * 86_400_000);
     const stale = new Date(lastReviewed + 31 * 86_400_000);
@@ -76,6 +76,10 @@ describe("release guides", () => {
 });
 
 test("support lines separate plans and keep the published LTS months", () => {
+  expect(guideSupportLines(get("6.7"), at("2026-12-09"))).toEqual([
+    "Personal / Pro: supported through Dec 2028",
+    "Enterprise / Industry: supported through Dec 2029"
+  ]);
   expect(guideSupportLines(get("6.3"), at("2026-10-24"))).toEqual([
     "Personal / Pro: supported through Dec 2027",
     "Enterprise / Industry: supported through Dec 2028"
@@ -86,6 +90,7 @@ test("support lines separate plans and keep the published LTS months", () => {
   ]);
 });
 test("update support ends at the first stable successor, not the newest release", () => {
+  expect(guideSupportLines(get("6.6"), at("2026-12-09"))).toEqual(["Support ended Dec 2026"]);
   expect(guideSupportLines(get("6.1"), at("2026-10-24"))).toEqual(["Support ended Aug 2025"]);
   expect(guideSupportLines(get("6.5"), at("2026-08-31"))).toEqual(["Supported until the next stable version releases"]);
   expect(guideSupportLines(get("6.5"), at("2026-09-01"))).toEqual(["Support ended Sep 2026"]);

@@ -2,11 +2,11 @@ import { describe, expect, test } from "vitest";
 import { RELEASE_GUIDES } from "../../src/lib/release-guides";
 import { filterUnity6Features, unity6Features } from "../../src/lib/unity6-features";
 
-const now = new Date("2026-10-24T12:00:00Z");
+const now = new Date("2026-12-09T12:00:00Z");
 describe("Unity 6 feature catalog", () => {
   test("includes all published Unity 6 highlights, including superseded releases", () => {
     const entries = unity6Features(now);
-    expect([...new Set(entries.map(item => item.guide.version))]).toEqual(["6.6", "6.5", "6.4", "6.3", "6.2", "6.1", "6.0"]);
+    expect([...new Set(entries.map(item => item.guide.version))]).toEqual(["6.7", "6.6", "6.5", "6.4", "6.3", "6.2", "6.1", "6.0"]);
     expect(entries.length).toBe(RELEASE_GUIDES.reduce((total, guide) => total + guide.highlights.length, 0));
     expect(new Set(entries.map(item => item.feature.id)).size).toBe(entries.length);
   });

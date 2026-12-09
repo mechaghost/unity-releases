@@ -4,45 +4,25 @@ import { guideHref, guideStatus, guideSupportLines, type GuideImage, type Releas
 import { Chip } from "../_components/Chip";
 import { featureHref, type ReleaseFeature } from "@/lib/release-features";
 
-export function GuideBadges({ guide, now, indexedSuccessor }: { guide: ReleaseGuide; now: Date; indexedSuccessor?: string }) {
-  const status = guideStatus(guide, now, indexedSuccessor);
+export function GuideBadges({ guide, now }: { guide: ReleaseGuide; now: Date }) {
+  const status = guideStatus(guide, now);
   return <div className="guide-badges" aria-label="Release type and support status">
     <span className="guide-badge">{guide.kind === "lts" ? "LTS · Long-term support" : "Update release"}</span>
     <span className={`guide-badge ${status.active ? "guide-badge--active" : "guide-badge--quiet"}`}>{status.label}</span>
   </div>;
 }
 
-export function ReleaseOverviewCard({ title, href, linkLabel, image, summary, action, children, eager, highPriority }: {
-  title: string;
-  href: string;
-  linkLabel: string;
-  image: GuideImage;
-  summary: string;
-  action: string;
-  children?: ReactNode;
-  eager?: boolean;
-  highPriority?: boolean;
-}) {
+export function GuideCard({ guide, now, eager = false, highPriority }: { guide: ReleaseGuide; now: Date; eager?: boolean; highPriority?: boolean }) {
   return <article className="guide-card">
-    <a className="guide-release-link" href={href} aria-label={linkLabel}>
-      <h2>{title}</h2>
-      {children}
-      <CardImage image={image} eager={eager} highPriority={highPriority} />
-      <p className="guide-card-summary">{summary}</p>
-      <span className="guide-read" aria-hidden="true">{action} →</span>
+    <a className="guide-release-link" href={guideHref(guide)} aria-label={`Read the Unity ${guide.version} guide`}>
+    <h2>Unity {guide.version}{guide.kind === "lts" ? " LTS" : ""}</h2>
+    <GuideBadges guide={guide} now={now} />
+    <div className="guide-card-support">{guideSupportLines(guide, now).map(line => <span key={line}>{line}</span>)}</div>
+    <CardImage image={guide.highlights[0].image} eager={eager} highPriority={highPriority} />
+    <p className="guide-card-summary">{guide.summary}</p>
+    <span className="guide-read" aria-hidden="true">View features →</span>
     </a>
   </article>;
-}
-
-export function GuideCard({ guide, now, indexedSuccessor, eager, highPriority }: {
-  guide: ReleaseGuide; now: Date; indexedSuccessor?: string; eager?: boolean; highPriority?: boolean;
-}) {
-  return <ReleaseOverviewCard title={`Unity ${guide.version}${guide.kind === "lts" ? " LTS" : ""}`}
-    href={guideHref(guide)} linkLabel={`Read the Unity ${guide.version} guide`} image={guide.highlights[0].image}
-    summary={guide.summary} action="View features" eager={eager} highPriority={highPriority}>
-    <GuideBadges guide={guide} now={now} indexedSuccessor={indexedSuccessor} />
-    <div className="guide-card-support">{guideSupportLines(guide, now, indexedSuccessor).map(line => <span key={line}>{line}</span>)}</div>
-  </ReleaseOverviewCard>;
 }
 
 export function FeatureImage({ image, eager = false, guide }: { image: GuideImage; eager?: boolean; guide?: ReleaseGuide }) {

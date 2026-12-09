@@ -1,6 +1,6 @@
 # Plain-language release guides
 
-The /whats-new overview and /whats-new/unity-6-x guides explain release families, not individual patches. The existing homepage and technical tools remain available. All seven launched Unity 6 families through 6.6 have reviewed launch summaries.
+The /whats-new overview and /whats-new/unity-6-x guides explain release families, not individual patches. All eight launched Unity 6 families through 6.7 LTS have reviewed launch summaries.
 
 ## Editorial updates
 
@@ -9,18 +9,18 @@ Edit src/lib/release-guides.ts. Keep releases newest first. For each new guide:
 - Verify the official launch announcement, date, support type, and support policy. Do not publish a guide based on a roadmap or beta announcement as a released version.
 - Write as many short, original highlights as the release supports; there is no fixed card count. Cover distinct features with a reader benefit and a relevant image. Link the source announcement containing those claims. Keep total paraphrased source content concise.
 - Distinguish optional services, beta/experimental features, hardware requirements, and separate pricing. Do not imply that a feature appeared here for the first time merely because a launch post mentions it.
-- Review support separately from launch content. Update `RELEASE_GUIDES_REVIEWED` after checking all seven guides. The overview and sitemap use that date.
+- Review support separately from launch content. Update `RELEASE_GUIDES_REVIEWED` after checking the published guides. The overview and sitemap use that date.
 - Do not automatically turn patch notes or AI drafts into published guides. Later patch fixes belong in the existing technical tools.
 
 ## Support rules
 
 LTS and Update describe release type. Supported now, Superseded, and Standard support ended describe maintenance. Never infer support from a recent patch timestamp or label an old Update as currently supported.
 
-Sources checked November 17, 2026. Unity specifies standard support through October 2026 for 6.0 and December 2027 for 6.3, plus one year for Enterprise and Industry. Store the published month. The site considers the deadline past on the first day of the next month in UTC. Extensions depend on the subscription. [Unity 6 support policy](https://unity.com/releases/unity-6/support)
+Sources checked December 9, 2026. Unity specifies standard support through October 2026 for 6.0, December 2027 for 6.3, and December 2028 for the 6.7 LTS lifecycle. Enterprise and Industry plans receive one additional year. Store the published month. The site considers the deadline past on the first day of the next month in UTC. [Unity 6 support policy](https://unity.com/releases/unity-6/support) · [Unity 6.7 LTS lifecycle](https://unity.com/topics/the-path-to-a-single-render-pipeline-in-unity-7)
 
 An Update is superseded when a later released family in the reviewed catalog exists. If the newest Update has not been reviewed in over 30 days, show Check current support instead of retaining a positive claim. Pages render per request so deadlines do not freeze at build time. Review this catalog whenever a new family launches, even if its full editorial guide is not yet ready; remove stale claims before publishing highlights. Previews remain accessible through Editor Releases.
 
-What’s New features Unity 6.7 using the indexed Editor releases. The guide at `/whats-new/unity-6-7` collects the preview features and sample projects. Once a stable 6.7 build is indexed, the guide links directly to its release notes and Unity 6.6 moves to Past releases. The published launch guide takes over the same URL when it is ready.
+Unity 6.7 LTS launched with Editor build `6000.7.0f1` on December 9, 2026. The published launch guide at `/whats-new/unity-6-7` replaced the preview at the same URL. Unity 6.6 moved to Past releases. [New in Unity 6.7](https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67) · [Final build notes](https://unity.com/releases/editor/whats-new/6000.7.0f1)
 
 ## Verification
 
@@ -36,7 +36,7 @@ Keep each visible feature to a benefit-led heading and one sentence. Keep casual
 
 The overview starts with the page title and one chronological release grid. Guides start with a breadcrumb, title, support badges, then feature images. Do not add slogans, category eyebrows, introductory sections, jump buttons, or a support panel ahead of the cards. Keep detailed support explanations below the cards in disclosures. Release cards show small, muted support lines beneath their badges: published LTS months by plan, or support until the next stable release. Past Update cards use the first stable successor’s launch month as the support-end month. Overview images open the guide; individual feature cards open their detail pages. Use specific feature names and one useful sentence, without catchphrases. Browser tests require first cards within 180px on the overview and 260px on guides, including 320px screens.
 
-The current catalog has 63 illustrated features: 17 for 6.6, 12 for 6.5, 5 for 6.4, 8 for 6.3, 7 for 6.2, 6 for 6.1, and 8 for 6.0. These are editorial launch highlights, not an exhaustive list of API changes. Counts follow the available content, not a quota. Megacity illustrates ECS; it is not a new 6.4 demo. Animated source images are presented as stills.
+The current catalog has 73 illustrated features, including 10 for Unity 6.7 LTS. Counts follow the available content. Megacity illustrates ECS in the 6.4 guide. Animated source images are presented as stills.
 
 ## Feature detail pages
 

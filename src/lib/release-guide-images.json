@@ -1,4 +1,84 @@
 {
+  "6.7-0": {
+    "src": "/images/release-guides/6.7-0.webp",
+    "alt": "Sunlit courtyard in Unity’s Atrio sample with stone arches and climbing plants",
+    "width": 960,
+    "height": 640,
+    "original": "https://assetstorev1-prd-cdn.unity3d.com/key-image/a126be60-befa-4f24-9602-f53c4d08cf92.jpg?v=1",
+    "source": "https://discussions.unity.com/t/atrio-is-here-a-new-sample-project-announced-during-unite-tokyo-2026/1742672"
+  },
+  "6.7-1": {
+    "src": "/images/release-guides/6.7-1.webp",
+    "alt": "Bunny Blitz Physics rabbit holding a lit bomb in a stylized stone chamber",
+    "width": 960,
+    "height": 640,
+    "original": "https://assetstorev1-prd-cdn.unity3d.com/key-image/3842ba2a-3496-411e-81c8-87b48dad5a10.jpg?v=1",
+    "source": "https://discussions.unity.com/t/bunny-blitz-2d-physics-core-sample-project-and-walkthrough/1743050"
+  },
+  "6.7-2": {
+    "src": "/images/release-guides/6.7-2.webp",
+    "alt": "UI Toolkit sample showing different gradient styles and a live gradient editor",
+    "width": 1067,
+    "height": 800,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/wn-67-background-gradient.gif",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67#gradient-backgrounds"
+  },
+  "6.7-3": {
+    "src": "/images/release-guides/6.7-3.webp",
+    "alt": "Unity’s Bagel Express sample title screen with English and Japanese text",
+    "width": 370,
+    "height": 800,
+    "original": "https://raw.githubusercontent.com/Unity-Technologies/BagelExpress/master/Docs/title.png",
+    "source": "https://github.com/Unity-Technologies/BagelExpress"
+  },
+  "6.7-4": {
+    "src": "/images/release-guides/6.7-4.webp",
+    "alt": "A custom Shader Graph material changing the pattern of light in a 2D scene",
+    "width": 720,
+    "height": 480,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/light2d-custom-material-after.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/unity2d/2d-urp/2d-index/2d-light-custom-material"
+  },
+  "6.7-5": {
+    "src": "/images/release-guides/6.7-5.webp",
+    "alt": "Unity’s stencil override sample alongside its entry in the URP Package Manager",
+    "width": 1200,
+    "height": 393,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/2/5/1/251ef44c7d087e1f5f71e2b5bcb74b92caa256f6.jpeg",
+    "source": "https://discussions.unity.com/t/graphics-updates-with-the-unity-6-7-beta-release-we-want-to-hear-your-feedback/1737140"
+  },
+  "6.7-6": {
+    "src": "/images/release-guides/6.7-6.webp",
+    "alt": "Graph Toolkit state machine showing state nodes connected by transitions",
+    "width": 1200,
+    "height": 647,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/7/f/1/7f16c92c0bbb33f45d2674277d72b7436ef6a0df.png",
+    "source": "https://discussions.unity.com/t/graph-toolkit-update-in-unity-6-7-beta/1735612/1"
+  },
+  "6.7-7": {
+    "src": "/images/release-guides/6.7-7.webp",
+    "alt": "Unity’s Build Analysis window with a build selected in its sidebar",
+    "width": 1200,
+    "height": 770,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/build-analysis-window.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/building-and-publishing/build-analyze-builds/build-analysis-window-reference"
+  },
+  "6.7-8": {
+    "src": "/images/release-guides/6.7-8.webp",
+    "alt": "Unity Player Settings showing the experimental CoreCLR scripting backend option",
+    "width": 1200,
+    "height": 309,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/scripting-backends-coreclr.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/scripting-backends/coreclr"
+  },
+  "6.7-9": {
+    "src": "/images/release-guides/6.7-9.webp",
+    "alt": "Unity’s Atrio scene with the Neural Texture Compression debug controls open",
+    "width": 617,
+    "height": 347,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/0/2/6/026a4b6bccfc30424d8e53bd9dffd80fea94f4da.jpeg",
+    "source": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548"
+  },
   "6.6-0": {
     "src": "/images/release-guides/6.6-0.webp",
     "alt": "Bunny Blitz scene demonstrating separate lighting layers",

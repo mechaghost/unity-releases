@@ -10,7 +10,176 @@ export type FeatureDetails = {
   packageId?: string;
 };
 
+const UNITY_67_MANUAL = "https://docs.unity.com/en-us/engine/6000.7/manual";
+
 export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
+  "6.7-0": {
+    slug: "surface-cache-gi",
+    technicalName: "Surface Cache Global Illumination",
+    overview: [
+      "Surface Cache GI computes diffuse bounced light as a URP scene runs. This is useful when you move lights or change the geometry during play. Atrio shows how the courtyard lighting responds as the sun moves.",
+      "Atrio also demonstrates glossy screen-space reflections and screen-space ambient occlusion. These are separate URP effects that you can configure independently."
+    ],
+    steps: [
+      "In Project Settings > Graphics, set Default Mesh Buffer Target to Raw and turn off static batching for the project.",
+      "Add the Surface Cache Global Illumination renderer feature to your Universal Renderer. Add the matching Lighting override to a Volume Profile and size the volume to cover the area you want lit."
+    ],
+    notes: ["Requires URP. Surface Cache GI handles indirect diffuse light. Use URP’s screen-space reflections for glossy reflections."],
+    links: [
+      { label: "Set up Surface Cache GI", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/surface-cache-gi/set-up` },
+      { label: "Try Unity’s Atrio sample", url: "https://assetstore.unity.com/packages/3d/environments/atrio-3d-stylized-sample-project-426254" },
+      { label: "URP screen-space reflections", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/reflection-probes/ssr/ssr-introduction` }
+    ],
+    searchTerms: ["Surface Cache GI", "Screen Space Reflections", "URP"],
+    packageId: "com.unity.render-pipelines.universal"
+  },
+  "6.7-1": {
+    slug: "physics-core-2d-components",
+    technicalName: "2D Physics Core components",
+    overview: ["The 2D Physics Core package gives the existing low-level API a GameObject workflow. Use components for a simulated pose, collision shapes, and connections such as hinges. Bunny Blitz Physics demonstrates these in breakable tilemaps and puzzles with many moving objects."],
+    steps: [
+      "Install the 2D Physics Core package. In Add Component > Physics 2D (Core), add Physics Pose to a GameObject and give it a Physics Area shape.",
+      "Connect objects with a Physics Constraint when needed. In Window > Analysis > Profiler, enable the Physics Core 2D module to inspect simulation time and object counts."
+    ],
+    notes: ["Physics Core 2D and Rigidbody 2D run separate simulations. Their bodies interact only within their own system."],
+    links: [
+      { label: "Add 2D Physics Core to a GameObject", url: `${UNITY_67_MANUAL}/unity2d/2d-physics-api/create-objects/physics-object` },
+      { label: "Bunny Blitz Physics walkthrough", url: "https://discussions.unity.com/t/bunny-blitz-2d-physics-core-sample-project-and-walkthrough/1743050" },
+      { label: "Physics Core 2D Profiler", url: `${UNITY_67_MANUAL}/unity2d/2d-physics-api/profiler-module-reference` }
+    ],
+    searchTerms: ["Physics Core 2D", "Physics Pose", "Physics Area"],
+    packageId: "com.unity.2d.physics"
+  },
+  "6.7-2": {
+    slug: "ui-toolkit-scene-animation",
+    technicalName: "UI Toolkit in-scene authoring, keyframes, and USS styling",
+    overview: [
+      "UI Toolkit’s Scene view workflow lets you edit screen-space and world-space UI in the context of your scene. The Animation window can keyframe UI elements and GameObjects together in the same clip.",
+      "For styling, the 6.7 release adds background gradients, box shadows, gap, and z-index in USS."
+    ],
+    steps: [
+      "Set up a Panel Renderer for runtime UI and open the UI Viewport to select and position elements in the scene.",
+      "Create a clip in the Animation window and keyframe properties for the UI elements you want to animate. Use UI Builder’s Background section to try the gradient editor."
+    ],
+    notes: ["CSS Grid and reusable VisualElement components are experimental opt-ins in 6.7. In-scene authoring and keyframed UI animation are supported in this release."],
+    links: [
+      { label: "In-scene UI authoring", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-support-for-runtime-ui/in-scene-ui-authoring` },
+      { label: "Animate UI Toolkit elements", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-support-for-runtime-ui/animate-ui` },
+      { label: "Set UI Toolkit backgrounds", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-uss/properties/uib-styling-ui-backgrounds` }
+    ],
+    searchTerms: ["UI Toolkit", "Panel Renderer", "UI Viewport"]
+  },
+  "6.7-3": {
+    slug: "built-in-localization",
+    technicalName: "Built-in Localization and Smart Strings",
+    overview: ["Unity now includes localization and Smart Strings in the Editor. Use Resource Tables for shared translation keys and localized assets. Smart Strings can handle plural forms and insert changing values such as item counts."],
+    steps: [
+      "Set up locales, then create a Resource Table Collection through Assets > Create > Localization.",
+      "Open Window > Localization > Resource Tables, add the translations, and bind the entry to a UI Toolkit label or reference it from a component or script."
+    ],
+    notes: ["Install Localization 2.0 for Addressables-based loading or Google Sheets, CSV, and XLIFF translation exchange. Unity documents a migration path for projects using the older Localization package."],
+    links: [
+      { label: "Get started with built-in localization", url: `${UNITY_67_MANUAL}/localization/get-started` },
+      { label: "Write Smart Strings", url: `${UNITY_67_MANUAL}/scripting/generate-dynamic-text/smart-strings` },
+      { label: "Unity’s Bagel Express UI sample shown above", url: "https://github.com/Unity-Technologies/BagelExpress" }
+    ],
+    searchTerms: ["Localization", "Resource Tables", "Smart Strings"],
+    packageId: "com.unity.localization"
+  },
+  "6.7-4": {
+    slug: "custom-2d-light-materials",
+    technicalName: "Light2D and Shadow2D Shader Graph materials",
+    overview: ["URP’s Light 2D component now accepts materials for the light and its shadows. Use a light graph to vary the color across the lit area. Use a shadow graph to adjust the direction, length, softness, or opacity of the shadow."],
+    steps: [
+      "Create a URP Light2D Shader Graph, wire its blocks, then create a material from the graph and assign it to the Light 2D component.",
+      "For a custom shadow, set 2D Shadow Geometry to Enhanced in the URP-specific Graphics settings. Create a Shadow2D graph and assign its material in the light’s Shadows section."
+    ],
+    notes: ["Requires the URP 2D renderer. Existing lights keep their built-in shaders until you assign custom materials."],
+    links: [
+      { label: "Create a custom material for a 2D light", url: `${UNITY_67_MANUAL}/unity2d/2d-urp/2d-index/2d-light-custom-material` },
+      { label: "Create a custom material for 2D shadows", url: `${UNITY_67_MANUAL}/unity2d/2d-urp/2d-index/2d-shadows/2d-shadow-custom-material` }
+    ],
+    searchTerms: ["Light2D", "Shadow2D", "Shader Graph"],
+    packageId: "com.unity.render-pipelines.universal"
+  },
+  "6.7-5": {
+    slug: "shader-graph-stencil-overrides",
+    technicalName: "Shader Graph stencil and depth overrides",
+    overview: ["URP Lit and Unlit graphs can control stencil tests and depth settings in the Graph Inspector. Mask a surface or build a portal effect by choosing which draws update or test the stencil buffer."],
+    steps: [
+      "Open a URP Lit or Unlit graph and enable Override Stencil. Configure its comparison and pass operations, then use Override Passes to choose where the settings apply.",
+      "To explore a working example, open the URP package in Package Manager and import Shader Graph Stencil Override Samples."
+    ],
+    notes: ["Enable Shadowmap Stencil on the Universal Renderer asset if you want stencil settings to affect the shadow pass."],
+    links: [
+      { label: "URP Lit Shader Graph reference", url: `${UNITY_67_MANUAL}/materials-and-shaders/built-in/shaders-in-universalrp/prebuilt-shader-graphs-urp/lit` },
+      { label: "URP Unlit Shader Graph reference", url: `${UNITY_67_MANUAL}/materials-and-shaders/built-in/shaders-in-universalrp/prebuilt-shader-graphs-urp/unlit` }
+    ],
+    searchTerms: ["Stencil", "Shader Graph", "Override Depth"],
+    packageId: "com.unity.shadergraph"
+  },
+  "6.7-6": {
+    slug: "graph-toolkit-state-machines",
+    technicalName: "Graph Toolkit state machines",
+    overview: ["Graph Toolkit adds a state-machine graph for building editor tools. States can hold nested graphs, and designers can configure transition conditions in the Graph Inspector. Your game code evaluates those conditions at runtime."],
+    steps: [
+      "Open the Game State Machine sample to see how the graph declares state types and transition conditions.",
+      "Define the state and condition types for your tool, then convert the authoring graph to the format your runtime uses. Wire runtime feedback into the graph if you want to see the active states while testing."
+    ],
+    notes: ["Graph Toolkit provides the authoring framework. The sample includes its own runtime state-machine implementation."],
+    links: [
+      { label: "Implement a state machine", url: `${UNITY_67_MANUAL}/extending-the-editor/gtk-index/implementing-a-state-machine/implement-a-state-machine` },
+      { label: "Game State Machine sample", url: "https://docs.unity3d.com/Packages/com.unity.graphtoolkit-samples@0.6/manual/game-state-machine-landing.html" }
+    ],
+    searchTerms: ["Graph Toolkit", "state machine", "Graph Inspector"]
+  },
+  "6.7-7": {
+    slug: "single-pass-content-builds",
+    technicalName: "Single-pass content directory builds and Build Analysis",
+    overview: ["Unity now builds content directories in one pass and processes assets in isolation to reduce import and loading work. Build Analysis brings Addressables reports into the same window as Player and content build results."],
+    steps: [
+      "Build your content directory or Addressables content, then open Window > Analysis > Build Analysis and choose the build.",
+      "Inspect the build steps in Overview. In Assets, select a resource to see what it references and which assets reference it."
+    ],
+    notes: ["Custom scene-processing code can declare its dependencies through the SceneImportContext overload to participate in incremental builds."],
+    links: [
+      { label: "Build Analysis window reference", url: `${UNITY_67_MANUAL}/building-and-publishing/build-analyze-builds/build-analysis-window-reference` },
+      { label: "Content directories", url: `${UNITY_67_MANUAL}/assets-and-media/assets-managing-runtime/content-directories` },
+      { label: "Build callbacks", url: `${UNITY_67_MANUAL}/building-and-publishing/build-customize-build-pipeline/build-callbacks` }
+    ],
+    searchTerms: ["Content directories", "Build Analysis", "Single-pass import"],
+    packageId: "com.unity.addressables"
+  },
+  "6.7-8": {
+    slug: "experimental-coreclr-desktop",
+    technicalName: "CoreCLR scripting back end for desktop Players",
+    overview: ["Unity 6.7 adds an experimental scripting back end for Windows, macOS, and Linux Player builds. The 6.7 Editor still runs on Mono. Use the desktop Player to check whether your project’s code and plug-ins run on CoreCLR."],
+    steps: [
+      "Install the CoreCLR Build Support module for your desktop target and open Player Settings > Other Settings > Configuration.",
+      "Set Scripting Backend to CoreCLR (Experimental) and make a test Player build. Use Project Auditor’s Migrate to CoreCLR analysis to look for compatibility issues."
+    ],
+    notes: ["Unity labels this back end experimental and recommends it for testing and validation. The 6.7 API and C# surface differs from the planned Unity 7 Editor runtime."],
+    links: [
+      { label: "CoreCLR back end and requirements", url: `${UNITY_67_MANUAL}/programming-environment/scripting-backends/coreclr` },
+      { label: "Analyze a CoreCLR migration", url: `${UNITY_67_MANUAL}/analysis/project-auditor/upgrade-migrate-project/migrate-to-coreclr` }
+    ],
+    searchTerms: ["CoreCLR", "scripting backend", "Project Auditor"]
+  },
+  "6.7-9": {
+    slug: "neural-texture-compression",
+    technicalName: "Neural Texture Compression for URP",
+    overview: ["An experimental option compresses a set of URP material textures together. A small neural network reconstructs the maps when the shader samples them. Texture memory savings and runtime cost depend on the materials and target hardware."],
+    steps: [
+      "Open Unity’s neural-rendering branch of Atrio and follow its README for the supported graphics API and hardware.",
+      "Use the sample’s debug panel to compare conventional textures with neural texture compression in the same scene. Measure both texture memory and GPU time before choosing which materials to convert."
+    ],
+    notes: ["The published Atrio branch includes trained assets for testing. Unity documents this separately from the built-in 6.7 Editor features and labels it experimental."],
+    links: [
+      { label: "Unity’s Neural Texture Compression overview", url: "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548" },
+      { label: "Atrio neural-rendering sample branch", url: "https://github.com/Unity-Technologies/Unity-Atrio-Demo/tree/neural-rendering" }
+    ],
+    searchTerms: ["Neural Texture Compression", "Neural Rendering", "URP"]
+  },
   "6.6-0": {
     "slug": "2d-lighting-layers",
     "technicalName": "2D Rendering Layers",

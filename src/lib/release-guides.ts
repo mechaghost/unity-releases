@@ -16,12 +16,12 @@ export type ReleaseGuide = {
   summary: string;
   audience: string;
   source: string;
+  launchNotes?: string;
   highlights: GuideHighlight[];
 };
 export const SUPPORT_SOURCE = "https://unity.com/releases/unity-6/support";
-export const UNITY_67_GUIDE_SLUG = "unity-6-7";
-export const UNITY_67_GUIDE_PATH = `/whats-new/${UNITY_67_GUIDE_SLUG}`;
-export const RELEASE_GUIDES_REVIEWED = "2026-11-17";
+export const UNITY_67_GUIDE_PATH = "/whats-new/unity-6-7";
+export const RELEASE_GUIDES_REVIEWED = "2026-12-09";
 const highlight = (category: string, title: string, benefit: string, limitation?: string): HighlightCopy =>
   ({ category, title, benefit, limitation });
 const guide = (version: string, kind: ReleaseGuide["kind"], released: string, summary: string, audience: string,
@@ -32,6 +32,23 @@ const guide = (version: string, kind: ReleaseGuide["kind"], released: string, su
   }), supportThrough, extendedThrough });
 
 export const RELEASE_GUIDES: readonly ReleaseGuide[] = [
+  {
+    ...guide("6.7", "lts", "2026-12-09", "Real-time URP lighting, 2D physics components, and built-in localization.",
+    "Teams choosing a long-term editor version and comparing new graphics, UI, and build tools.",
+    "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67", [
+      highlight("Lighting", "Update bounced light in real time", "Surface Cache GI in URP updates indirect light as lights and objects move.", "Requires URP and a project with static batching turned off."),
+      highlight("2D physics", "Build 2D physics scenes from components", "Physics Core 2D adds GameObject components for bodies, collision shapes, and constraints.", "Install the 2D Physics Core package separately."),
+      highlight("Interfaces", "Style and animate game UI", "UI Toolkit adds gradients and spacing controls alongside in-scene authoring and keyframe animation."),
+      highlight("Localization", "Translate text and assets in Unity", "Built-in localization and Smart Strings let you author translations and plural rules in the Editor."),
+      highlight("2D visuals", "Shape the look of 2D lights and shadows", "Shader Graph materials let URP 2D lights cast custom patterns and shadows.", "Requires the URP 2D renderer. Custom shadow materials use Enhanced shadow geometry."),
+      highlight("Materials", "Build stencil effects in Shader Graph", "URP materials can use stencil and depth overrides for masks, portals, and objects behind walls."),
+      highlight("Visual tools", "Author state machines in Graph Toolkit", "Create custom state-machine editors with state nodes, transition conditions, and runtime debugging."),
+      highlight("Builds", "Build local content in one pass", "Content directories build in one pass, and Build Analysis can show Player and Addressables build reports."),
+      highlight("Programming", "Test CoreCLR in desktop builds", "Use the experimental desktop Player to find runtime compatibility issues before adopting CoreCLR.", "Experimental in Unity 6.7. Requires CoreCLR Build Support for a compatible desktop target."),
+      highlight("Graphics", "Try neural texture compression in Atrio", "Compare texture memory and rendering cost when URP reconstructs compressed material textures at runtime.", "Experimental and distributed separately from the Editor.")
+    ], "2028-12", "2029-12"),
+    launchNotes: "https://unity.com/releases/editor/whats-new/6000.7.0f1",
+  },
   guide("6.6", "update", "2026-09-01", "2D lighting, faster testing, and build reports.",
     "Teams looking to shorten everyday development loops and understand what makes their game large or slow to build.",
     "https://discussions.unity.com/t/unity-6-6-is-now-available/1735357", [
@@ -131,7 +148,7 @@ export function guideNotesHref(guide: ReleaseGuide) {
   return `/explorer?minorLine=6000.${guide.version.split(".")[1]}`;
 }
 export type GuideStatus = { label: "Supported now" | "Superseded" | "Standard support ended" | "Check current support" | "Upcoming"; detail: string; active: boolean };
-export function guideStatus(guide: ReleaseGuide, now = new Date(), indexedSuccessor?: string): GuideStatus {
+export function guideStatus(guide: ReleaseGuide, now = new Date()): GuideStatus {
   const today = now.toISOString().slice(0, 10);
   if (today < guide.released) return { label: "Upcoming", detail: "This release has not launched yet.", active: false };
   if (guide.kind === "lts" && guide.supportThrough) {
@@ -140,7 +157,7 @@ export function guideStatus(guide: ReleaseGuide, now = new Date(), indexedSucces
       detail: `Standard support through ${supportMonth(guide.supportThrough)}. Enterprise and Industry support through ${supportMonth(guide.extendedThrough!)}.` };
   }
   const successor = RELEASE_GUIDES.find(g => g.released > guide.released && g.released <= today);
-  if (successor || indexedSuccessor) return { label: "Superseded", active: false, detail: "This Update release has been replaced. Its regular support window has ended." };
+  if (successor) return { label: "Superseded", active: false, detail: "This Update release has been replaced. Its regular support window has ended." };
   if (now.getTime() - Date.parse(guide.reviewed + "T00:00:00Z") > 30 * 86_400_000) {
     return { label: "Check current support", active: false, detail: "Our support check is over 30 days old. Confirm the current release with Unity before choosing it." };
   }
@@ -157,7 +174,7 @@ export function formatGuideDate(day: string): string {
 }
 
 /** Quiet card copy using published support months and the first stable successor. */
-export function guideSupportLines(guide: ReleaseGuide, now = new Date(), indexedSuccessor?: string): string[] {
+export function guideSupportLines(guide: ReleaseGuide, now = new Date()): string[] {
   const today = now.toISOString().slice(0, 10);
   const month = (value: string) => new Intl.DateTimeFormat("en-US", {
     month: "short", year: "numeric", timeZone: "UTC"
@@ -175,7 +192,6 @@ export function guideSupportLines(guide: ReleaseGuide, now = new Date(), indexed
     .filter(candidate => candidate.released > guide.released && candidate.released <= today)
     .sort((a, b) => a.released.localeCompare(b.released))[0];
   if (successor) return [`Support ended ${month(successor.released.slice(0, 7))}`];
-  if (indexedSuccessor) return [`Replaced by ${indexedSuccessor}`];
   if (guideStatus(guide, now).label === "Check current support") {
     return [`Support last checked ${formatGuideDate(guide.reviewed)}`];
   }

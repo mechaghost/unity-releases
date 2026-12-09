@@ -9,25 +9,24 @@ test("release overview opens each guide and keeps support types separate", async
   await page.goto("/whats-new");
   await expect(page.getByRole("heading", { level: 1, name: "What’s new in Unity?" })).toBeVisible();
   const featured = page.locator("#release-guides .guide-card").first();
-  const heading = featured.getByRole("heading", { name: "Unity 6.7", exact: true });
-  const badge = featured.getByText("Beta", { exact: true });
+  const heading = featured.getByRole("heading", { name: "Unity 6.7 LTS", exact: true });
+  const badge = featured.getByText("LTS · Long-term support", { exact: true });
   const image = featured.locator("img");
   await expect(heading).toBeVisible();
   await expect(badge).toBeVisible();
   await image.evaluate((element: HTMLImageElement) => element.decode());
   expect((await heading.boundingBox())!.y).toBeLessThan((await badge.boundingBox())!.y);
   expect((await badge.boundingBox())!.y).toBeLessThan((await image.boundingBox())!.y);
-  const preview = featured.getByRole("link", { name: "Explore the Unity 6.7 beta", exact: true });
-  await preview.focus();
+  const launchGuide = featured.getByRole("link", { name: "Read the Unity 6.7 guide", exact: true });
+  await launchGuide.focus();
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/whats-new\/unity-6-7$/);
   await expect(page.getByRole("heading", { name: "What’s new in Unity 6.7?", level: 1 })).toBeVisible();
   await page.goBack();
-  await expect(page.locator("#release-guides .guide-card")).toHaveCount(4);
-  await expect(page.getByRole("link", { name: "Read the Unity 6.6 guide", exact: true })).toHaveAttribute("href", "/whats-new/unity-6-6");
+  await expect(page.locator("#release-guides .guide-card")).toHaveCount(3);
   await expectGuideCardsNearTop(page);
   await expect(page.locator("#release-guides")).not.toContainText("Superseded");
-  for (const version of ["6.1", "6.2", "6.4", "6.5"]) {
+  for (const version of ["6.1", "6.2", "6.4", "6.5", "6.6"]) {
     await expect(page.getByRole("link", { name: `Read the Unity ${version} guide`, exact: true })).toHaveCount(0);
   }
   for (const guide of RELEASE_GUIDES) {
@@ -53,7 +52,7 @@ test("release overview opens each guide and keeps support types separate", async
     }
     for (const img of await images.all()) {
       await img.scrollIntoViewIfNeeded();
-      await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+      await img.evaluate((element: HTMLImageElement) => element.decode());
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, 0));
@@ -70,24 +69,24 @@ test("release overview opens each guide and keeps support types separate", async
   await page.screenshot({ path: testInfo.outputPath("overview.png"), fullPage: true });
 });
 
-test("Unity 6.7 covers sample projects and engine changes with working release actions", async ({ page, request }, testInfo) => {
+test("Unity 6.7 shows official launch highlights and support details", async ({ page, request }, testInfo) => {
   const path = "/whats-new/unity-6-7";
   if (testInfo.project.name.startsWith("mobile")) await page.setViewportSize({ width: 320, height: 850 });
   await page.goto(path);
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new RegExp(`${path}$`));
-  await expect(page.getByRole("link", { name: "Download the beta", exact: true }))
-    .toHaveAttribute("href", "https://unity.com/releases/editor/beta/6000.7.0b11");
-  await expect(page.getByRole("link", { name: "Release notes", exact: true })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
-  const samples = page.getByRole("region", { name: "Sample projects" });
-  await expect(samples.getByRole("article")).toHaveCount(2);
-  for (const name of ["Atrio", "Bunny Blitz Physics"]) {
-    await expect(samples.getByRole("link", { name: `Get ${name}`, exact: true })).toBeVisible();
-    await expect(samples.getByRole("link", { name: `${name} walkthrough`, exact: true })).toBeVisible();
-  }
-  for (const image of await samples.locator("img").all()) await image.evaluate((element: HTMLImageElement) => element.decode());
-  const features = page.getByRole("region", { name: "More changes in 6.7" });
-  await expect(features.getByRole("article")).toHaveCount(4);
-  await expect(features.getByText("Experimental", { exact: true })).toHaveCount(2);
+  await expect(page.getByRole("link", { name: "Official release overview", exact: true }))
+    .toHaveAttribute("href", "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67");
+  await expect(page.getByRole("link", { name: "Final build notes", exact: true }))
+    .toHaveAttribute("href", "https://unity.com/releases/editor/whats-new/6000.7.0f1");
+  await expect(page.getByRole("link", { name: "Technical notes", exact: true })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
+  const features = page.getByRole("region", { name: "Features" });
+  await expect(features.getByRole("article")).toHaveCount(10);
+  await expect(features.getByText("Preview at launch", { exact: true })).toHaveCount(2);
+  await page.locator(".guide-support summary").click();
+  await expect(page.locator(".guide-support")).toContainText("December 2028");
+  await expect(page.locator(".guide-support")).toContainText("December 2029");
+  await expect(page.locator(".guide-support time").first()).toHaveAttribute("datetime", "2026-12-09");
+  await page.evaluate(() => window.scrollTo(0, 0));
   for (const theme of ["light", "dark"]) {
     await page.evaluate(value => { document.documentElement.dataset.theme = value; }, theme);
     await page.evaluate(() => Promise.all(document.getAnimations().map(animation => animation.finished)));
@@ -186,7 +185,7 @@ test("feature cards open by image or keyboard and details connect to technical t
   await notes.click();
   await expect(page).toHaveURL(/\/explorer\?/);
   await expect(page.locator('input[name="q"]')).toHaveValue(feature.details.searchTerms[0]);
-  await expect(page.locator('select[name="minorLine"]')).toHaveValue("6000.6");
+  await expect(page.locator('select[name="minorLine"]')).toHaveValue("6000.7");
   await page.goto(path);
   await page.setViewportSize({ width: 320, height: 850 });
   for (const theme of ["light", "dark"]) {

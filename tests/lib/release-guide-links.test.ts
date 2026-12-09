@@ -3,7 +3,7 @@ import { editorReleaseGuideLink, packageFeatureLinks } from "../../src/lib/relea
 import { RELEASE_GUIDES, findReleaseGuide } from "../../src/lib/release-guides";
 import { findGuideFeature, guideFeatures } from "../../src/lib/release-features";
 
-const now = new Date("2026-10-24T12:00:00Z");
+const now = new Date("2026-12-09T12:00:00Z");
 
 describe("feature guide links from technical tools", () => {
   test("exact Unity 6 builds link to the matching published family", () => {
@@ -18,6 +18,7 @@ describe("feature guide links from technical tools", () => {
       expect(editorReleaseGuideLink(version, now)).toBeUndefined();
     }
     expect(editorReleaseGuideLink("6000.6.0b1", new Date("2026-08-01T00:00:00Z"))).toBeUndefined();
+    expect(editorReleaseGuideLink("6000.7.0b1", new Date("2026-12-08T12:00:00Z"))).toBeUndefined();
   });
 
   test("package links match exact researched associations and carry only compact navigation data", () => {
