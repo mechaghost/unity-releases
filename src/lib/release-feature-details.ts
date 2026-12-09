@@ -18,19 +18,21 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     technicalName: "Surface Cache Global Illumination",
     overview: [
       "Surface Cache GI computes diffuse bounced light as a URP scene runs. This is useful when you move lights or change the geometry during play. Atrio shows how the courtyard lighting responds as the sun moves.",
-      "Atrio also demonstrates glossy screen-space reflections and screen-space ambient occlusion. These are separate URP effects that you can configure independently."
+      "Atrio also pairs Surface Cache GI with URP’s new Screen Space Reflections (SSR) for glossy surfaces and Ground Truth Ambient Occlusion (GTAO), which is now the default SSAO mode in URP (with legacy SSAO still selectable)."
     ],
     steps: [
       "In Project Settings > Graphics, set Default Mesh Buffer Target to Raw and turn off static batching for the project.",
       "Add the Surface Cache Global Illumination renderer feature to your Universal Renderer. Add the matching Lighting override to a Volume Profile and size the volume to cover the area you want lit."
     ],
-    notes: ["Requires URP. Surface Cache GI handles indirect diffuse light. Use URP’s screen-space reflections for glossy reflections."],
+    notes: ["Requires URP. Surface Cache GI handles indirect diffuse light. Add URP’s Screen Space Reflections and Screen Space Ambient Occlusion renderer features separately if you want glossy reflections and GTAO."],
     links: [
       { label: "Set up Surface Cache GI", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/surface-cache-gi/set-up` },
+      { label: "URP screen-space reflections", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/reflection-probes/ssr/ssr-introduction` },
+      { label: "URP ambient occlusion modes (GTAO)", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/shadows-in-urp/post-processing-ssao/ambient-occlusion-modes` },
       { label: "Try Unity’s Atrio sample", url: "https://assetstore.unity.com/packages/3d/environments/atrio-3d-stylized-sample-project-426254" },
-      { label: "URP screen-space reflections", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/reflection-probes/ssr/ssr-introduction` }
+      { label: "Unity 6.7 graphics updates discussion", url: "https://discussions.unity.com/t/graphics-updates-with-the-unity-6-7-beta-release-we-want-to-hear-your-feedback/1737140" }
     ],
-    searchTerms: ["Surface Cache GI", "Screen Space Reflections", "URP"],
+    searchTerms: ["Surface Cache GI", "Screen Space Reflections", "GTAO", "URP"],
     packageId: "com.unity.render-pipelines.universal"
   },
   "6.7-1": {
@@ -54,20 +56,22 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     slug: "ui-toolkit-scene-animation",
     technicalName: "UI Toolkit in-scene authoring, keyframes, and USS styling",
     overview: [
-      "UI Toolkit’s Scene view workflow lets you edit screen-space and world-space UI in the context of your scene. The Animation window can keyframe UI elements and GameObjects together in the same clip.",
-      "For styling, the 6.7 release adds background gradients, box shadows, gap, and z-index in USS."
+      "UI Toolkit’s Scene view workflow lets you edit screen-space and world-space UI in the context of your scene through the UI Viewport, and Panel Renderer can track screen-space GameObject positions automatically. The Animation window can keyframe UI elements and GameObjects together in the same clip.",
+      "For styling, the 6.7 release adds linear and radial background gradients, gap, and z-index in USS alongside experimental opt-ins for CSS Grid layout and World Space Curved UI."
     ],
     steps: [
-      "Set up a Panel Renderer for runtime UI and open the UI Viewport to select and position elements in the scene.",
-      "Create a clip in the Animation window and keyframe properties for the UI elements you want to animate. Use UI Builder’s Background section to try the gradient editor."
+      "Set up a Panel Renderer for runtime UI, open Edit in UI Viewport to edit elements directly in the Inspector, or enable Track Screen Space Position to follow a GameObject.",
+      "Create a clip in the Animation window to keyframe UI properties, use UI Builder’s Background section for gradients, or opt into Grid Layout and Curved UI under Project Settings > UI Toolkit."
     ],
-    notes: ["CSS Grid and reusable VisualElement components are experimental opt-ins in 6.7. In-scene authoring and keyframed UI animation are supported in this release."],
+    notes: ["CSS Grid, World Space Curved UI, and reusable VisualElement components are experimental opt-ins in 6.7. In-scene authoring, screen-space tracking, and keyframed UI animation are supported in this release."],
     links: [
       { label: "In-scene UI authoring", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-support-for-runtime-ui/in-scene-ui-authoring` },
       { label: "Animate UI Toolkit elements", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-support-for-runtime-ui/animate-ui` },
-      { label: "Set UI Toolkit backgrounds", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-uss/properties/uib-styling-ui-backgrounds` }
+      { label: "Set UI Toolkit backgrounds", url: `${UNITY_67_MANUAL}/uitoolkits/uielements/uie-uss/properties/uib-styling-ui-backgrounds` },
+      { label: "Track screen-space GameObject position", url: "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityengine/uielements/panelrenderer/trackscreenspaceposition" },
+      { label: "State of UI Toolkit in Unity 6.7 discussion", url: "https://discussions.unity.com/t/state-of-ui-toolkit-in-unity-6-7/1736756" }
     ],
-    searchTerms: ["UI Toolkit", "Panel Renderer", "UI Viewport"]
+    searchTerms: ["UI Toolkit", "Panel Renderer", "UI Viewport", "Curved UI"],
   },
   "6.7-3": {
     slug: "built-in-localization",
@@ -123,7 +127,7 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     technicalName: "Graph Toolkit state machines",
     overview: ["Graph Toolkit adds a state-machine graph for building editor tools. States can hold nested graphs, and designers can configure transition conditions in the Graph Inspector. Your game code evaluates those conditions at runtime."],
     steps: [
-      "Open the Game State Machine sample to see how the graph declares state types and transition conditions.",
+      "Install com.unity.graphtoolkit-samples by name in Package Manager, import the State Machine sample, and open it to see how the graph declares state types and transition conditions.",
       "Define the state and condition types for your tool, then convert the authoring graph to the format your runtime uses. Wire runtime feedback into the graph if you want to see the active states while testing."
     ],
     notes: ["Graph Toolkit provides the authoring framework. The sample includes its own runtime state-machine implementation."],
@@ -161,7 +165,8 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     notes: ["Unity labels this back end experimental and recommends it for testing and validation. The 6.7 API and C# surface differs from the planned Unity 7 Editor runtime."],
     links: [
       { label: "CoreCLR back end and requirements", url: `${UNITY_67_MANUAL}/programming-environment/scripting-backends/coreclr` },
-      { label: "Analyze a CoreCLR migration", url: `${UNITY_67_MANUAL}/analysis/project-auditor/upgrade-migrate-project/migrate-to-coreclr` }
+      { label: "Analyze a CoreCLR migration", url: `${UNITY_67_MANUAL}/analysis/project-auditor/upgrade-migrate-project/migrate-to-coreclr` },
+      { label: "Unity Core Standards in 6.6 and 6.7 discussion", url: "https://discussions.unity.com/t/unity-core-standards-what-s-new-in-6-6-and-6-7-and-looking-ahead-to-unity-7/1740002" }
     ],
     searchTerms: ["CoreCLR", "scripting backend", "Project Auditor"]
   },
@@ -170,15 +175,127 @@ export const FEATURE_DETAILS: Record<string, FeatureDetails> = {
     technicalName: "Neural Texture Compression for URP",
     overview: ["An experimental option compresses a set of URP material textures together. A small neural network reconstructs the maps when the shader samples them. Texture memory savings and runtime cost depend on the materials and target hardware."],
     steps: [
-      "Open Unity’s neural-rendering branch of Atrio and follow its README for the supported graphics API and hardware.",
+      "Install com.unity.neural.rendering by package name in Package Manager, or open Unity’s neural-rendering branch of Atrio and follow its README for supported graphics APIs and hardware.",
       "Use the sample’s debug panel to compare conventional textures with neural texture compression in the same scene. Measure both texture memory and GPU time before choosing which materials to convert."
     ],
-    notes: ["The published Atrio branch includes trained assets for testing. Unity documents this separately from the built-in 6.7 Editor features and labels it experimental."],
+    notes: ["The published Atrio branch includes trained assets for testing; the Neural Renderer Trainer window is not yet included at 6.7 launch. Unity documents this separately from built-in Editor features and labels it experimental."],
     links: [
       { label: "Unity’s Neural Texture Compression overview", url: "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548" },
       { label: "Atrio neural-rendering sample branch", url: "https://github.com/Unity-Technologies/Unity-Atrio-Demo/tree/neural-rendering" }
     ],
     searchTerms: ["Neural Texture Compression", "Neural Rendering", "URP"]
+  },
+  "6.7-10": {
+    slug: "upscaler-priority-framework",
+    technicalName: "SRP Core Upscaling Framework and URP Upscaler Priority",
+    overview: [
+      "Unity 6.7 introduces a unified upscaling framework in SRP Core and an Upscaler Priority list in URP Quality settings. Configure your preferred upscalers once—including Unity’s Spatial-Temporal Post-Processing (STP), NVIDIA DLSS Super Resolution, AMD FSR, and PlayStation Spectral Super Resolution (PSSR)—and let URP fall back cleanly across platforms."
+    ],
+    steps: [
+      "Select your active Universal Render Pipeline Asset and expand the Quality section in the Inspector.",
+      "Set Scaling Mode to Upscaling, adjust Render Scale as needed, and use the Upscaler Priority list to add and reorder the upscalers available for your target platforms."
+    ],
+    notes: ["Platform-specific partner upscalers such as NVIDIA DLSS and PlayStation PSSR require compatible hardware, platform SDK access, and their corresponding packages."],
+    links: [
+      { label: "URP Asset Quality settings", url: `${UNITY_67_MANUAL}/render-pipelines/universal-render-pipeline/urp-reference/universalrp-asset#quality` },
+      { label: "Introduction to changing resolution scale", url: `${UNITY_67_MANUAL}/cameras/resolution-scale/introduction` },
+      { label: "Upscaling improvements and framework discussion", url: "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195" }
+    ],
+    searchTerms: ["Upscaler Priority", "DLSS", "PSSR", "STP"],
+    packageId: "com.unity.render-pipelines.universal"
+  },
+  "6.7-11": {
+    slug: "agx-tonemapping-fixed-exposure",
+    technicalName: "AgX Tone Mapping and Fixed Exposure in URP",
+    overview: [
+      "URP adds AgX as a tone mapping mode alongside Neutral and ACES. AgX gradually desaturates intense, saturated highlights so bright lights and emissive surfaces retain detail instead of clipping harshly.",
+      "Unity 6.7 also adds a Fixed Exposure volume override in URP to control scene brightness and prevent blown-out high-intensity HDR lighting."
+    ],
+    steps: [
+      "On a Volume Profile, add a Post-processing > Tonemapping override and set Mode to AgX.",
+      "To use Fixed Exposure, enable Use Exposure under Project Settings > Graphics (Lighting section), then add a Lighting > Exposure override to your Volume Profile."
+    ],
+    notes: ["Requires URP. Switching tone mapping modes changes highlight response and color saturation, so review existing post-processing grades after enabling AgX."],
+    links: [
+      { label: "Tone mapping modes in URP", url: `${UNITY_67_MANUAL}/post-processing-and-full-screen-effects/urp/tonemapping-modes` },
+      { label: "Exposure Volume Override reference", url: `${UNITY_67_MANUAL}/lighting-overview/lighting/exposure-volume-override-reference` },
+      { label: "Unity 6.7 graphics updates discussion", url: "https://discussions.unity.com/t/graphics-updates-with-the-unity-6-7-beta-release-we-want-to-hear-your-feedback/1737140" }
+    ],
+    searchTerms: ["AgX", "Tonemapping", "Fixed Exposure", "URP"],
+    packageId: "com.unity.render-pipelines.universal"
+  },
+  "6.7-12": {
+    slug: "fast-shader-builds-dynamic-branching",
+    technicalName: "Fast Build mode and Dynamic Shader Branching",
+    overview: [
+      "Shader Build Settings now include a Fast Build toggle that converts compatible shader keyword sets into dynamic branches instead of compiling separate shader variants. Turning Fast Build on for development profiles can substantially reduce clean shader compilation time and build size."
+    ],
+    steps: [
+      "Open Project Settings > Graphics (or add Graphics Settings to a specific Build Profile) and expand Shader Build Settings.",
+      "Set Fast Build to On to apply dynamic branching automatically, or customize individual keyword sets under Keyword Declaration Overrides."
+    ],
+    notes: ["Fast Build is off by default and trades some runtime GPU branching cost for faster build iteration. Keep release Build Profiles tuned separately if you want fully specialized shader variants."],
+    links: [
+      { label: "Enable dynamic branching in URP shaders", url: `${UNITY_67_MANUAL}/materials-and-shaders/built-in/shaders-in-universalrp/shader-stripping/dynamic-branching` },
+      { label: "Shader Build Settings reference", url: `${UNITY_67_MANUAL}/unity-editor/editor-settings-reference/comp-manager-group/class-graphics-settings#shader-build-settings` },
+      { label: "Shader Build Settings and fast compilation discussion", url: "https://discussions.unity.com/t/shader-build-settings-and-fast-compilation/1740976" }
+    ],
+    searchTerms: ["Fast Build", "dynamic branching", "Shader Build Settings"]
+  },
+  "6.7-13": {
+    slug: "project-auditor-migration-wizards",
+    technicalName: "Project Auditor Upgrade, URP, and CoreCLR Migration Wizards",
+    overview: [
+      "Project Auditor expands beyond performance checks with three dedicated migration workflows: Upgrade analysis for flagging obsolete APIs when moving to a newer Unity version, a guided Migrate to URP wizard for Built-in Render Pipeline projects, and a Migrate to CoreCLR scan for runtime compatibility."
+    ],
+    steps: [
+      "Open Window > Analysis > Project Auditor (installing the rules package if prompted) and choose Upgrade, Migrate to URP, or Migrate to CoreCLR in the sidebar.",
+      "Run the analysis against your target Unity version or runtime, review flagged code, assets, and settings, and rerun after fixing issues."
+    ],
+    notes: ["Project Auditor helps prepare projects for Unity 6.7 LTS and upcoming Unity 7 changes, including the transition away from the Built-in Render Pipeline and Mono."],
+    links: [
+      { label: "Project upgrades and migrations", url: `${UNITY_67_MANUAL}/analysis/project-auditor/upgrade-migrate-project` },
+      { label: "Migrate from Built-in to URP with Project Auditor", url: `${UNITY_67_MANUAL}/render-pipelines/universal-render-pipeline/introduction/installing-and-configuring-urp/upgrading-from-birp/migrate-birp-to-urp-project-auditor` },
+      { label: "Migrate from Mono to CoreCLR", url: `${UNITY_67_MANUAL}/analysis/project-auditor/upgrade-migrate-project/migrate-to-coreclr` },
+      { label: "Project Auditor upgrade discussion", url: "https://discussions.unity.com/t/project-auditor-helping-you-to-upgrade-your-unity-version/1716833" }
+    ],
+    searchTerms: ["Project Auditor", "Migrate to URP", "Migrate to CoreCLR", "Upgrade"]
+  },
+  "6.7-14": {
+    slug: "customizable-main-toolbar",
+    technicalName: "Customizable Main Toolbar and Toolbar Picker",
+    overview: [
+      "The Unity Editor’s main toolbar now lets you hide built-in controls or pin any Editor menu item—such as Project Settings or Create Empty—directly to the top bar without writing editor scripts. Tool authors can also build custom UI Toolkit controls with the MainToolbarCustomElement API."
+    ],
+    steps: [
+      "Right-click the main toolbar at the top of the Unity Editor and choose Toolbar Elements to show or hide existing controls.",
+      "Right-click again and choose Menu Items to search across Unity’s menus and pin frequently used commands as one-click toolbar buttons."
+    ],
+    notes: ["Custom toolbar layouts stay personal to your Editor workspace while MainToolbarCustomElement lets teams ship shared UI Toolkit controls in packages."],
+    links: [
+      { label: "Find and add controls to the toolbar", url: `${UNITY_67_MANUAL}/unity-editor/editor-navigating-managing/toolbar-lp/toolbar-find-add-controls` },
+      { label: "MainToolbarCustomElement API", url: "https://docs.unity.com/en-us/engine/6000.7/script-reference/unityeditor/toolbars/maintoolbarcustomelement" },
+      { label: "Customizable Main Toolbar 6.7 improvements discussion", url: "https://discussions.unity.com/t/customizable-main-toolbar-unity-6-7-improvements/1733331" }
+    ],
+    searchTerms: ["Main Toolbar", "toolbar picker", "MainToolbarCustomElement"]
+  },
+  "6.7-15": {
+    slug: "swift-xcode-projects",
+    technicalName: "Production-Ready Swift Xcode Project Type for Apple Platforms",
+    overview: [
+      "Unity’s Swift Xcode project type graduates to production-ready in 6.7 for iOS, iPadOS, and tvOS builds, making it easier to integrate Unity games with native Swift code and modern Apple tooling. Expanded public Swift APIs add support for application lifecycle events, universal links, and full-screen video playback."
+    ],
+    steps: [
+      "Open Build Profiles, select your iOS (or iPadOS / tvOS) profile, and open Player Settings > Other Settings > Configuration.",
+      "Set Xcode Project Type to Swift, then review Info.plist path references and any native Objective-C plug-ins before building."
+    ],
+    notes: ["Unity as a Library (embedding Unity inside an existing native iOS app) continues to use the Objective-C Xcode project workflow rather than the Swift project type."],
+    links: [
+      { label: "Listen for Swift lifecycle events", url: `${UNITY_67_MANUAL}/platform-specific/iphone/ios-developing/ios-swift-xcode-project-type/ios-swift-api-reference#listen-for-lifecycle-events` },
+      { label: "Migrate to the Swift Xcode project type", url: `${UNITY_67_MANUAL}/platform-specific/iphone/ios-developing/ios-swift-xcode-project-type/ios-migrate-swift-project-type#update-infoplist-path-references` },
+      { label: "Apple Swift Xcode project type discussion", url: "https://discussions.unity.com/t/apple-swift-xcode-project-type-for-ios-ipados-and-tvos-available-in-unity-6-5/1713471" }
+    ],
+    searchTerms: ["Swift Xcode", "iOS", "Xcode Project Type"]
   },
   "6.6-0": {
     "slug": "2d-lighting-layers",

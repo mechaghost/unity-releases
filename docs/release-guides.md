@@ -36,7 +36,7 @@ Keep each visible feature to a benefit-led heading and one sentence. Keep casual
 
 The overview starts with the page title and one chronological release grid. Guides start with a breadcrumb, title, support badges, then feature images. Do not add slogans, category eyebrows, introductory sections, jump buttons, or a support panel ahead of the cards. Keep detailed support explanations below the cards in disclosures. Release cards show small, muted support lines beneath their badges: published LTS months by plan, or support until the next stable release. Past Update cards use the first stable successor’s launch month as the support-end month. Overview images open the guide; individual feature cards open their detail pages. Use specific feature names and one useful sentence, without catchphrases. Browser tests require first cards within 180px on the overview and 260px on guides, including 320px screens.
 
-The current catalog has 73 illustrated features, including 10 for Unity 6.7 LTS. Counts follow the available content. Megacity illustrates ECS in the 6.4 guide. Animated source images are presented as stills.
+The current catalog has 79 illustrated features, including 16 for Unity 6.7 LTS. Counts follow the available content. Megacity illustrates ECS in the 6.4 guide. Animated source images are presented as stills.
 
 ## Feature detail pages
 

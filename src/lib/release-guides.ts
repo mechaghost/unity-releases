@@ -45,7 +45,13 @@ export const RELEASE_GUIDES: readonly ReleaseGuide[] = [
       highlight("Visual tools", "Author state machines in Graph Toolkit", "Create custom state-machine editors with state nodes, transition conditions, and runtime debugging."),
       highlight("Builds", "Build local content in one pass", "Content directories build in one pass, and Build Analysis can show Player and Addressables build reports."),
       highlight("Programming", "Test CoreCLR in desktop builds", "Use the experimental desktop Player to find runtime compatibility issues before adopting CoreCLR.", "Experimental in Unity 6.7. Requires CoreCLR Build Support for a compatible desktop target."),
-      highlight("Graphics", "Try neural texture compression in Atrio", "Compare texture memory and rendering cost when URP reconstructs compressed material textures at runtime.", "Experimental and distributed separately from the Editor.")
+      highlight("Graphics", "Try neural texture compression in Atrio", "Compare texture memory and rendering cost when URP reconstructs compressed material textures at runtime.", "Experimental and distributed separately from the Editor."),
+      highlight("Graphics", "Prioritize upscalers per platform", "URP’s Upscaler Priority list lets you order NVIDIA DLSS, PlayStation PSSR, FSR, and STP in one place.", "Partner upscalers such as DLSS and PSSR require compatible hardware and platform packages."),
+      highlight("Graphics", "Preserve bright highlights with AgX", "URP adds AgX tone mapping and fixed exposure overrides to prevent harsh color clipping in bright HDR scenes.", "Requires URP. Enable Use Exposure in Graphics settings before adding an Exposure override."),
+      highlight("Builds", "Cut shader build times with Fast Build", "Fast Build mode replaces compatible shader keywords with dynamic branching to compile fewer shader variants.", "Off by default; configure globally in Graphics settings or per Build Profile."),
+      highlight("Project health", "Audit upgrades and pipeline migrations", "Project Auditor adds Upgrade analysis alongside guided Migrate to URP and Migrate to CoreCLR workflows."),
+      highlight("Editor", "Pin tools and menus to the main toolbar", "Right-click the main toolbar to toggle elements or search and pin any Editor menu item without writing code."),
+      highlight("Apple platforms", "Export production-ready Swift Xcode projects", "iOS, iPadOS, and tvOS builds can now generate production-ready Swift Xcode projects with expanded lifecycle APIs.", "Unity as a Library still uses the Objective-C Xcode project workflow.")
     ], "2028-12", "2029-12"),
     launchNotes: "https://unity.com/releases/editor/whats-new/6000.7.0f1",
   },

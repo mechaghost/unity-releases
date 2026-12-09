@@ -79,6 +79,54 @@
     "original": "https://europe1.discourse-cdn.com/unity/original/4X/0/2/6/026a4b6bccfc30424d8e53bd9dffd80fea94f4da.jpeg",
     "source": "https://discussions.unity.com/t/neural-texture-compression-in-unity-6-7/1742548"
   },
+  "6.7-10": {
+    "src": "/images/release-guides/6.7-10.webp",
+    "alt": "URP Quality Inspector showing the Upscaler Priority list with DLSS, STP, FSR2, FSR1, and Bilinear",
+    "width": 607,
+    "height": 325,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/7/4/a/74a7db7145dc2b7c75e40c2d93479984092cb33a.png",
+    "source": "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
+  },
+  "6.7-11": {
+    "src": "/images/release-guides/6.7-11.webp",
+    "alt": "Courtyard night scene in URP rendered with AgX tone mapping preserving bright lantern and moonlight detail",
+    "width": 1200,
+    "height": 685,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/tonemapping-agx.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/post-processing-and-full-screen-effects/urp/tonemapping-modes"
+  },
+  "6.7-12": {
+    "src": "/images/release-guides/6.7-12.webp",
+    "alt": "Unity Graphics Settings showing Fast Build turned on with shader keywords overridden to dynamic branching",
+    "width": 1083,
+    "height": 800,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/a/5/2/a52f4ae943519dd271ed936f76a8c5af04e238b6.jpeg",
+    "source": "https://discussions.unity.com/t/shader-build-settings-and-fast-compilation/1740976"
+  },
+  "6.7-13": {
+    "src": "/images/release-guides/6.7-13.webp",
+    "alt": "Project Auditor window displaying Optimization, Upgrade, Migrate to URP, and Migrate to CoreCLR workflows",
+    "width": 1200,
+    "height": 632,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/project-auditor-summary-view.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/project-auditor/introduction"
+  },
+  "6.7-14": {
+    "src": "/images/release-guides/6.7-14.webp",
+    "alt": "Unity Editor window with the customizable main toolbar above the Scene view",
+    "width": 1200,
+    "height": 718,
+    "original": "https://europe1.discourse-cdn.com/unity/original/4X/e/7/0/e70dbf3656c960734ab9c327e77f87fb6d201ea5.jpeg",
+    "source": "https://discussions.unity.com/t/customizable-main-toolbar-unity-6-7-improvements/1733331"
+  },
+  "6.7-15": {
+    "src": "/images/release-guides/6.7-15.webp",
+    "alt": "Xcode project navigator showing Unity’s Swift MainApp target alongside UnityAPI and UnityFramework",
+    "width": 550,
+    "height": 437,
+    "original": "https://docs.unity.com/api/media?file=/engine/6000.7/media/images/ios-swift-project-structure.png",
+    "source": "https://docs.unity.com/en-us/engine/6000.7/manual/platform-specific/iphone/ios-developing/ios-swift-xcode-project-type/ios-structure-of-swift-xcode-project"
+  },
   "6.6-0": {
     "src": "/images/release-guides/6.6-0.webp",
     "alt": "Bunny Blitz scene demonstrating separate lighting layers",
