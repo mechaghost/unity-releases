@@ -28,9 +28,20 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "3d",
     name: "3D",
     description: "Rendering, lighting, meshes, terrain, and tools for large scenes.",
-    cover: "6.3-6",
-    features: ["6.6-1", "6.6-5", "6.6-8", "6.5-6", "6.5-7", "6.4-4", "6.3-6", "6.2-0", "6.2-1", "6.1-0", "6.1-2", "6.1-4", "6.0-0", "6.0-1"],
+    cover: "6.7-0",
+    features: ["6.7-0", "6.7-5", "6.7-9", "6.7-10", "6.7-11", "6.6-1", "6.6-5", "6.6-8", "6.5-6", "6.5-7", "6.4-4", "6.3-6", "6.2-0", "6.2-1", "6.1-0", "6.1-2", "6.1-4", "6.0-0", "6.0-1"],
     articles: {
+      "6.7": [{
+        title: "Graphics updates in Unity 6.7",
+        description: "Explore Surface Cache GI, URP screen-space reflections, GTAO, AgX tone mapping, and stencil overrides.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/graphics-updates-with-the-unity-6-7-beta-release-we-want-to-hear-your-feedback/1737140"
+      }, {
+        title: "Inside Unity’s new upscaling framework",
+        description: "See the unified SRP Core upscaling framework and how URP’s Upscaler Priority list handles DLSS, PSSR, FSR, and STP.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/upscaling-improvements-a-new-framework-and-more-upscalers-than-ever/1743195"
+      }],
       "6.6": [{
         title: "Inside the Unity Compute Light Baker",
         description: "The graphics team explains how the new baker generates lightmaps and probe data.",
@@ -60,9 +71,15 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "2d",
     name: "2D",
     description: "Sprites, lighting, animation, tilemaps, and 2D physics.",
-    cover: "6.6-0",
-    features: ["6.6-0", "6.6-6", "6.6-7", "6.5-0", "6.5-1", "6.5-2", "6.5-4", "6.5-5", "6.3-2"],
+    cover: "6.7-4",
+    features: ["6.7-1", "6.7-4", "6.6-0", "6.6-6", "6.6-7", "6.5-0", "6.5-1", "6.5-2", "6.5-4", "6.5-5", "6.3-2"],
     articles: {
+      "6.7": [{
+        title: "Explore the Bunny Blitz 2D Physics Core sample",
+        description: "Walk through Unity’s 6.7 sample using Physics Pose, Physics Area, breakable environments, and the Physics Core 2D Profiler.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/bunny-blitz-2d-physics-core-sample-project-and-walkthrough/1743050"
+      }],
       "6.6": [{
         title: "2D lighting and profiling in Unity 6.6",
         description: "See Bunny Blitz with separate lighting layers, plus examples of skinned shadows and the new Profiler modules.",
@@ -96,6 +113,12 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     cover: "6.0-4",
     features: ["6.4-3", "6.0-2", "6.0-4"],
     articles: {
+      "6.7": [{
+        title: "CloudBehaviours and Unity Netcode in Unity 6.7 LTS",
+        description: "The 6.7 LTS announcement covers serverless CloudBehaviours for event-driven multiplayer alongside Unity Netcode updates.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/unity-6-7-lts-is-now-available/1743329"
+      }],
       "6.6": [{
         title: "Multiplayer Play Mode fixes in Unity 6.6",
         description: "Unity fixed errors when opening test instances and made cloned Editors follow the main Editor’s Hierarchy setting.",
@@ -143,8 +166,19 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     name: "Platforms",
     description: "Build and ship for mobile, web, console, desktop, and XR.",
     cover: "6.2-2",
-    features: ["6.6-2", "6.6-9", "6.6-10", "6.5-3", "6.5-9", "6.4-2", "6.3-0", "6.3-3", "6.3-4", "6.2-2", "6.1-3", "6.1-5", "6.0-3"],
+    features: ["6.7-7", "6.7-10", "6.7-12", "6.7-15", "6.6-2", "6.6-9", "6.6-10", "6.5-3", "6.5-9", "6.4-2", "6.3-0", "6.3-3", "6.3-4", "6.2-2", "6.1-3", "6.1-5", "6.0-3"],
     articles: {
+      "6.7": [{
+        title: "Meta Quest 3 and 3S support in Platform Toolkit",
+        description: "Platform Toolkit 1.2.0 adds Quest 3 and Quest 3S accounts, achievements, and cloud saves for Unity 6.7 projects.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/meta-quest-3-meta-quest-3s-are-now-available-in-platform-toolkit/1738006"
+      }, {
+        title: "Adaptive Performance operation modes and energy tracking",
+        description: "Monitor device energy usage and switch between battery, stable frame rate, and maximum performance modes in Unity 6.7.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/runtime-performance-scaling/adaptive-performance/performance-optimization-strategies/operation-modes"
+      }],
       "6.6": [{
         title: "WebGPU becomes a supported option for web builds",
         description: "See how to enable it, keep a WebGL 2 fallback, and try two Unity demos in your browser.",
@@ -175,9 +209,20 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "ui-accessibility",
     name: "UI & Accessibility",
     description: "UI Toolkit, uGUI, text rendering, and screen reader support.",
-    cover: "6.6-11",
-    features: ["6.6-10", "6.6-11", "6.6-12", "6.6-13", "6.3-7", "6.2-1", "6.0-7"],
+    cover: "6.7-2",
+    features: ["6.7-2", "6.7-3", "6.6-10", "6.6-11", "6.6-12", "6.6-13", "6.3-7", "6.2-1", "6.0-7"],
     articles: {
+      "6.7": [{
+        title: "State of UI Toolkit in Unity 6.7",
+        description: "Unity’s UI team covers in-scene authoring, keyframe animation, gradients, screen-space tracking, and experimental Grid and Curved UI.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/state-of-ui-toolkit-in-unity-6-7/1736756"
+      }, {
+        title: "Complex scripts and async layout queries in uGUI",
+        description: "Enable Advanced Text Generator globally in TextMesh Pro and await pending layout rebuilds with new uGUI query APIs.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67#ugui"
+      }],
       "6.6": [{
         title: "New UI Toolkit effects and uGUI safe areas",
         description: "See examples of backdrop blur, drop shadows, and layouts that avoid display cutouts.",
@@ -224,9 +269,20 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "editor-workflow",
     name: "Editor & Workflow",
     description: "Play Mode, the Hierarchy, build reports, asset packaging, and Editor tools.",
-    cover: "6.6-5",
-    features: ["6.6-2", "6.6-3", "6.6-4", "6.6-5", "6.6-14", "6.6-15", "6.5-8", "6.5-10", "6.4-0", "6.4-1", "6.3-4", "6.2-4", "6.1-1", "6.1-5", "6.0-3"],
+    cover: "6.7-14",
+    features: ["6.7-3", "6.7-6", "6.7-7", "6.7-12", "6.7-13", "6.7-14", "6.6-2", "6.6-3", "6.6-4", "6.6-5", "6.6-14", "6.6-15", "6.5-8", "6.5-10", "6.4-0", "6.4-1", "6.3-4", "6.2-4", "6.1-1", "6.1-5", "6.0-3"],
     articles: {
+      "6.7": [{
+        title: "Customizable Main Toolbar improvements in Unity 6.7",
+        description: "Pin any Editor menu item via Quick Search, toggle toolbar groups, and build custom UI Toolkit controls.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/customizable-main-toolbar-unity-6-7-improvements/1733331"
+      }, {
+        title: "Set a project-wide package security policy",
+        description: "Control which package publishers are trusted in Project Settings and warn on untrusted sources.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/packages-list/upm-signature-lp/upm-pkg-sec-settings"
+      }],
       "6.6": [{
         title: "Get started with content directories",
         description: "Unity’s asset team shares the 6.6 manual, code examples, and an Addressables migration video.",
@@ -269,8 +325,19 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     name: "Scripting & ECS",
     description: "C# runtime changes, the Burst compiler, and Unity’s Entity Component System.",
     cover: "6.4-4",
-    features: ["6.6-3", "6.6-5", "6.5-4", "6.4-4", "6.3-5"],
+    features: ["6.7-8", "6.7-13", "6.6-3", "6.6-5", "6.5-4", "6.4-4", "6.3-5"],
     articles: {
+      "6.7": [{
+        title: "Unity Core Standards in 6.6, 6.7, and Unity 7",
+        description: "See how Unity 6.7 LTS prepares projects for CoreCLR, modern .NET, and upcoming Unity 7 runtime changes.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/unity-core-standards-what-s-new-in-6-6-and-6-7-and-looking-ahead-to-unity-7/1740002"
+      }, {
+        title: "Try experimental MSBuild script compilation",
+        description: "Test Unity 6.7’s opt-in MSBuild compilation pipeline and inspect how your project assemblies build.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/programming-environment/script-compilation/msbuild"
+      }],
       "6.6": [{
         title: "Burst moves into the engine",
         description: "See how built-in Burst affects package references, including projects with local or embedded copies.",
@@ -317,9 +384,20 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "performance-profiling",
     name: "Performance & Profiling",
     description: "Find slow frames, memory growth, build bottlenecks, and crashes.",
-    cover: "6.3-1",
-    features: ["6.6-2", "6.6-7", "6.6-8", "6.5-1", "6.4-0", "6.4-2", "6.3-1", "6.3-2", "6.2-5", "6.1-1", "6.0-0", "6.0-6"],
+    cover: "6.7-13",
+    features: ["6.7-7", "6.7-9", "6.7-10", "6.7-12", "6.7-13", "6.6-2", "6.6-7", "6.6-8", "6.5-1", "6.4-0", "6.4-2", "6.3-1", "6.3-2", "6.2-5", "6.1-1", "6.0-0", "6.0-6"],
     articles: {
+      "6.7": [{
+        title: "Shader Build Settings and fast compilation",
+        description: "See how Fast Build dynamic branching and keyword exclusion reduce clean shader compilation time and build size.",
+        source: "Unity Discussions",
+        href: "https://discussions.unity.com/t/shader-build-settings-and-fast-compilation/1740976"
+      }, {
+        title: "Analyze the GPU Resident Drawer in URP",
+        description: "Use Unity 6.7’s new analysis tools to inspect GPU Resident Drawer batches, culling, and memory.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/analysis/graphics-performance-profiling/in-urp/reduce-draw-calls-urp/reduce-rendering-work-on-cpu/gpu-resident-drawer-analyze"
+      }],
       "6.6": [{
         title: "Measure GPU Resident Drawer activity",
         description: "Unity’s 6.6 guide shows what the new Profiler view reports about coverage, culling, and timing.",
@@ -362,9 +440,15 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     slug: "physics",
     name: "Physics",
     description: "Collisions, joints, and simulation in 2D and 3D.",
-    cover: "6.5-11",
-    features: ["6.5-2", "6.5-11"],
+    cover: "6.7-1",
+    features: ["6.7-1", "6.5-2", "6.5-11"],
     articles: {
+      "6.7": [{
+        title: "Fit a Box Collider to its renderers",
+        description: "Resize a Box Collider to match the object’s own bounds or its children in one click from the Inspector.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/physics-section/physics-overview/collision-section/collider-shapes/primitive-colliders/class-box-collider"
+      }],
       "6.6": [{
         title: "More control over 2D collision detection",
         description: "The 6.6 release notes cover collision thresholds, contact filtering, and faster handling of contacts in Physics Core 2D.",
@@ -407,8 +491,14 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     name: "Animation",
     description: "Keyframes, character rigs, Timeline, and sprite animation.",
     cover: "6.5-5",
-    features: ["6.6-6", "6.6-7", "6.5-5"],
+    features: ["6.7-2", "6.6-6", "6.6-7", "6.5-5"],
     articles: {
+      "6.7": [{
+        title: "Edit multiple tangents and transitions in Unity 6.7",
+        description: "Adjust curves and transitions in bulk and filter clips faster with the Animation Clip menu search bar.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/whats-new/unity67#animation"
+      }],
       "6.6": [{
         title: "Animation Rigging and Timeline become core packages",
         description: "Unity’s 6.6 notes also show how to find animated properties with the new Animation window search bar.",
@@ -442,6 +532,17 @@ export const ENGINE_FEATURE_AREAS: readonly EngineFeatureArea[] = [
     cover: "6.6-16",
     features: ["6.6-16"],
     articles: {
+      "6.7": [{
+        title: "Scriptable audio effects and seekable generators",
+        description: "Build custom C# audio effects and seekable procedural generators on top of Unity’s audio pipeline.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/audio/scriptable-processors/effects"
+      }, {
+        title: "Built-in Quad+ ambisonic decoder",
+        description: "Decode spatial ambisonic clips with Unity 6.7’s built-in Quad+ decoder alongside Dolby Atmos Video Player support.",
+        source: "Unity Manual",
+        href: "https://docs.unity.com/en-us/engine/6000.7/manual/audio/ambisonic/decoder"
+      }],
       "6.6": [{
         title: "Set up higher-order ambisonic playback",
         description: "Choose a compatible decoder, import an ambisonic clip, and play it through an Audio Source.",
