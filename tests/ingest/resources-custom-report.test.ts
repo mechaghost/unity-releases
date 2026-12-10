@@ -54,3 +54,19 @@ test.each(['canonical','content','error','external','unchanged','status'])('ambi
  if(reason==='status') source.status=503;
  source.text=$.html(); expect(isNonResourceRedirect(source)).toBe(false);
 });
+
+test.each([
+ ['megajoy', 'unity-ads'],
+ ['amanotes', 'levelplay'],
+])('verified %s product redirect ends resource availability', (slug, product) => {
+ const source = redirect();
+ source.url = url(slug);
+ source.finalUrl = `https://unity.com/products/${product}`;
+ const $ = cheerio.load(source.text);
+ $('link[rel=canonical]').attr('href', source.finalUrl);
+ source.text = $.html();
+ expect(isNonResourceRedirect(source)).toBe(true);
+ expect(isNonResourceRedirect({ ...source, url: url('other-case-study') })).toBe(false);
+ expect(isNonResourceRedirect({ ...source, finalUrl: source.finalUrl + '?unexpected=1' })).toBe(false);
+ expect(isNonResourceRedirect({ ...source, text: source.text.replace(source.finalUrl, 'https://unity.com/') })).toBe(false);
+});

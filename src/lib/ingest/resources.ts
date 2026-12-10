@@ -128,12 +128,22 @@ function genuinePage(html: string, url: string) {
   return { $, title };
 }
 
-/** A confirmed redirect to a genuine Unity solutions page is no longer a resource. */
+// Unity replaced these two case studies with product landing pages.
+const VERIFIED_PRODUCT_REDIRECTS = new Map([
+  ["https://unity.com/resources/megajoy", "/products/unity-ads"],
+  ["https://unity.com/resources/amanotes", "/products/levelplay"],
+]);
+
+/** Confirmed redirects to genuine nonresource Unity pages end availability. */
 export function isNonResourceRedirect(source: FetchedSource): boolean {
   if (source.status !== 200 || source.finalUrl === source.url) return false;
   let destination: URL;
   try { destination = new URL(source.finalUrl); } catch { return false; }
-  if (destination.origin !== "https://unity.com" || !/^\/solutions\/[^/]+\/?$/.test(destination.pathname)) return false;
+  if (destination.origin !== "https://unity.com") return false;
+  const isSolution = /^\/solutions\/[^/]+\/?$/.test(destination.pathname);
+  const isVerifiedProduct = !destination.search && !destination.hash &&
+    VERIFIED_PRODUCT_REDIRECTS.get(source.url.replace(/\/$/, "")) === destination.pathname.replace(/\/$/, "");
+  if (!isSolution && !isVerifiedProduct) return false;
   return genuinePage(source.text, source.finalUrl) !== null;
 }
 
