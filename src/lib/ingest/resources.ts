@@ -132,6 +132,19 @@ function genuinePage(html: string, url: string) {
 const VERIFIED_PRODUCT_REDIRECTS = new Map([
   ["https://unity.com/resources/megajoy", "/products/unity-ads"],
   ["https://unity.com/resources/amanotes", "/products/levelplay"],
+  ["https://unity.com/resources/amanotes-magic-tiles-3", "/products/levelplay"],
+  ["https://unity.com/resources/falcon-1945-air-force", "/products/levelplay"],
+  ["https://unity.com/resources/freeplay-count-masters", "/products/unity-ads"],
+  ["https://unity.com/resources/holy-water-my-fantasy", "/products/unity-ads"],
+  ["https://unity.com/resources/hyperbeard-adorable-home", "/products/levelplay"],
+  ["https://unity.com/resources/jam-city-genies-and-gems", "/products/ad-quality"],
+  ["https://unity.com/resources/panda-studio-battle-bingo", "/products/levelplay"],
+  ["https://unity.com/resources/playrix-gardenscapes", "/products/tapjoy"],
+  ["https://unity.com/resources/pocket-gems-episodes", "/products/unity-ads"],
+  ["https://unity.com/resources/ruby-games-streamer-life", "/products/levelplay"],
+  ["https://unity.com/resources/socialpoint-dragon-city", "/products/tapjoy"],
+  ["https://unity.com/resources/stork-limited-goodville", "/products/unity-ads"],
+  ["https://unity.com/resources/zeptolab-cut-the-rope", "/products/levelplay"],
 ]);
 
 /** Confirmed redirects to genuine nonresource Unity pages end availability. */

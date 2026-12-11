@@ -58,6 +58,19 @@ test.each(['canonical','content','error','external','unchanged','status'])('ambi
 test.each([
  ['megajoy', 'unity-ads'],
  ['amanotes', 'levelplay'],
+ ['amanotes-magic-tiles-3', 'levelplay'],
+ ['falcon-1945-air-force', 'levelplay'],
+ ['freeplay-count-masters', 'unity-ads'],
+ ['holy-water-my-fantasy', 'unity-ads'],
+ ['hyperbeard-adorable-home', 'levelplay'],
+ ['jam-city-genies-and-gems', 'ad-quality'],
+ ['panda-studio-battle-bingo', 'levelplay'],
+ ['playrix-gardenscapes', 'tapjoy'],
+ ['pocket-gems-episodes', 'unity-ads'],
+ ['ruby-games-streamer-life', 'levelplay'],
+ ['socialpoint-dragon-city', 'tapjoy'],
+ ['stork-limited-goodville', 'unity-ads'],
+ ['zeptolab-cut-the-rope', 'levelplay'],
 ])('verified %s product redirect ends resource availability', (slug, product) => {
  const source = redirect();
  source.url = url(slug);
