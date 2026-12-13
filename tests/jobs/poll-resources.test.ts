@@ -235,6 +235,7 @@ test.each([
   url:oldUrl, finalUrl,status:200,text:landingPage
  } : source(html));
  await pollResources();
+ expect(mocks.listResourceRechecks).toHaveBeenCalledWith(100, expect.arrayContaining(['https://unity.com/resources/tracking-bad-ads-with-ux-patterns']));
  expect(mocks.markResourceUnavailable).toHaveBeenCalledExactlyOnceWith({},oldUrl);
  expect(mocks.upsertResource).toHaveBeenCalledTimes(1);
 });

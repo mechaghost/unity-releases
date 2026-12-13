@@ -11,6 +11,7 @@ import {
   CONTENT_SITEMAP_URL,
   RESOURCES_INDEX_URL,
   RESOURCE_PARSER_VERSION,
+  VERIFIED_RESOURCE_RETIREMENT_URLS,
   type SitemapEntry
 } from "../lib/ingest/resources";
 import {
@@ -104,7 +105,7 @@ export async function pollResources() {
       return new Date(entry.lastmod).getTime() > new Date(known.lastmod).getTime();
     }).slice(0, MAX_PER_RUN);
 
-    const rechecks = await listResourceRechecks(100);
+    const rechecks = await listResourceRechecks(100, VERIFIED_RESOURCE_RETIREMENT_URLS);
     const queued = new Set(todo.map(entry => entry.url));
     for (const entry of rechecks) {
       if (!queued.has(entry.url)) {

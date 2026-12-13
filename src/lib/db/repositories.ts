@@ -3489,11 +3489,13 @@ export async function getGithubStats(): Promise<GithubStats> {
 }
 
 /** Bounded rechecks include missing sitemap URLs and retired rows, so links can recover. */
-export async function listResourceRechecks(limit = 100) {
+export async function listResourceRechecks(limit = 100, verifiedRetirementUrls: readonly string[] = []) {
   const result = await query<{ url: string; lastmod: string | null }>(
     `SELECT url, lastmod::text FROM resources
      WHERE availability_checked_at IS NULL OR availability_checked_at < now() - interval '7 days'
-     ORDER BY availability_checked_at ASC NULLS FIRST, id LIMIT $1`, [limit]);
+        OR (unavailable_at IS NULL AND url = ANY($2::text[]))
+     ORDER BY (unavailable_at IS NULL AND url = ANY($2::text[])) DESC,
+              availability_checked_at ASC NULLS FIRST, id LIMIT $1`, [limit, verifiedRetirementUrls]);
   return result.rows;
 }
 export async function markResourceUnavailable(client: PoolClient, url: string) {

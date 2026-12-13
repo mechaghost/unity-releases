@@ -128,8 +128,8 @@ function genuinePage(html: string, url: string) {
   return { $, title };
 }
 
-// Unity replaced these resources with verified product landing pages.
-const VERIFIED_PRODUCT_REDIRECTS = new Map([
+// Exact source-to-destination pairs verified against live Unity pages.
+const VERIFIED_RESOURCE_RETIREMENTS = new Map([
   ["https://unity.com/resources/megajoy", "/products/unity-ads"],
   ["https://unity.com/resources/amanotes", "/products/levelplay"],
   ["https://unity.com/resources/amanotes-magic-tiles-3", "/products/levelplay"],
@@ -146,7 +146,22 @@ const VERIFIED_PRODUCT_REDIRECTS = new Map([
   ["https://unity.com/resources/stork-limited-goodville", "/products/unity-ads"],
   ["https://unity.com/resources/tracking-bad-ads-with-ux-patterns", "/products/ad-quality"],
   ["https://unity.com/resources/zeptolab-cut-the-rope", "/products/levelplay"],
+  ["https://unity.com/resources/dev-summit-on-demand-muse-prototyping-ai", "/features/ai"],
+  ["https://unity.com/resources/lilith-games-rise-of-kingdom", "/products/tapjoy"],
+  ["https://unity.com/resources/panteon-100-mystery-buttons", "/products/unity-ads"],
+  ["https://unity.com/resources/papaya-gaming-solitaire-cash", "/products/unity-ads"],
+  ["https://unity.com/resources/pikpok-rival-stars-horse-racing-ad-quality", "/products/ad-quality"],
+  ["https://unity.com/resources/pixel-federation-train-station-2", "/products/levelplay"],
+  ["https://unity.com/resources/product-madeness-heart-of-vegas", "/products/levelplay-in-app-bidding"],
+  ["https://unity.com/resources/prototyping-with-unity-muse", "/features/ai"],
+  ["https://unity.com/resources/rocket-studio-galaxy-attack", "/products/levelplay"],
+  ["https://unity.com/resources/socialpoint-monster-legends", "/products/levelplay"],
+  ["https://unity.com/resources/square-enix-war-of-the-visions-final-fantasy", "/products/tapjoy"],
+  ["https://unity.com/resources/what-the-hell-is-in-app-bidding-anyways", "/glossary/in-app-bidding"],
 ]);
+
+// Recheck active rows after an allowlist change instead of waiting for the weekly scan.
+export const VERIFIED_RESOURCE_RETIREMENT_URLS = [...VERIFIED_RESOURCE_RETIREMENTS.keys()];
 
 /** Confirmed redirects to genuine nonresource Unity pages end availability. */
 export function isNonResourceRedirect(source: FetchedSource): boolean {
@@ -155,9 +170,9 @@ export function isNonResourceRedirect(source: FetchedSource): boolean {
   try { destination = new URL(source.finalUrl); } catch { return false; }
   if (destination.origin !== "https://unity.com") return false;
   const isSolution = /^\/solutions\/[^/]+\/?$/.test(destination.pathname);
-  const isVerifiedProduct = !destination.search && !destination.hash &&
-    VERIFIED_PRODUCT_REDIRECTS.get(source.url.replace(/\/$/, "")) === destination.pathname.replace(/\/$/, "");
-  if (!isSolution && !isVerifiedProduct) return false;
+  const isVerifiedRetirement = !destination.search && !destination.hash &&
+    VERIFIED_RESOURCE_RETIREMENTS.get(source.url.replace(/\/$/, "")) === destination.pathname.replace(/\/$/, "");
+  if (!isSolution && !isVerifiedRetirement) return false;
   return genuinePage(source.text, source.finalUrl) !== null;
 }
 

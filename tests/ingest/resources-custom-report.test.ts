@@ -56,26 +56,38 @@ test.each(['canonical','content','error','external','unchanged','status'])('ambi
 });
 
 test.each([
- ['megajoy', 'unity-ads'],
- ['amanotes', 'levelplay'],
- ['amanotes-magic-tiles-3', 'levelplay'],
- ['falcon-1945-air-force', 'levelplay'],
- ['freeplay-count-masters', 'unity-ads'],
- ['holy-water-my-fantasy', 'unity-ads'],
- ['hyperbeard-adorable-home', 'levelplay'],
- ['jam-city-genies-and-gems', 'ad-quality'],
- ['panda-studio-battle-bingo', 'levelplay'],
- ['playrix-gardenscapes', 'tapjoy'],
- ['pocket-gems-episodes', 'unity-ads'],
- ['ruby-games-streamer-life', 'levelplay'],
- ['socialpoint-dragon-city', 'tapjoy'],
- ['stork-limited-goodville', 'unity-ads'],
- ['tracking-bad-ads-with-ux-patterns', 'ad-quality'],
- ['zeptolab-cut-the-rope', 'levelplay'],
-])('verified %s product redirect ends resource availability', (slug, product) => {
+ ['megajoy', 'products/unity-ads'],
+ ['amanotes', 'products/levelplay'],
+ ['amanotes-magic-tiles-3', 'products/levelplay'],
+ ['falcon-1945-air-force', 'products/levelplay'],
+ ['freeplay-count-masters', 'products/unity-ads'],
+ ['holy-water-my-fantasy', 'products/unity-ads'],
+ ['hyperbeard-adorable-home', 'products/levelplay'],
+ ['jam-city-genies-and-gems', 'products/ad-quality'],
+ ['panda-studio-battle-bingo', 'products/levelplay'],
+ ['playrix-gardenscapes', 'products/tapjoy'],
+ ['pocket-gems-episodes', 'products/unity-ads'],
+ ['ruby-games-streamer-life', 'products/levelplay'],
+ ['socialpoint-dragon-city', 'products/tapjoy'],
+ ['stork-limited-goodville', 'products/unity-ads'],
+ ['tracking-bad-ads-with-ux-patterns', 'products/ad-quality'],
+ ['zeptolab-cut-the-rope', 'products/levelplay'],
+ ['dev-summit-on-demand-muse-prototyping-ai', 'features/ai'],
+ ['lilith-games-rise-of-kingdom', 'products/tapjoy'],
+ ['panteon-100-mystery-buttons', 'products/unity-ads'],
+ ['papaya-gaming-solitaire-cash', 'products/unity-ads'],
+ ['pikpok-rival-stars-horse-racing-ad-quality', 'products/ad-quality'],
+ ['pixel-federation-train-station-2', 'products/levelplay'],
+ ['product-madeness-heart-of-vegas', 'products/levelplay-in-app-bidding'],
+ ['prototyping-with-unity-muse', 'features/ai'],
+ ['rocket-studio-galaxy-attack', 'products/levelplay'],
+ ['socialpoint-monster-legends', 'products/levelplay'],
+ ['square-enix-war-of-the-visions-final-fantasy', 'products/tapjoy'],
+ ['what-the-hell-is-in-app-bidding-anyways', 'glossary/in-app-bidding'],
+])('verified %s redirect ends resource availability', (slug, destination) => {
  const source = redirect();
  source.url = url(slug);
- source.finalUrl = `https://unity.com/products/${product}`;
+ source.finalUrl = `https://unity.com/${destination}`;
  const $ = cheerio.load(source.text);
  $('link[rel=canonical]').attr('href', source.finalUrl);
  source.text = $.html();
