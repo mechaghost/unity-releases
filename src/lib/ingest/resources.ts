@@ -128,7 +128,7 @@ function genuinePage(html: string, url: string) {
   return { $, title };
 }
 
-// Unity replaced these two case studies with product landing pages.
+// Unity replaced these resources with verified product landing pages.
 const VERIFIED_PRODUCT_REDIRECTS = new Map([
   ["https://unity.com/resources/megajoy", "/products/unity-ads"],
   ["https://unity.com/resources/amanotes", "/products/levelplay"],
@@ -144,6 +144,7 @@ const VERIFIED_PRODUCT_REDIRECTS = new Map([
   ["https://unity.com/resources/ruby-games-streamer-life", "/products/levelplay"],
   ["https://unity.com/resources/socialpoint-dragon-city", "/products/tapjoy"],
   ["https://unity.com/resources/stork-limited-goodville", "/products/unity-ads"],
+  ["https://unity.com/resources/tracking-bad-ads-with-ux-patterns", "/products/ad-quality"],
   ["https://unity.com/resources/zeptolab-cut-the-rope", "/products/levelplay"],
 ]);
 

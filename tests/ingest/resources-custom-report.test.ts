@@ -70,6 +70,7 @@ test.each([
  ['ruby-games-streamer-life', 'levelplay'],
  ['socialpoint-dragon-city', 'tapjoy'],
  ['stork-limited-goodville', 'unity-ads'],
+ ['tracking-bad-ads-with-ux-patterns', 'ad-quality'],
  ['zeptolab-cut-the-rope', 'levelplay'],
 ])('verified %s product redirect ends resource availability', (slug, product) => {
  const source = redirect();

@@ -222,12 +222,17 @@ test("retirement write failure waits for sibling work before returning a failed 
   expect(mocks.recordResourceCheckAttempt).toHaveBeenCalledWith(removed);
 });
 
-test('verified nonresource redirect retires only its original URL without inserting a report', async () => {
- const oldUrl='https://unity.com/resources/ai2-thor-session';
+test.each([
+ ['ai2-thor-session', 'solutions/robotics'],
+ ['tracking-bad-ads-with-ux-patterns', 'products/ad-quality'],
+])('verified redirect for %s retires only its original URL without inserting a report', async (slug, destination) => {
+ const oldUrl=`https://unity.com/resources/${slug}`;
+ const finalUrl=`https://unity.com/${destination}`;
+ const landingPage=readFileSync('tests/fixtures/resources/ai2-thor-session.report.html','utf8')
+  .replaceAll('https://unity.com/solutions/robotics',finalUrl);
  mocks.listResourceRechecks.mockResolvedValue([{url:oldUrl,lastmod:null}]);
  mocks.fetchHtmlWithRetry.mockImplementation(async (requested:string) => requested===oldUrl ? {
-  url:oldUrl, finalUrl:'https://unity.com/solutions/robotics',status:200,
-  text:readFileSync('tests/fixtures/resources/ai2-thor-session.report.html','utf8')
+  url:oldUrl, finalUrl,status:200,text:landingPage
  } : source(html));
  await pollResources();
  expect(mocks.markResourceUnavailable).toHaveBeenCalledExactlyOnceWith({},oldUrl);
