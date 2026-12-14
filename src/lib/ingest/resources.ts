@@ -130,6 +130,9 @@ function genuinePage(html: string, url: string) {
 
 // Exact source-to-destination pairs verified against live Unity pages.
 const VERIFIED_RESOURCE_RETIREMENTS = new Map([
+  ["https://unity.com/resources/demo-and-q-and-a-with-the-creators-of-muse-sprite-and-muse-texture", "/features/ai"],
+  ["https://unity.com/resources/demo-and-q-and-a-with-the-creators-of-unity-sentis", "/features/ai"],
+  ["https://unity.com/resources/improve-user-experience-ad-quality-ironsource", "/products/ad-quality"],
   ["https://unity.com/resources/megajoy", "/products/unity-ads"],
   ["https://unity.com/resources/amanotes", "/products/levelplay"],
   ["https://unity.com/resources/amanotes-magic-tiles-3", "/products/levelplay"],

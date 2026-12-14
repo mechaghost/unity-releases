@@ -225,6 +225,9 @@ test("retirement write failure waits for sibling work before returning a failed 
 test.each([
  ['ai2-thor-session', 'solutions/robotics'],
  ['tracking-bad-ads-with-ux-patterns', 'products/ad-quality'],
+ ['demo-and-q-and-a-with-the-creators-of-muse-sprite-and-muse-texture', 'features/ai'],
+ ['demo-and-q-and-a-with-the-creators-of-unity-sentis', 'features/ai'],
+ ['improve-user-experience-ad-quality-ironsource', 'products/ad-quality'],
 ])('verified redirect for %s retires only its original URL without inserting a report', async (slug, destination) => {
  const oldUrl=`https://unity.com/resources/${slug}`;
  const finalUrl=`https://unity.com/${destination}`;
