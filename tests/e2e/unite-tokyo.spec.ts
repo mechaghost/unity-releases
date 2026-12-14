@@ -34,6 +34,13 @@ test("Unite Tokyo guide is discoverable and labels tool availability", async ({ 
   );
   await page.getByRole("link", { name: "Unity 6.7 LTS and Unity 7", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Unity 6.7 LTS and Unity 7");
+  await expect(page.getByText("6.7 LTS · 7.0 beta", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: "Unity 6.7 LTS downloads and release notes (6000.7.0f1)" })).toHaveAttribute(
+    "href", "https://unity.com/releases/editor/whats-new/6000.7.0f1"
+  );
+  await expect(page.getByRole("link", { name: "Unity 7 beta downloads and release notes" })).toHaveAttribute(
+    "href", "https://unity.com/releases/editor/beta"
+  );
   await expect(page.getByRole("link", { name: "Search 6.7 release notes" })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
   await expect(page.getByRole("link", { name: "Search 7.0 release notes" })).toHaveAttribute("href", "/explorer?minorLine=7000.0");
   await page.getByRole("navigation", { name: "Breadcrumb" }).getByRole("link", { name: "Unite Tokyo 2026" }).click();
