@@ -87,6 +87,19 @@ test.each([
  ['socialpoint-monster-legends', 'products/levelplay'],
  ['square-enix-war-of-the-visions-final-fantasy', 'products/tapjoy'],
  ['what-the-hell-is-in-app-bidding-anyways', 'glossary/in-app-bidding'],
+ ['amanotes-tiles-hop', 'products/unity-ads'],
+ ['nexon-battlejack', 'products/playworks'],
+ ['addiktive-games', 'products/levelplay'],
+ ['fugo-crossword', 'products/aura'],
+ ['iti-golf-nest', 'products/unity-ads'],
+ ['mwm-color-pop', 'products/unity-ads'],
+ ['pixleberry', 'products/levelplay'],
+ ['origin-mood', 'products/unity-ads'],
+ ['candywriter', 'products/levelplay'],
+ ['tutotoons', 'products/ad-quality'],
+ ['simple-app', 'products/unity-ads'],
+ ['aliexpress', 'products/aura'],
+ ['audiomack', 'products/unity-ads'],
 ])('verified %s redirect ends resource availability', (slug, destination) => {
  const source = redirect();
  source.url = url(slug);

@@ -130,6 +130,19 @@ function genuinePage(html: string, url: string) {
 
 // Exact source-to-destination pairs verified against live Unity pages.
 const VERIFIED_RESOURCE_RETIREMENTS = new Map([
+  ["https://unity.com/resources/amanotes-tiles-hop", "/products/unity-ads"],
+  ["https://unity.com/resources/nexon-battlejack", "/products/playworks"],
+  ["https://unity.com/resources/addiktive-games", "/products/levelplay"],
+  ["https://unity.com/resources/fugo-crossword", "/products/aura"],
+  ["https://unity.com/resources/iti-golf-nest", "/products/unity-ads"],
+  ["https://unity.com/resources/mwm-color-pop", "/products/unity-ads"],
+  ["https://unity.com/resources/pixleberry", "/products/levelplay"],
+  ["https://unity.com/resources/origin-mood", "/products/unity-ads"],
+  ["https://unity.com/resources/candywriter", "/products/levelplay"],
+  ["https://unity.com/resources/tutotoons", "/products/ad-quality"],
+  ["https://unity.com/resources/simple-app", "/products/unity-ads"],
+  ["https://unity.com/resources/aliexpress", "/products/aura"],
+  ["https://unity.com/resources/audiomack", "/products/unity-ads"],
   ["https://unity.com/resources/demo-and-q-and-a-with-the-creators-of-muse-sprite-and-muse-texture", "/features/ai"],
   ["https://unity.com/resources/demo-and-q-and-a-with-the-creators-of-unity-sentis", "/features/ai"],
   ["https://unity.com/resources/improve-user-experience-ad-quality-ironsource", "/products/ad-quality"],
