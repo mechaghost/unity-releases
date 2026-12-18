@@ -130,6 +130,12 @@ function genuinePage(html: string, url: string) {
 
 // Exact source-to-destination pairs verified against live Unity pages.
 const VERIFIED_RESOURCE_RETIREMENTS = new Map([
+  ["https://unity.com/resources/huuuge-casino-slots", "/products/tapjoy"],
+  ["https://unity.com/resources/dish-retail-wireless", "/products/aura"],
+  ["https://unity.com/resources/dh-games-idle-heroes", "/products/unity-ads"],
+  ["https://unity.com/resources/neowiz-cats-soupplay", "/products/levelplay"],
+  ["https://unity.com/resources/sybo-subway-surfers", "/products/levelplay"],
+  ["https://unity.com/resources/neon-play-idle-army", "/products/unity-ads"],
   ["https://unity.com/resources/amanotes-tiles-hop", "/products/unity-ads"],
   ["https://unity.com/resources/nexon-battlejack", "/products/playworks"],
   ["https://unity.com/resources/addiktive-games", "/products/levelplay"],

@@ -100,6 +100,12 @@ test.each([
  ['simple-app', 'products/unity-ads'],
  ['aliexpress', 'products/aura'],
  ['audiomack', 'products/unity-ads'],
+ ['huuuge-casino-slots', 'products/tapjoy'],
+ ['dish-retail-wireless', 'products/aura'],
+ ['dh-games-idle-heroes', 'products/unity-ads'],
+ ['neowiz-cats-soupplay', 'products/levelplay'],
+ ['sybo-subway-surfers', 'products/levelplay'],
+ ['neon-play-idle-army', 'products/unity-ads'],
 ])('verified %s redirect ends resource availability', (slug, destination) => {
  const source = redirect();
  source.url = url(slug);
