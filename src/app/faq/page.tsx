@@ -464,7 +464,7 @@ const SECTIONS: Section[] = [
         answer: (
           <>
             Every indexed Unity editor release in a paginated table. The chip
-            row at the top defaults to current LTS lines and Supported updates - tick
+            row at the top defaults to modern LTS lines and Update releases (including superseded updates) - tick
             Beta / Alpha or the legacy LTS chips (2022.3 / 2021.3 /
             2020.3 / 2019.4) to widen the list. Each row links to the
             per-release detail page; the external-link icon opens the official
@@ -947,7 +947,7 @@ const SECTIONS: Section[] = [
           "The Editor Releases page defaults to stable releases - how do I see beta or alpha?",
         answer: (
           <>
-            The pill row at the top has Supported, Beta, and Alpha checkboxes.
+            The pill row at the top has Update release, Beta, and Alpha checkboxes.
             Tick whichever streams you want - the URL updates to{" "}
             <code>?stream=…</code> so you can paste the filtered view to a
             teammate.

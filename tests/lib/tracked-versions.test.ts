@@ -77,7 +77,7 @@ describe("describeGeneration", () => {
     ]);
 
     expect(describeGeneration(generation)).toBe(
-      "6000.7, 6000.0 (LTS) · 6000.5, 6000.4 (Supported)"
+      "6000.7, 6000.0 (LTS) · 6000.5, 6000.4 (Update releases)"
     );
   });
 
@@ -107,6 +107,6 @@ describe("describeGeneration", () => {
       row("6000.0", "LTS")
     ]);
 
-    expect(describeGeneration(generation)).toBe("6000.0 (LTS) · 6000.4 (Supported)");
+    expect(describeGeneration(generation)).toBe("6000.0 (LTS) · 6000.4 (Update releases)");
   });
 });

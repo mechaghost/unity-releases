@@ -18,7 +18,7 @@ export type FilterableRelease = {
 
 /** Stream chips that exist regardless of which lines are indexed. */
 const STREAM_FILTERS: ReleaseFilterOption[] = [
-  { value: "update", label: "Supported" },
+  { value: "update", label: "Update release" },
   { value: "beta", label: "Beta" },
   { value: "alpha", label: "Alpha" }
 ];
@@ -101,7 +101,7 @@ function ltsFilterValues(
     .map(({ option }) => option.value);
 }
 
-/** Latest stable releases: modern LTS lines plus Supported updates. */
+/** Latest stable releases: modern LTS lines plus historical Update releases. */
 export function defaultReleaseFilters(
   available: readonly ReleaseFilterOption[]
 ): ReleaseFilterValue[] {
@@ -127,7 +127,7 @@ export function parseSelectedReleaseFilters(
   // threw in minorLineOfLtsFilter and 500'd the page (there is no error.tsx).
   const aliases = new Map([
     ["lts", ltsAliasFilters(available)],
-    // The chip's label says "Supported" but its value is "update" - accept the
+    // The former chip label was "Supported"; the value remains "update" - accept the
     // label as an alias so hand-built share URLs (?stream=supported) select the
     // stream the author meant instead of silently falling back to the defaults.
     ["supported", ["update"]]

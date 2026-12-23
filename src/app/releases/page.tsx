@@ -1,5 +1,5 @@
 import { listReleaseSummaries } from "@/lib/db/repositories";
-import { streamLabel } from "@/lib/stream-labels";
+import { editorReleaseStreamLabel } from "@/lib/release-guide-links";
 import { formatReleaseDate, formatRelativeDate } from "@/lib/format-date";
 import { paginateItems, type PaginationResult } from "@/lib/pagination";
 import {
@@ -96,7 +96,8 @@ export default async function ReleasesPage({
             <a href="/compare">Compare versions</a>
           </div>
         </div>
-        <p>{isDefaultView ? "Newest stable releases · LTS and Supported" : "Browse patch releases and their fixes."}</p>
+        <p>{isDefaultView ? "Newest stable releases · LTS and Update releases" : "Browse patch releases and their fixes."}</p>
+        <p className="muted">Stream describes the historical release type, not a guarantee of active support. See the <a href="/whats-new">release guides</a> for lifecycle details.</p>
       </section>
 
       <ReleaseStreamChips
@@ -177,7 +178,7 @@ export default async function ReleasesPage({
                     </td>
                     <td data-label="Stream">
                       <span className="release-stream">
-                        {streamLabel(release.stream) || "-"}
+                        {editorReleaseStreamLabel(release.version, release.stream) || "-"}
                       </span>
                     </td>
                     <td data-label="Released">

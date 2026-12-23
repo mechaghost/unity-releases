@@ -22,8 +22,8 @@ const STREAM_INFO: Record<string, StreamInfo> = {
     guidance: "Useful when locking production to a version. Check its support end date before choosing it."
   },
   stable: {
-    label: "Supported",
-    blurb: "Update release: production-ready, supported until the next release replaces it.",
+    label: "Update release",
+    blurb: "Stable Update release at launch. Regular support ends when the next stable release replaces it.",
     guidance: "Consider a currently supported Update for new or mid-cycle projects; plan for regular upgrades."
   },
   tech: {

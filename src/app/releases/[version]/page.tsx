@@ -8,7 +8,6 @@ import {
   searchReleaseNotes
 } from "@/lib/db/repositories";
 import type { IssueStatus } from "@/lib/issue-status";
-import { streamLabel } from "@/lib/stream-labels";
 import { formatReleaseDate } from "@/lib/format-date";
 import { getUserPackages } from "@/lib/user-packages";
 import { LANE_CATALOG, LANE_IDS, type LaneId } from "@/lib/lane-catalog";
@@ -31,7 +30,7 @@ import { BuildScoreExpander } from "../../_components/BuildScoreExpander";
 import { getScoreInputs } from "@/lib/visualizer";
 import { scoreAllReleases } from "@/lib/score";
 import { jsonLdString, pageSocialMetadata, siteUrl, SITE_NAME } from "@/lib/site";
-import { editorReleaseGuideLink } from "@/lib/release-guide-links";
+import { editorReleaseGuideLink, editorReleaseStreamLabel } from "@/lib/release-guide-links";
 
 export const dynamic = "force-dynamic";
 
@@ -192,7 +191,7 @@ export default async function ReleasePage({
         </div>
         {release ? (
           <p>
-            {streamLabel(release.stream)}
+            {editorReleaseStreamLabel(decoded, release.stream)}
             {release.release_date ? <> · Released {formatReleaseDate(release.release_date)}</> : null}
             {release.changeset ? <> · Changeset {release.changeset}</> : null}
             {" · "}

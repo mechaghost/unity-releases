@@ -111,7 +111,7 @@ export function bucketGenerationLines(generation: TrackedGeneration): Generation
 
 /**
  * One-line summary of a generation's lines, e.g.
- * "6000.7, 6000.0 (LTS) · 6000.5, 6000.4 (Supported) · 6000.8 (pre-release)".
+ * "6000.7, 6000.0 (LTS) · 6000.5, 6000.4 (Update releases) · 6000.8 (pre-release)".
  * Buckets with no lines are omitted entirely.
  */
 export function describeGeneration(generation: TrackedGeneration): string {
@@ -120,7 +120,7 @@ export function describeGeneration(generation: TrackedGeneration): string {
   const parts: string[] = [];
   const join = (lines: TrackedLine[]) => lines.map((l) => l.minorLine).join(", ");
   if (lts.length > 0) parts.push(`${join(lts)} (LTS)`);
-  if (supported.length > 0) parts.push(`${join(supported)} (Supported)`);
+  if (supported.length > 0) parts.push(`${join(supported)} (Update releases)`);
   if (prerelease.length > 0) parts.push(`${join(prerelease)} (pre-release)`);
   return parts.join(" · ");
 }

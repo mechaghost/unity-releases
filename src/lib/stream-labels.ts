@@ -1,5 +1,5 @@
 const STREAM_LABELS: Record<string, string> = {
-  "Update/Supported": "Supported",
+  "Update/Supported": "Update release",
   beta: "Beta",
   alpha: "Alpha",
   patch: "Patch"

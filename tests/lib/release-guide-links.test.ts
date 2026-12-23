@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { editorReleaseGuideLink, packageFeatureLinks } from "../../src/lib/release-guide-links";
+import { editorReleaseGuideLink, editorReleaseStreamLabel, packageFeatureLinks } from "../../src/lib/release-guide-links";
 import { RELEASE_GUIDES, findReleaseGuide } from "../../src/lib/release-guides";
 import { findGuideFeature, guideFeatures } from "../../src/lib/release-features";
 
@@ -19,6 +19,17 @@ describe("feature guide links from technical tools", () => {
     }
     expect(editorReleaseGuideLink("6000.6.0b1", new Date("2026-08-01T00:00:00Z"))).toBeUndefined();
     expect(editorReleaseGuideLink("6000.7.0b1", new Date("2026-12-08T12:00:00Z"))).toBeUndefined();
+  });
+
+  test("distinguishes historical Update streams from current lifecycle", () => {
+    const after = new Date("2026-12-23T00:00:00Z");
+    const before = new Date("2026-12-08T00:00:00Z");
+    expect(editorReleaseStreamLabel("6000.6.12f1", "Update/Supported", after)).toBe("Update release · Superseded");
+    expect(editorReleaseStreamLabel("6000.6.12f1", "Update/Supported", before)).toBe("Update release · Supported now");
+    expect(editorReleaseStreamLabel("6000.7.1f1", "LTS", after)).toBe("LTS");
+    expect(editorReleaseStreamLabel("6000.6.0b1", "beta", after)).toBe("Beta");
+    expect(editorReleaseStreamLabel("6000.99.0f1", "Update/Supported", after)).toBe("Update release");
+    expect(editorReleaseStreamLabel("invalid", "Update/Supported", after)).toBe("Update release");
   });
 
   test("package links match exact researched associations and carry only compact navigation data", () => {

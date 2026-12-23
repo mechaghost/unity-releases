@@ -1,13 +1,13 @@
 import { expect, test } from "@playwright/test";
 
-test("release browsing includes Supported updates by default and keeps previews opt-in", async ({ page }) => {
+test("release browsing includes historical Update releases by default and keeps previews opt-in", async ({ page }) => {
   await page.goto("/releases");
-  await expect(page.getByText("Newest stable releases · LTS and Supported")).toBeVisible();
-  await expect(page.getByRole("checkbox", { name: "Supported", exact: true })).toBeChecked();
+  await expect(page.getByText("Newest stable releases · LTS and Update releases")).toBeVisible();
+  await expect(page.getByRole("checkbox", { name: "Update release", exact: true })).toBeChecked();
   await expect(page.getByRole("checkbox", { name: "Beta", exact: true })).not.toBeChecked();
   await expect(page.getByRole("checkbox", { name: "Alpha", exact: true })).not.toBeChecked();
   await page.goto("/releases?stream=lts");
-  await expect(page.getByRole("checkbox", { name: "Supported", exact: true })).not.toBeChecked();
+  await expect(page.getByRole("checkbox", { name: "Update release", exact: true })).not.toBeChecked();
 });
 
 test("package versions and dates identify the registry source", async ({ page }) => {

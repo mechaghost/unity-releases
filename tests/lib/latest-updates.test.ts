@@ -95,7 +95,7 @@ test("release and package teasers use bounded source-date queries, with stable r
     : [{ name: "Input System", version: "1.17.0", published_at: new Date("2026-10-21T00:00:00Z") }]
   }));
   const result = await getLatestUpdates(false);
-  expect(result.releases.item).toEqual({ title: "Unity 6000.6.7f1 · Supported", date: "2026-10-22T09:00:00.000Z" });
+  expect(result.releases.item).toEqual({ title: "Unity 6000.6.7f1 · Update release", date: "2026-10-22T09:00:00.000Z" });
   expect(result.packages.item).toEqual({ title: "Input System 1.17.0", date: "2026-10-21T00:00:00.000Z" });
   const releaseSql = mocks.query.mock.calls.find(([sql]) => sql.includes("FROM unity_releases"))![0];
   expect(releaseSql).toContain("WHERE stream IN ('LTS', 'Update/Supported')");

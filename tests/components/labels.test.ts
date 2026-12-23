@@ -111,8 +111,8 @@ describe("streamMark", () => {
 
 describe("streamLabel", () => {
   test("shows the user-facing name for the canonical supported stream", () => {
-    expect(streamLabel("Update/Supported")).toBe("Supported");
-    expect(streamListLabel(["LTS", "Update/Supported", "beta"])).toBe("LTS + Supported + Beta");
+    expect(streamLabel("Update/Supported")).toBe("Update release");
+    expect(streamListLabel(["LTS", "Update/Supported", "beta"])).toBe("LTS + Update release + Beta");
   });
 
   test("falls back to the stored stream name when no display override exists", () => {

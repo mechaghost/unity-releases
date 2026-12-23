@@ -7,7 +7,7 @@ import { Icon } from "./Icon";
 
 const COMPARE_STREAM_OPTIONS: Array<{ value: StreamName; label: string }> = [
   { value: "LTS", label: "LTS" },
-  { value: "Update/Supported", label: "Supported" },
+  { value: "Update/Supported", label: "Update release" },
   { value: "beta", label: "Beta" },
   { value: "alpha", label: "Alpha" }
 ];

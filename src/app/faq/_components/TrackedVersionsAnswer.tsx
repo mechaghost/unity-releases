@@ -51,7 +51,7 @@ export async function TrackedVersionsAnswer() {
       <>
         <p>
           Unity 6 and newer (<code>6000.x</code> and up) is the primary focus.
-          Current LTS lines and <strong>Supported</strong> updates are shown by default.
+          Modern LTS lines and <strong>Update releases</strong> are shown by default, including historical releases. See <a href="/whats-new">release guides</a> for current support.
           Use the <strong>Beta</strong> and <strong>Alpha</strong> chips to include previews.
         </p>
         <p>
@@ -82,7 +82,7 @@ export async function TrackedVersionsAnswer() {
             ) : null}
             {supported.length > 0 ? (
               <>
-                {lts.length > 0 ? "; " : " — "}Supported:{" "}
+                {lts.length > 0 ? "; " : " — "}Update releases:{" "}
                 <LineList lines={supported} />
               </>
             ) : null}
@@ -98,7 +98,7 @@ export async function TrackedVersionsAnswer() {
       })}
 
       <p>
-        Current LTS lines and <strong>Supported</strong> updates are shown by default.
+        Modern LTS lines and <strong>Update releases</strong> are shown by default, including historical releases. See <a href="/whats-new">release guides</a> for current support.
         Use the <strong>Beta</strong> and <strong>Alpha</strong> chips to include previews.
       </p>
 
