@@ -13,6 +13,9 @@ export type AuditOptions = {
   budgetMs?: number; now?: () => number; signal?: AbortSignal;
   resume?: AuditCheckpoint;
   refreshHealth?: boolean;
+  // Failed links from the last monitor pass take priority over the rotating sample.
+  recheck?: AuditResult[];
+  confirmFailures?: boolean;
   onCheckpoint?: (state: AuditCheckpoint) => Promise<void>;
 };
 export type AuditCheckpoint = {
@@ -122,7 +125,7 @@ export async function auditSite(options: AuditOptions) {
   // Advance once per completed crawl, independent of how many days it took.
   const sampleIndex = resume?.sampleIndex ?? (options.resume?.complete ? options.resume.sampleIndex + 1 : options.sampleIndex ?? 0);
   let index = resume?.index ?? 0;
-  const initialIndex = index;
+
   const startedAt = resume?.startedAt ?? new Date().toISOString();
   let requestsThisRun = 0;
   const outOfTime = () => Boolean(options.signal?.aborted) || now() - start >= budgetMs;
@@ -149,15 +152,62 @@ export async function auditSite(options: AuditOptions) {
       if (!internal.has(url)) { internal.add(url); queue.push(url); }
     } else external.add(url);
   }
+  const retryExternal = new Set<string>();
+  const retryInternal = new Set<string>();
+  for (const prior of options.recheck ?? []) {
+    const url = normalizedUrl(prior.url, origin);
+    if (!url) continue;
+    // On a new crawl, revisit referring pages first so a removed link can resolve.
+    if (!resume) for (const ref of prior.references) {
+      if (new URL(ref).origin === origin) add(ref, origin + '/');
+    }
+    if (new URL(url).origin !== origin) {
+      retryExternal.add(url);
+      externalChecked.delete(url);
+    } else if (resume && internal.has(url)) {
+      retryInternal.add(url);
+    } else if (!resume && !prior.references.length) {
+      add(prior.url, origin + '/');
+    }
+  }
+  if (retryInternal.size) {
+    const seen = queue.slice(0, index).filter(url => !retryInternal.has(url));
+    const remaining = queue.slice(index).filter(url => !retryInternal.has(url));
+    queue.length = 0;
+    for (const url of seen) queue.push(url);
+    index = queue.length;
+    for (const url of retryInternal) queue.push(url);
+    for (const url of remaining) queue.push(url);
+  }
+  const initialIndex = index;
   if (!resume) for (const seed of options.seeds ?? ['/', '/sitemap.xml', '/api/health', '/api/updates/health', '/api/packages']) add(seed, origin + '/');
+  let deferredExternal = false;
   async function request(url: string): Promise<AuditResponse | null> {
     const refs = [...(references.get(url) ?? [])];
     try {
       // Checkpoint files are input too: do not let a modified cache bypass URL policy.
       if (!normalizedUrl(url, origin) || (new URL(url).origin !== origin && !allowedExternal(url))) throw new Error('URL outside audit policy');
       if (delay) await new Promise(resolve => setTimeout(resolve, delay));
-      const response = await fetchPage(url);
-      let result = classifyLink(response);
+      let response: AuditResponse;
+      let result: AuditResult['result'];
+      for (let attempt = 1; ; attempt++) {
+        try {
+          response = await fetchPage(url);
+          result = classifyLink(response);
+          if (result !== 'broken' || !options.confirmFailures || attempt === 3) break;
+        } catch (error) {
+          if (!options.confirmFailures || attempt === 3 || options.signal?.aborted) throw error;
+        }
+        // Leave an unconfirmed external failure in the queue if a full retry won't fit.
+        const backoff = delay ? attempt * 1000 : 0;
+        if (now() - start + 20_000 + backoff >= budgetMs && new URL(url).origin !== origin) {
+          deferredExternal = true;
+          return null;
+        }
+        if (backoff) await new Promise(resolve => setTimeout(resolve, backoff));
+        if (outOfTime()) throw new Error('Check interrupted during retry');
+        requestsThisRun++;
+      }
       let reason: string | undefined;
       if (new URL(url).origin === origin && new URL(url).pathname.endsWith('/health') && response.status === 200) {
         try {
@@ -196,6 +246,10 @@ export async function auditSite(options: AuditOptions) {
     && now() - start < budgetMs * 0.8) {
     const url = queue[index++];
     if (freshHealth.has(url)) continue; // Already checked this slice; retain cursor positions.
+    if (retryInternal.has(url)) {
+      const old = results.findIndex(r => r.url === url);
+      if (old >= 0) results.splice(old, 1);
+    }
     const response = await request(url);
     requestsThisRun++;
     if (!response) {
@@ -238,12 +292,19 @@ export async function auditSite(options: AuditOptions) {
   const ordered = [...external].sort();
   const sampleStart = ordered.length ? ((sampleIndex % ordered.length) * externalLimit) % ordered.length : 0;
   const selected = new Set(Array.from({ length: Math.min(externalLimit, ordered.length) }, (_, n) => ordered[(sampleStart + n) % ordered.length]));
-  for (const url of ordered) {
+  for (const url of retryExternal) if (external.has(url)) selected.add(url);
+  for (const url of new Set([...retryExternal, ...ordered])) {
+    if (!external.has(url)) continue;
     if (outOfTime()) break;
     if (externalChecked.has(url) || !allowedExternal(url) || !selected.has(url) || blockedHosts.has(new URL(url).hostname)) continue;
+    if (retryExternal.has(url)) {
+      const old = results.findIndex(r => r.url === url);
+      if (old >= 0) results.splice(old, 1);
+    }
     await request(url);
-    externalChecked.add(url);
     requestsThisRun++;
+    if (options.signal?.aborted || deferredExternal) break;
+    externalChecked.add(url);
     if (requestsThisRun % 100 === 0) await checkpoint();
   }
   const pendingExternal = [...selected].some(url => allowedExternal(url) && !externalChecked.has(url) && !blockedHosts.has(new URL(url).hostname));

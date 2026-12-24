@@ -16,25 +16,33 @@ The HTTP health routes stay usable as readiness checks; monitoring reads JSON.
 ## Monitoring
 
 `site-health.yml` checks both health endpoints at minutes 7 and 37. It uses Node
-without npm installation or a full crawl. An unhealthy response, missing coverage,
-or stale check timestamp fails the job.
+without npm installation or a full crawl. After a failed check it waits 15 seconds and
+tries again, up to three attempts. Only the health monitor emails about
+ingestion, even when the link audit notices the same outage.
 
-Health, daily link checks and main branch verification each open a GitHub issue
-on failure. The shared monitor-alert workflow emails the first failure and
-recovery through Resend. Repeated failures keep the same issue open. If Resend
-rejects a message, the alert job fails and the next check retries it. The issue
-closes after Resend accepts the recovery email. Check Resend for delivery status.
-Repository Actions secrets ALERT_TO and ALERT_RESEND_KEY hold the recipient and
-a send-only key restricted to unityreleases.com. Pull requests and other branches
-do not run the alert job. A stopped Actions workflow cannot monitor its own absence.
+The scheduled monitors use Resend for confirmed failures and recovery.
+They record findings in their reports and GitHub warnings without opening
+issues or failing the workflow for a site problem. A broken monitor or rejected
+email still fails the workflow. Build and test failures use GitHub's own
+notifications. The command-line checks still exit nonzero for failures when
+run without `--monitor`.
+
+Each monitor restores state from the last successful main run and saves it
+after notification succeeds. State artifacts expire after 30 days. If state is
+lost, an ongoing problem can alert again. The Actions secrets ALERT_TO and
+ALERT_RESEND_KEY hold the recipient and a send-only key for unityreleases.com.
+A stopped Actions workflow cannot monitor its own absence.
 
 `site-links.yml` checks up to 2,000 internal URLs per daily run with a 20-minute
 budget. It saves a resumable queue in Actions cache and resumes later pages on
 the next run. At least 20% of the time budget is reserved for the external sample.
 The sample advances after each full crawl, independently of the calendar date.
-Reports include the crawl start time and distinguish partial from full coverage;
-an intentional saved slice can pass, but detected broken pages and blocked
-internal pages fail. Unexpected cancellation fails the run too. Atomic partial
+Failed link requests get up to two retries. Rate limits and access blocks stop
+further requests to that host. External HTTP 408 and 5xx responses must persist
+into a later daily check to trigger email. Unresolved links take priority over
+the sample. A skipped or blocked external URL cannot confirm recovery.
+New confirmed broken links include their referring pages in the alert.
+Reports distinguish partial from full coverage. Atomic partial
 reports are saved every 100 requests and on graceful interruption. Artifacts
 explicitly include the hidden output file. A lost cache restarts discovery.
 

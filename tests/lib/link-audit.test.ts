@@ -237,3 +237,53 @@ describe('fresh health on resumed slices', () => {
     });
   }
 });
+
+describe('scheduled link confirmation', () => {
+  const target = 'https://issuetracker.unity.com/api/v1.0/redirects/guid/UUM-159175';
+  const options = { origin, seeds: ['/'], delayMs: 0, confirmFailures: true };
+  const page = html('<a href="' + target + '">issue</a><a href="/next">next</a>');
+  it('retries temporary errors without recording duplicate failures', async () => {
+    let attempts = 0;
+    const report = await auditSite({ ...options, maxPages: 1, fetchPage: async url => {
+      if (url !== target) return page;
+      if (++attempts === 1) throw new Error('timeout');
+      return html('', attempts === 2 ? 503 : 200, target);
+    } });
+    expect(report).toMatchObject({ broken: 0, requestsThisRun: 4 });
+    expect(report.results.filter(r => r.url === target)).toHaveLength(1);
+  });
+  it('checks unresolved external links first even outside the next sample', async () => {
+    let saved!: AuditCheckpoint;
+    const failed = await auditSite({ ...options, maxPages: 1, onCheckpoint: async s => { saved = structuredClone(s); },
+      fetchPage: async url => url === target ? html('', 503, url) : page });
+    expect(failed).toMatchObject({ broken: 1, requestsThisRun: 4 });
+    const recovered = await auditSite({ ...options, resume: saved, externalLimit: 0,
+      recheck: failed.results.filter(row => row.result === 'broken'), fetchPage: async url => html('', 200, url) });
+    expect(recovered.broken).toBe(0);
+    expect(recovered.results.filter(r => r.url === target).map(r => r.result)).toEqual(['reachable']);
+  });
+  it('defers a late 503 without losing its place or claiming success', async () => {
+    const report = await auditSite({ ...options, budgetMs: 1000, maxPages: 1,
+      fetchPage: async url => url === target ? html('', 503, url) : page });
+    expect(report).toMatchObject({ broken: 0, crawlComplete: false });
+    expect(report.results.find(r => r.url === target)?.result).toBe('unverified');
+  });
+  it('does not retry rate limits or hide a confirmed broken internal link', async () => {
+    const report = await auditSite({ ...options, fetchPage: async url => url === target ? html('', 429, url)
+      : url === origin + '/' ? page : html('', 404, url) });
+    expect(report).toMatchObject({ broken: 1, requestsThisRun: 5 });
+  });
+});
+
+it('refreshes failed internal pages on resume without growing or losing the queue', async () => {
+  let saved!: AuditCheckpoint;
+  const onCheckpoint = async (state: AuditCheckpoint) => { saved = structuredClone(state); };
+  const options = { origin, delayMs: 0, maxPages: 1, onCheckpoint };
+  const failed = await auditSite({ ...options, seeds: ['/bad', '/next'], fetchPage: async url => html('', 500, url) });
+  const report = await auditSite({ ...options, resume: saved, recheck: failed.results.filter(r => r.result === 'broken'),
+    fetchPage: async url => html('', 200, url) });
+  expect(saved.queue).toEqual([origin + '/bad', origin + '/next']);
+  expect(saved.index).toBe(1);
+  expect(report.broken).toBe(0);
+  expect(report.results.filter(r => r.url === origin + '/bad')).toHaveLength(1);
+});

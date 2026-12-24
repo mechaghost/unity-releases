@@ -1,6 +1,6 @@
 import { mkdir, writeFile, appendFile, readFile, rename } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { auditSite, auditExitCode, type AuditCheckpoint } from '../src/lib/link-audit';
+import { auditSite, auditExitCode, type AuditCheckpoint, type AuditResult } from '../src/lib/link-audit';
 
 function arg(name: string, fallback: string) {
   const index = process.argv.indexOf('--' + name);
@@ -30,7 +30,14 @@ async function main() {
     await writeFile(path + '.tmp', JSON.stringify(data) + '\n');
     await rename(path + '.tmp', path);
   }
+  const monitor = process.argv.includes('--monitor');
+  let recheck: AuditResult[] = [];
+  if (monitor) {
+    try { recheck = JSON.parse(await readFile('.artifacts/state.json', 'utf8')).links ?? []; }
+    catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  }
   const report = await auditSite({
+    recheck, confirmFailures: monitor,
     origin, maxPages: integer('max-pages', 12000, 20000),
     externalLimit: integer('external-limit', 250, 5000),
     sampleIndex: integer('sample-index', Math.floor(Date.now() / 86_400_000), Number.MAX_SAFE_INTEGER),
@@ -51,6 +58,7 @@ async function main() {
   console.log(summary);
   for (const result of report.results.filter(r => r.result === 'broken').slice(0,20)) console.error(`${result.status ?? ''} ${result.url} ${result.reason ?? ''}`);
   if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, `## Site link check\n\n${summary}\n\nUnverified includes blocked hosts, network failures, and URLs outside this run's limits. See the uploaded JSON for exact URLs and referring pages.\n`);
+  if (monitor && !report.interrupted && report.healthComplete) return;
   // A saved queue is an intentional slice, not evidence that unchecked pages passed.
   process.exitCode = report.interrupted || !report.healthComplete ? 2 : resumePath && !process.argv.includes('--require-complete')
     ? report.broken > 0 || report.blockedInternal ? 1 : 0

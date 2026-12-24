@@ -15,57 +15,58 @@ test("HTTP 200 stale, missing coverage, old timestamps and network errors fail m
   expect((await checkHealth("https://example.test", async () => { throw new Error("offline"); }, now)).status).toBe("failed");
 });
 
-function setup() {
-  const issues: any[] = [];
-  const api = {
-    listForRepo: vi.fn(),
-    create: vi.fn(async args => {
-      const data = { ...args, user: { login: "github-actions[bot]" }, number: issues.length + 1, html_url: "https://example.test/issue" };
-      issues.push(data);
-      return { data };
-    }),
-    createComment: vi.fn(),
-    update: vi.fn(async args => Object.assign(issues[args.issue_number - 1], args))
-  };
-  const github = { rest: { issues: api }, paginate: async () => issues.filter(i => i.state !== "closed") };
-  const context = { repo: { owner: "test", repo: "repo" }, serverUrl: "https://github.com", runId: 1 };
-  const send = vi.fn();
-  const check = (failed: boolean, monitor = "health") =>
-    reconcile({ github, context, failed, monitor, send, details: "poll-resources failed" });
-  return { issues, api, send, check };
-}
-
-test("only one email per transition, with independent incidents for each monitor", async () => {
-  const { issues, api, send, check } = setup();
-  issues.push({ user: { login: "someone" }, body: "<!-- unity-releases-health-monitor-v1 -->" });
-  await check(false);
-  await check(true);
-  await check(true);
-  expect(send).toHaveBeenCalledOnce();
-  expect(send).toHaveBeenCalledWith(expect.objectContaining({ text: expect.stringContaining("poll-resources failed") }));
-  await check(true, "links");
-  await check(false);
-  await check(false);
-  expect(api.create).toHaveBeenCalledTimes(2);
-  expect(api.createComment).toHaveBeenCalledOnce();
-  expect(issues.map(i => i.state)).toEqual([undefined, "closed", undefined]);
-  expect(send.mock.calls.map(([mail]) => mail.key)).toEqual([
-    "unity-releases-health-2-failed", "unity-releases-links-3-failed", "unity-releases-health-2-recovered"
-  ]);
+test("health retries clear a transient failure and stop after three bad reads", async () => {
+  const { confirmHealth } = await import(moduleUrl);
+  const check = vi.fn().mockResolvedValueOnce({ status: "failed" }).mockResolvedValueOnce({ status: "ok" })
+    .mockResolvedValue({ status: "failed" });
+  expect((await confirmHealth(check, vi.fn())).status).toBe("ok");
+  expect(check).toHaveBeenCalledTimes(2);
+  expect((await confirmHealth(check, vi.fn())).status).toBe("failed");
+  expect(check).toHaveBeenCalledTimes(5);
 });
 
-test("mail errors leave the issue open for the next run to retry", async () => {
-  const { api, send, check } = setup();
-  send.mockRejectedValueOnce(new Error("offline"));
-  await expect(check(true)).rejects.toThrow("offline");
-  expect(api.update).not.toHaveBeenCalled();
-  await check(true);
+const origin = "https://unityreleases.com";
+const url = "https://issuetracker.unity.com/api/v1.0/redirects/guid/UUM-159175";
+const link = { url, status: 404, result: "broken", references: [origin + "/releases/7000.0.0a22"] };
+const run = { monitor: "links", runId: "15", runUrl: "https://github.com/test" };
+
+test("only confirmed link transitions send mail and an unverified URL cannot trigger recovery", async () => {
+  const send = vi.fn();
+  let previous = {};
+  for (const result of ["broken", "broken", "blocked", "unverified", "reachable", "reachable"]) {
+    previous = await reconcile({ ...run, previous, send, report: { origin, results: [{ ...link, result }] } });
+    if (result !== "reachable") expect(send).toHaveBeenCalledOnce();
+  }
+  expect(send.mock.calls.map(([mail]) => mail.key)).toEqual(["unity-releases-links-15-failed", "unity-releases-links-15-recovered"]);
+  expect(send.mock.calls[0][0].text).toContain(link.references[0]);
+  expect(send.mock.calls[0][0].text).toContain(url);
+});
+
+test("health owns ingestion alerts and failed email delivery cannot advance state", async () => {
+  const send = vi.fn().mockRejectedValueOnce(new Error("offline"));
+  await reconcile({ ...run, send, report: { origin, results: [{ ...link, url: origin + "/api/health" }] } });
+  expect(send).not.toHaveBeenCalled();
+  const args = { ...run, send, monitor: "health", report: { checks: [{ path: "/api/health", ok: false, error: "poll-resources failed" }] } };
+  await expect(reconcile(args)).rejects.toThrow("offline");
+  const previous = await reconcile(args);
   expect(send.mock.calls[0]).toEqual(send.mock.calls[1]);
-  send.mockRejectedValueOnce(new Error("offline"));
-  await expect(check(false)).rejects.toThrow("offline");
-  expect(api.createComment).not.toHaveBeenCalled();
-  await check(false);
-  expect(send.mock.calls[2]).toEqual(send.mock.calls[3]);
-  expect(api.create).toHaveBeenCalledOnce();
-  expect(api.createComment).toHaveBeenCalledOnce();
+  await reconcile({ ...args, previous, report: { checks: [{ ok: true }] } });
+  expect(send.mock.calls[2][0].subject).toContain("Recovered");
+});
+
+test("a temporary Unity outage is queued, confirmed on a later run, and never silently cleared", async () => {
+  const send = vi.fn();
+  const report = { origin, results: [{ ...link, status: 503 }] };
+  const first = await reconcile({ ...run, send, report });
+  expect(first.links[0].pending).toBe(true);
+  expect(send).not.toHaveBeenCalled();
+  const ok = { origin, results: [{ ...link, status: 200, result: "reachable" }] };
+  expect((await reconcile({ ...run, send, report: ok, previous: first })).links).toEqual([]);
+  expect(send).not.toHaveBeenCalled();
+  const second = await reconcile({ ...run, runId: "16", send, report, previous: first });
+  expect(send).toHaveBeenCalledOnce();
+  await reconcile({ ...run, runId: "17", send, report, previous: second });
+  expect(send).toHaveBeenCalledOnce();
+  await reconcile({ ...run, runId: "18", send, report: ok, previous: second });
+  expect(send).toHaveBeenCalledTimes(2);
 });

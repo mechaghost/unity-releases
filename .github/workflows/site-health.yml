@@ -5,6 +5,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: production-ingestion-health
   cancel-in-progress: false
@@ -12,16 +13,18 @@ jobs:
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    outputs:
-      details: ${{ steps.health.outputs.details }}
+    if: github.ref == 'refs/heads/main'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - uses: ./.github/actions/monitor-state
+        with:
+          monitor: health
       - name: Check data freshness
         id: health
-        run: node scripts/check-health.mjs
+        run: node scripts/check-health.mjs --monitor
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,17 +33,16 @@ jobs:
           include-hidden-files: true
           retention-days: 14
 
-  alert:
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: check
-    permissions:
-      contents: read
-      issues: write
-    uses: ./.github/workflows/monitor-alert.yml
-    with:
-      monitor: health
-      result: ${{ needs.check.result }}
-      details: ${{ needs.check.outputs.details }}
-    secrets:
-      ALERT_RESEND_KEY: ${{ secrets.ALERT_RESEND_KEY }}
-      ALERT_TO: ${{ secrets.ALERT_TO }}
+      - name: Notify on confirmed changes
+        run: node scripts/health-incident.cjs
+        env:
+          MONITOR: health
+          ALERT_RESEND_KEY: ${{ secrets.ALERT_RESEND_KEY }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: monitor-state-health
+          path: .artifacts/state.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

@@ -45,17 +45,3 @@ jobs:
             test-results/
             playwright-report/
           if-no-files-found: ignore
-
-  alert:
-    if: always() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !cancelled()
-    needs: regression
-    permissions:
-      contents: read
-      issues: write
-    uses: ./.github/workflows/monitor-alert.yml
-    with:
-      monitor: verification
-      result: ${{ needs.regression.result }}
-    secrets:
-      ALERT_RESEND_KEY: ${{ secrets.ALERT_RESEND_KEY }}
-      ALERT_TO: ${{ secrets.ALERT_TO }}

@@ -1,4 +1,4 @@
-import { appendFile, mkdir, writeFile } from 'node:fs/promises';
+import { mkdir, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 
 export async function checkHealth(origin, fetchImpl = fetch, now = Date.now()) {
@@ -27,14 +27,22 @@ export async function checkHealth(origin, fetchImpl = fetch, now = Date.now()) {
   return { status: checks.every(c => c.ok) ? 'ok' : 'failed', checkedAt: new Date(now).toISOString(), checks };
 }
 
+export async function confirmHealth(check, pause = () => new Promise(resolve => setTimeout(resolve, 15000))) {
+  let report = await check();
+  for (let retry = 0; retry < 2 && report.status !== 'ok'; retry++) {
+    await pause();
+    report = await check();
+  }
+  return report;
+}
+
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = await checkHealth(process.env.SITE_ORIGIN ?? 'https://unityreleases.com');
+  const monitor = process.argv.includes('--monitor');
+  const check = () => checkHealth(process.env.SITE_ORIGIN ?? 'https://unityreleases.com');
+  const report = await (monitor ? confirmHealth(check) : check());
   await mkdir('.artifacts', { recursive: true });
   await writeFile('.artifacts/health.json', JSON.stringify(report, null, 2) + '\n');
-  if (process.env.GITHUB_OUTPUT) {
-    const details = report.checks.filter(c => !c.ok).map(c => c.path + ' ' + c.error).join(' | ');
-    await appendFile(process.env.GITHUB_OUTPUT, 'details=' + details.replace(/[\r\n]/g, ' ').slice(0, 1500) + '\n');
-  }
   console.log(JSON.stringify(report));
-  process.exitCode = report.status === 'ok' ? 0 : 1;
+  // In monitor mode, the notification step owns the result. Script errors still fail CI.
+  if (!monitor && report.status !== 'ok') process.exitCode = 1;
 }
