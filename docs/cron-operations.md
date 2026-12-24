@@ -51,7 +51,12 @@ Resource discovery now uses the content sitemap and resource index. On November 
 the removed `https://unity.com/resources/sitemap.xml` returned HTTP 200 but zero
 parsed entries (SHA-256 `1214c52cace28c40b45da48b46ef96fe9ad1bb0584cde1ba6f66c9a70a5ed5df`).
 The content sitemap had 809 resources; all nine index URLs were in that set.
-Historical URL rechecks remain enabled; discovery absence does not retire content.
+Historical URLs are still checked. Absence from discovery alone never retires content.
+For a new redirect to a known Unity product page, the collector checks the
+canonical URL, heading and body, then requests the original URL again without
+following redirects. Only a direct 301 or 308 to that same page retires the
+resource. Temporary moves, unknown products and mismatches preserve the record
+and fail the run. Previously verified URL pairs retain their exact checks.
 
 ## Rollback
 

@@ -248,3 +248,43 @@ test('unverified redirects fail without retiring or overwriting existing data', 
  expect(mocks.markResourceUnavailable).not.toHaveBeenCalled();
  expect(mocks.upsertResource).not.toHaveBeenCalled();
 });
+
+function mockProductMove(destination = "https://unity.com/products/playworks") {
+  const oldUrl = "https://unity.com/resources/new-case-study";
+  const text = readFileSync("tests/fixtures/resources/ai2-thor-session.report.html", "utf8")
+    .replaceAll("https://unity.com/solutions/robotics", destination);
+  mocks.listResourceRechecks.mockResolvedValue([{ url: oldUrl, lastmod: null }]);
+  mocks.fetchHtmlWithRetry.mockImplementation(async target => target === oldUrl
+    ? { url: oldUrl, finalUrl: destination, status: 200, text } : source(html));
+  return oldUrl;
+}
+
+test.each([[308, "/products/playworks"], [301, "https://unity.com/products/playworks"]])(
+  "new direct permanent product redirect (%i) leaves other updates intact", async (status, location) => {
+    const oldUrl = mockProductMove();
+    mocks.fetchText.mockResolvedValueOnce({ status, location });
+    await pollResources();
+    expect(mocks.fetchText).toHaveBeenCalledWith(oldUrl, expect.objectContaining({ redirect: "manual" }));
+    expect(mocks.markResourceUnavailable).toHaveBeenCalledExactlyOnceWith({}, oldUrl);
+    expect(mocks.upsertResource).toHaveBeenCalledTimes(1);
+  }
+);
+
+test.each([[302, "/products/playworks"], [307, "/products/playworks"], [308, null],
+  [308, "/products/tapjoy"], [301, "https://example.org/products/playworks"]])(
+  "ambiguous first hop (%i to %s) preserves the old resource", async (status, location) => {
+    const oldUrl = mockProductMove();
+    mocks.fetchText.mockResolvedValueOnce({ status, location });
+    await expect(pollResources()).rejects.toThrow("Resource ingestion failed");
+    expect(mocks.markResourceUnavailable).not.toHaveBeenCalled();
+    expect(mocks.recordResourceCheckAttempt).toHaveBeenCalledWith(oldUrl);
+    expect(mocks.upsertResource).toHaveBeenCalledTimes(1);
+  }
+);
+test.each(["https://unity.com/products/unknown", "https://example.org/products/playworks",
+  "https://unity.com/products/playworks?error=1"])("rejects unexpected product destination %s", async destination => {
+  mockProductMove(destination);
+  await expect(pollResources()).rejects.toThrow("Resource ingestion failed");
+  expect(mocks.fetchText).toHaveBeenCalledTimes(2);
+  expect(mocks.markResourceUnavailable).not.toHaveBeenCalled();
+});

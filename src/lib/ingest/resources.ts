@@ -130,6 +130,14 @@ function genuinePage(html: string, url: string) {
 
 // Exact source-to-destination pairs verified against live Unity pages.
 const VERIFIED_RESOURCE_RETIREMENTS = new Map([
+  ["https://unity.com/resources/bigo-live", "/products/unity-ads"],
+  ["https://unity.com/resources/calm", "/products/playworks"],
+  ["https://unity.com/resources/eyewind", "/products/unity-ads"],
+  ["https://unity.com/resources/jam-city", "/products/levelplay"],
+  ["https://unity.com/resources/kwalee", "/products/unity-ads"],
+  ["https://unity.com/resources/lucky-day", "/products/levelplay"],
+  ["https://unity.com/resources/neowiz", "/products/tapjoy"],
+  ["https://unity.com/resources/tapas", "/products/tapjoy"],
   ["https://unity.com/resources/huuuge-casino-slots", "/products/tapjoy"],
   ["https://unity.com/resources/dish-retail-wireless", "/products/aura"],
   ["https://unity.com/resources/dh-games-idle-heroes", "/products/unity-ads"],
@@ -184,6 +192,18 @@ const VERIFIED_RESOURCE_RETIREMENTS = new Map([
 
 // Recheck active rows after an allowlist change instead of waiting for the weekly scan.
 export const VERIFIED_RESOURCE_RETIREMENT_URLS = [...VERIFIED_RESOURCE_RETIREMENTS.keys()];
+
+// Only consider product pages already verified for other retired resources.
+// The caller must also confirm a permanent redirect directly to this page.
+const productDestinations = new Set([...VERIFIED_RESOURCE_RETIREMENTS.values()]
+  .filter(path => path.startsWith("/products/"))
+  .map(path => "https://unity.com" + path));
+
+export function isProductRedirectCandidate(source: FetchedSource): boolean {
+  return source.status === 200 && /^https:\/\/unity\.com\/resources\/[a-z0-9-]+\/?$/.test(source.url) &&
+    !VERIFIED_RESOURCE_RETIREMENTS.has(source.url.replace(/\/$/, "")) &&
+    productDestinations.has(source.finalUrl) && genuinePage(source.text, source.finalUrl) !== null;
+}
 
 /** Confirmed redirects to genuine nonresource Unity pages end availability. */
 export function isNonResourceRedirect(source: FetchedSource): boolean {

@@ -56,6 +56,14 @@ test.each(['canonical','content','error','external','unchanged','status'])('ambi
 });
 
 test.each([
+ ['bigo-live', 'products/unity-ads'],
+ ['calm', 'products/playworks'],
+ ['eyewind', 'products/unity-ads'],
+ ['jam-city', 'products/levelplay'],
+ ['kwalee', 'products/unity-ads'],
+ ['lucky-day', 'products/levelplay'],
+ ['neowiz', 'products/tapjoy'],
+ ['tapas', 'products/tapjoy'],
  ['megajoy', 'products/unity-ads'],
  ['amanotes', 'products/levelplay'],
  ['amanotes-magic-tiles-3', 'products/levelplay'],

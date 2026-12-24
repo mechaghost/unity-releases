@@ -5,6 +5,7 @@ import { fetchHtmlWithRetry, HttpStatusError, runWithConcurrency } from "../lib/
 import {
   parseResourcePage,
   isNonResourceRedirect,
+  isProductRedirectCandidate,
   parseResourcesIndex,
   parseResourcesSitemap,
   mergeResourceEntries,
@@ -56,6 +57,15 @@ export async function fetchResourceDiscovery(url: string): Promise<FetchedSource
     await new Promise(resolve => setTimeout(resolve, 300 * 3 ** attempt));
   }
   throw new Error(`Resource discovery retries exhausted: ${url}`);
+}
+
+// fetch follows redirects, so the landing page alone cannot distinguish a
+// temporary detour from a permanent move. Recheck only new product redirects.
+async function confirmsProductMove(source: FetchedSource): Promise<boolean> {
+  if (!isProductRedirectCandidate(source)) return false;
+  const first = await fetchText(source.url, { redirect: "manual", timeoutMs: REQUEST_TIMEOUT_MS });
+  return (first.status === 301 || first.status === 308) && !!first.location &&
+    new URL(first.location, source.url).href === source.finalUrl;
 }
 
 export async function pollResources() {
@@ -132,7 +142,7 @@ export async function pollResources() {
         throw error;
       }
       stats.fetched += 1;
-      if (isNonResourceRedirect(fetched)) {
+      if (isNonResourceRedirect(fetched) || await confirmsProductMove(fetched)) {
         await withIngestionTransaction("resources", "poll-resources-item", client => markResourceUnavailable(client, entry.url));
         console.log(JSON.stringify({ event: "resource_nonresource_redirect", url: entry.url,
           finalUrl: fetched.finalUrl, httpStatus: fetched.status, action: "mark_unavailable" }));

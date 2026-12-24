@@ -40,3 +40,13 @@ test("explicit opt-out preserves a caller's own request budget", async () => {
   expect((await fetchText("https://example.test", { retries: 0 })).status).toBe(429);
   expect(fetch).toHaveBeenCalledTimes(1);
 });
+
+test("manual mode exposes the first redirect without following it", async () => {
+  const fetch = vi.fn().mockResolvedValue(new Response(null, {
+    status: 308, headers: { location: "/products/tapjoy" }
+  }));
+  vi.stubGlobal("fetch", fetch);
+  const url = "https://unity.com/resources/tapas";
+  expect(await fetchText(url, { redirect: "manual" })).toMatchObject({ status: 308, location: "/products/tapjoy" });
+  expect(fetch).toHaveBeenCalledWith(url, expect.objectContaining({ redirect: "manual" }));
+});
