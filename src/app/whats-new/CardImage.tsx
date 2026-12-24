@@ -14,6 +14,8 @@ export function CardImage({ image, compact, eager, highPriority }: Props) {
     : "(max-width: 650px) calc(100vw - 26px), (max-width: 1024px) 48vw, min(530px, calc(50vw - 154px))";
   const { props } = getImageProps({
     src: image.src,
+    // Avoid bursts of on-demand resizes as readers scroll through local WebP cards.
+    unoptimized: !compact && !eager && image.src.startsWith("/images/release-guides/"),
     alt: compact ? "" : image.alt,
     width: image.width,
     height: image.height,

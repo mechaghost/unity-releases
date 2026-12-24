@@ -80,7 +80,7 @@ test("Unity 6.7 shows official launch highlights and support details", async ({ 
     .toHaveAttribute("href", "https://unity.com/releases/editor/whats-new/6000.7.0f1");
   await expect(page.getByRole("link", { name: "Technical notes", exact: true })).toHaveAttribute("href", "/explorer?minorLine=6000.7");
   const features = page.getByRole("region", { name: "Features" });
-  await expect(features.getByRole("article")).toHaveCount(10);
+  await expect(features.getByRole("article")).toHaveCount(16);
   await expect(features.getByText("Preview at launch", { exact: true })).toHaveCount(2);
   await page.locator(".guide-support summary").click();
   await expect(page.locator(".guide-support")).toContainText("December 2028");

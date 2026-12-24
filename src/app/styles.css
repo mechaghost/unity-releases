@@ -1993,6 +1993,7 @@ h4 { font-size: var(--text-md); line-height: var(--leading-md); font-weight: var
 }
 
 .page-header p { color: var(--text-muted); }
+.page-header p a { text-decoration: underline; }
 
 .page-header__actions {
   display: flex;
