@@ -17,10 +17,16 @@ The HTTP health routes stay usable as readiness checks; monitoring reads JSON.
 
 `site-health.yml` checks both health endpoints at minutes 7 and 37. It uses Node
 without npm installation or a full crawl. An unhealthy response, missing coverage,
-or stale check timestamp fails the job. It opens one GitHub issue per outage and
-closes that issue after recovery. GitHub notification delivery follows the user's
-repository notification settings. Actions schedules are best-effort, not an alert
-delivery SLA. A stopped Actions workflow cannot monitor its own absence.
+or stale check timestamp fails the job.
+
+Health, daily link checks and main branch verification each open a GitHub issue
+on failure. The shared monitor-alert workflow emails the first failure and
+recovery through Resend. Repeated failures keep the same issue open. If Resend
+rejects a message, the alert job fails and the next check retries it. The issue
+closes after Resend accepts the recovery email. Check Resend for delivery status.
+Repository Actions secrets ALERT_TO and ALERT_RESEND_KEY hold the recipient and
+a send-only key restricted to unityreleases.com. Pull requests and other branches
+do not run the alert job. A stopped Actions workflow cannot monitor its own absence.
 
 `site-links.yml` checks up to 2,000 internal URLs per daily run with a 20-minute
 budget. It saves a resumable queue in Actions cache and resumes later pages on

@@ -1,0 +1,34 @@
+name: Monitor alerts
+on:
+  workflow_call:
+    inputs:
+      monitor: { required: true, type: string }
+      result: { required: true, type: string }
+      details: { type: string, default: '' }
+    secrets:
+      ALERT_RESEND_KEY: { required: true }
+      ALERT_TO: { required: true }
+permissions:
+  contents: read
+  issues: write
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        env:
+          ALERT_RESEND_KEY: ${{ secrets.ALERT_RESEND_KEY }}
+          ALERT_TO: ${{ secrets.ALERT_TO }}
+          MONITOR: ${{ inputs.monitor }}
+          RESULT: ${{ inputs.result }}
+          DETAILS: ${{ inputs.details }}
+        with:
+          script: |
+            const reconcile = require('./scripts/health-incident.cjs');
+            await reconcile({ github, context, monitor: process.env.MONITOR,
+              failed: process.env.RESULT !== 'success',
+              details: process.env.DETAILS || `Check result: ${process.env.RESULT}. See the workflow run for details.` });
