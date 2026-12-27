@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unity Releases | Site review | December 27, 2026</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142b30;--muted:#4d6267;--line:#cad8d7;--green:#00665a;--rust:#a03913;--paper:#f8faf8;color:var(--ink);background:var(--paper);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;scroll-padding-top:75px}
+body,h1,h2,h3,p,figure{margin:0}
+a{color:var(--green);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #9d4d08;outline-offset:4px}
+.wrap{max-width:1170px;padding:0 36px;margin:auto}
+nav{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav .wrap,.links,.row,.actions,.files{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+nav .wrap{min-height:60px;justify-content:space-between}
+nav a,.brand,.files a{text-decoration:none;font-size:.91rem;font-weight:600;color:var(--ink)}
+nav a:hover,.files a:hover{text-decoration:underline}
+.brand{display:flex;gap:10px;align-items:center;letter-spacing:-.035em;font-weight:750;font-size:1rem}
+.mark{display:inline-block;width:23px;height:23px;background:linear-gradient(90deg,var(--green) 30%,transparent 30% 38%,var(--green) 38% 65%,transparent 65% 73%,var(--green) 73%);clip-path:polygon(0 46%,36% 46%,36% 20%,71% 20%,71% 0,100% 0,100% 100%,0 100%)}
+header{background:#113639;color:white;padding:48px 0 0}
+.eyebrow,.num,.tag,th,small,summary span{font:600 .77rem/1.45 ui-monospace,"SFMono-Regular",Consolas,monospace;text-transform:uppercase;letter-spacing:.065em}
+header .eyebrow{color:#a6e9d4}
+h1,h2,h3,h4{line-height:1.12;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.7vw,4.6rem);max-width:900px;margin:18px 0 22px;font-weight:670}
+header p{max-width:775px;color:#e1eeeb;font-size:1.18rem}
+.totals{border-top:1px solid #486465;margin-top:34px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding:22px 0 28px}
+.totals strong{font-size:2rem;line-height:1.3;font-weight:550;letter-spacing:-.035em;display:block}
+.totals span{color:#c5dedb;font-size:.93rem}
+section{padding:50px 0;border-bottom:1px solid var(--line)}
+.num{color:var(--green);display:block;margin-bottom:10px}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);font-weight:650}
+.lede{font-size:1.08rem;color:var(--muted);max-width:805px;margin:12px 0 24px}
+h3{font-size:1.43rem;margin:30px 0 10px;font-weight:650}
+h4{font-size:1.13rem;margin:0 0 8px;letter-spacing:-.023em}
+p+p{margin-top:12px}
+code,.source{font: .84em/1.6 ui-monospace,"SFMono-Regular",Consolas,monospace;overflow-wrap:anywhere;color:#284f54}
+code{background:#e8f0ee;padding:.1em .23em;border-radius:3px}
+.ranks{list-style:none;margin:22px 0 8px;padding:0;counter-reset:priority}
+.ranks li{display:grid;grid-template-columns:32px 1fr 125px;padding:19px 0;gap:18px;counter-increment:priority;border-top:1px solid var(--line);align-items:start}
+.ranks li::before{content:counter(priority,decimal-leading-zero);color:var(--green);font:600 1.14rem/1.4 ui-monospace,monospace}
+.ranks strong{display:block;line-height:1.35;font-size:1.13rem;letter-spacing:-.018em;margin-bottom:5px}
+.ranks p{color:var(--muted);max-width:780px}
+.ranks .tag{justify-self:end;border:1px solid #d9b9a7;color:var(--rust);border-radius:5px;padding:4px 8px}
+.ranks .later{color:#325a5e;border-color:#a4bfbd}
+.control{display:flex;align-items:center;gap:12px;margin:20px 0;flex-wrap:wrap}
+label{font-size:.87rem;font-weight:650}
+select,button{font:inherit;font-size:.92rem;min-height:42px;color:var(--ink);background:white;padding:8px 12px;border-radius:6px;border:1px solid #94aaa9;max-width:100%;cursor:pointer}
+select{padding-right:26px}
+button[aria-pressed=true]{color:#fff;background:var(--green);border-color:var(--green)}
+button:hover,select:hover{border-color:var(--green)}
+.panel,.sheet{background:white;border-radius:12px;border:1px solid var(--line);padding:24px;min-width:0}
+.beforeafter{display:grid;grid-template-columns:minmax(300px,.98fr) 1.45fr;gap:30px;align-items:start}
+.beforeafter h3{font-size:1.69rem;margin:8px 0 16px}
+.source{margin-top:18px;padding-top:12px;border-top:1px solid var(--line)}
+.beforeafter .tag{color:var(--rust)}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair figure{min-width:0}
+figure img{display:block;width:100%;height:auto;border-radius:5px;border:1px solid var(--line)}
+figcaption{font-size:.87rem;line-height:1.45;font-weight:600;margin:0 0 7px}
+.pair figure+figure figcaption{color:var(--green)}
+.pair.wide{grid-template-columns:1fr}
+.pair.wide img{aspect-ratio:2.5;object-fit:cover;object-position:top}
+.pair.wide.center img{object-position:center}
+.hint{font-size:.89rem;color:var(--muted);max-width:780px;margin-top:12px}
+details{border-top:1px solid var(--line);padding:16px 0}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{font-weight:650;font-size:1.06rem;cursor:pointer;min-height:30px;line-height:1.4}
+summary span{color:var(--green);margin-right:9px}
+details p{margin:9px 0 0;max-width:850px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0}
+.grid p{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:.91rem;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:10px 11px;border-bottom:1px solid #dce5e3;white-space:nowrap}
+th{color:#446265;font-size:.71rem;background:#edf4f1}
+th:first-child,td:first-child{text-align:left;font-weight:600}
+tbody tr:hover{background:#f1f8f4}
+.sheet{padding:0;overflow-x:auto;margin:10px 0 12px}
+table tr:last-child td{border:0}
+td a{text-decoration:none}
+td a:hover{text-decoration:underline}
+.bar{width:30%;min-width:155px}
+.track{display:flex;gap:10px;align-items:center;justify-content:space-between}
+.line{height:9px;border-radius:2px;background:#e9efee;flex:1;min-width:68px;position:relative}
+.line i{display:block;height:100%;background:#168474;border-radius:2px}
+.track b{font-weight:600;min-width:46px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:15px;font-size:.85rem;color:var(--muted)}
+.legend span:before{content:"";display:inline-block;width:12px;height:12px;background:var(--hue);margin-right:6px;border-radius:2px;vertical-align:-1px}
+.stack{display:flex;overflow:hidden;height:26px;border-radius:4px}
+.stack i{background:var(--hue)}
+.breakdown{margin-top:17px;background:#edf4f1;border-radius:10px;padding:20px}
+.breakdown .control{margin:0 0 16px}
+.breakdown p{font-size:.92rem}
+ul{padding-left:1.15rem}
+li{margin:5px 0}
+.gallery{display:grid;grid-template-columns:minmax(270px,1fr) 1.5fr;gap:28px;align-items:start}
+.gallery figure img{height:480px;object-fit:contain;object-position:center;background:#e3eeeb}
+.gallery h3{margin-top:0}
+.gallery select{width:100%}
+.gallery p{margin-bottom:15px}
+.files{margin:22px 0 0}
+.files a{border-bottom:2px solid var(--green);padding:6px 0;color:var(--green)}
+footer{padding:22px 0 45px;font-size:.84rem;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:920px){.wrap{padding-inline:22px}.beforeafter{grid-template-columns:1fr}.pair{max-width:650px;margin:auto}.pair.wide{max-width:none;width:100%;grid-template-columns:1fr 1fr}.pair.wide img{aspect-ratio:auto}.links{gap:13px}nav .wrap{gap:8px}.gallery{grid-template-columns:1fr 1fr}.grid{grid-template-columns:1fr}}
+@media(max-width:690px){.wrap{padding-inline:16px}nav{position:static}nav .wrap{padding-block:12px}.links{width:100%;justify-content:space-between;gap:4px 8px}.links a{font-size:.82rem;min-height:28px;display:flex;align-items:center}.totals{grid-template-columns:1fr 1fr;margin-top:24px}.totals span{font-size:.82rem}.totals strong{font-size:1.7rem}header{padding-top:28px}header p,.lede{font-size:1rem}section{padding:32px 0} .panel,.breakdown{padding:15px}.gallery{grid-template-columns:1fr;gap:10px}.gallery figure img{height:410px}.pair,.pair.wide{grid-template-columns:1fr;gap:18px}.pair{max-width:320px}.pair.wide{max-width:100%}.ranks li{grid-template-columns:26px 1fr;gap:8px 10px}.ranks .tag{grid-column:2;justify-self:start;font-size:.7rem}th,td{padding:8px}.control{gap:9px}.control select{width:100%}.files{gap:10px 20px}h3{font-size:1.25rem}summary span{display:block;margin-bottom:5px}select,button{font-size:1rem}}
+@media print{body{background:white}.wrap{max-width:100%;padding:0}nav,.control,button,.hint,.files{display:none}header{padding:12px 0;background:white}header,header .eyebrow,header p,.totals span{color:var(--ink)}h1{font-size:34px}section{padding:12px 0}section h2,h3{break-after:avoid}.panel,details,figure,.sheet{break-inside:avoid}table,th{font-size:10px}th,td{padding:4px}.beforeafter{grid-template-columns:1fr}.pair{display:flex;max-width:85%}.pair figure{max-width:48%}.pair img{max-height:390px;object-fit:contain}.sheet{overflow:visible}.gallery{display:block}.gallery figure{display:none}.grid{display:block}.panel{margin-bottom:12px}.ranks li{break-inside:avoid}a{color:inherit}.bar{min-width:110px}*{print-color-adjust:exact}}
+@media screen and (max-width:820px){
+.sheet{overflow:visible;border:0;background:none}
+.sheet table,.sheet tbody{display:block}
+.sheet thead{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.sheet tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);background:white;border-radius:9px;margin:10px 0;padding:14px;gap:12px}
+.sheet td{display:block;white-space:normal;text-align:left;padding:0;border:0;font-size:.91rem;line-height:1.25}
+.sheet td:first-child{grid-column:1/-1;font-size:1rem}
+.sheet td:not(:first-child)::before{content:attr(data-label);display:block;font-size:.75rem;color:var(--muted);margin-bottom:4px}
+.sheet td.bar{grid-column:1/-1;grid-row:2;width:100%}
+.sheet td:nth-child(7){grid-row:3;grid-column:3}
+.sheet table:not(:has(.bar)) tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sheet .track{gap:12px}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Report"><div class="wrap"><a class="brand" href="#top"><span class="mark"></span>Unity Releases</a><div class="links"><a href="#priority">Priorities</a><a href="#examples">Layouts</a><a href="#speed">Speed</a><a href="#design">Design</a><a href="#evidence">Evidence</a></div></div></nav>
+<header id="top"><div class="wrap">
+<div class="eyebrow">Site review &nbsp; / &nbsp; December 27, 2026</div>
+<h1>Pages load quickly. Some details get lost.</h1>
+<p>Keep the release cards and support dates. Start by fixing Compare, where Swap can silently discard an edit. Then make issue text and product actions readable at the widths where they break.</p>
+<div class="totals">
+<div><strong>36 / 36</strong><span>Page templates sampled</span></div>
+<div><strong>96–100</strong><span>Mobile Lighthouse medians</span></div>
+<div><strong>2.12 s</strong><span>Home’s main image on mobile</span></div>
+<div><strong>42 px</strong><span>Home card shift at 412px</span></div>
+</div></div></header>
+<main class="wrap">
+<section id="priority">
+<span class="num">01 &nbsp; / &nbsp; Recommended order</span>
+<h2>Where to start</h2>
+<ol class="ranks">
+<li><div><strong>Swap the versions currently on screen</strong><p>On <a href="https://unityreleases.com/compare?from=6000.3.31f1&amp;to=6000.7.1f1">this comparison</a>, change From to <code>6000.7.0f1</code>. Swap puts the old value <code>6000.3.31f1</code> in To. The link uses the last submitted pair. On the blank form, Swap stays disabled after both selections. Reproduced at 390 and 1440px.</p><p>Read both current fields on Swap, keep the selected streams and make the result explicit before submission. Test both entry paths, then verify the URL and result heading. <a href="images/edit-390.webp">See the edited form</a>.</p><div class="source">src/app/_components/ComparePicker.tsx · lines 67–151</div></div><span class="tag">First</span></li>
+<li><div><strong>Show complete issue notes on phones</strong><p>The Note column on <a href="https://unityreleases.com/issues/UUM-123124">UUM-123124</a> loses 36px at 390px and 106px at 320px. The page itself fits, so a page-wide overflow check misses this. All three browser engines reproduced the 390px failure.</p></div><span class="tag">First</span></li>
+<li><div><strong>Check the space remaining after the sidebar opens</strong><p>At 1025px, <a href="https://unityreleases.com/updates/editor-tooling">Editor Tooling</a> buttons overlap the adjacent card. On <a href="https://unityreleases.com/packages">Packages</a>, 55 of 197 package identifiers extend into the space for versions. Fix both before adjusting general page spacing.</p></div><span class="tag">First</span></li>
+<li><div><strong>Find why Compare sometimes rebuilds the page</strong><p>Two of six repeated desktop visits to the same comparison raised <a href="https://react.dev/errors/418">React error 418</a>. A browser observer recorded removal of the navigation shell, main content and version dialog on both affected loads. Results recovered. This small sample cannot establish how often visitors encounter it.</p><p>Reproduce with a development build and production-shaped data. Capture the first HTML difference and compare the streamed response with the first client render. Retest repeated direct loads and filtered releases. The responsible component is still unknown.</p></div><span class="tag later">Investigate</span></li>
+</ol>
+</section>
+<section id="examples">
+<span class="num">02 &nbsp; / &nbsp; Five layout studies</span>
+<h2>See the proposed changes</h2>
+<p class="lede">The left or upper screenshot is the live page. Each proposed layout was tried in a temporary browser session with the same content. No changes went live.</p>
+<div class="control"><label for="example">Page</label><select id="example"><option value="0">Issue notes</option><option value="1">Editor Tooling</option><option value="2">Package IDs</option><option value="3">Comparison results</option><option value="4">Home timestamp</option></select><button type="button" id="prev" aria-label="Previous layout">←</button><button type="button" id="next" aria-label="Next layout">→</button><span id="position" aria-live="polite"></span></div>
+<article class="panel beforeafter">
+<div><span class="tag">Issue notes</span><h3>Give the note a full line</h3>
+<p>The table grows to 400px inside 364px. Its wrapper hides overflow. At 320px even more of the final column disappears.</p><p><b>Try this.</b> Group version, section and status above each note. Keep the desktop columns. Allow long method names to wrap and retain the table headers for assistive technology.</p><p><b>Check.</b> The trial fit at 320, 390, 412 and 430px. Check a long note and all risk badges. Verify the full note remains reachable without sideways scrolling.</p>
+<div class="source">src/app/<br>issues/[issueId]/page.tsx:188 · styles.css:1548</div></div>
+<div class="pair"><figure><figcaption>Live page &nbsp; / &nbsp; 390px</figcaption><a href="images/issue-390.webp"><img width="390" height="844" src="images/issue-390.webp" alt="Issue notes, live page at 390px"></a></figure>
+<figure><figcaption>Proposed layout &nbsp; / &nbsp; 390px</figcaption><a href="images/trial-issue.webp"><img width="390" height="844" src="images/trial-issue.webp" alt="Issue notes, browser trial at 390px"></a></figure></div></article>
+<article class="panel beforeafter" hidden>
+<div><span class="tag">Editor Tooling</span><h3>Size the cards to the space available</h3>
+<p>At 1024px the navigation is collapsed. One pixel wider, the sidebar appears but two tool cards remain side by side. The first controls extend 34px into the next card and the page is 41px too wide.</p><p><b>Try this.</b> Let the grid stack when two cards cannot fit. The preview uses auto-fit with a 450px minimum capped at the container width, and allows buttons to wrap.</p><p><b>Check.</b> The trial removed overflow at 1025, 1100, 1180, 1280 and 1440px. Keep testing around both 900px and 1025px with the full sidebar visible where applicable.</p>
+<div class="source">src/app/<br>styles.css:3499–3530,3929–3976</div></div>
+<div class="pair wide"><figure><figcaption>Live page &nbsp; / &nbsp; 1025px</figcaption><a href="images/family-1025.webp"><img width="1025" height="900" src="images/family-1025.webp" alt="Editor Tooling, live page at 1025px"></a></figure>
+<figure><figcaption>Proposed layout &nbsp; / &nbsp; 1025px</figcaption><a href="images/trial-family.webp"><img width="1025" height="900" src="images/trial-family.webp" alt="Editor Tooling, browser trial at 1025px"></a></figure></div></article>
+<article class="panel beforeafter" hidden>
+<div><span class="tag">Package IDs</span><h3>Keep identifiers out of the version column</h3>
+<p>55 identifiers cross into version space at 1025px. Three still do so at 1120px and none at 1280px. The count measures horizontal intrusion, including identifiers that sit on a lower line.</p><p><b>Try this.</b> Let the identifier wrap. Prefer breaks after dots, with overflow-wrap:anywhere as a fallback. In the trial some names leave a single trailing letter. Giving the first column more room would improve that.</p><p><b>Check.</b> The trial kept identifiers inside their cells at all five tested desktop widths. Retest the longest Android package, a prerelease and keyboard access to the changelog.</p>
+<div class="source">src/app/<br>packages/page.tsx:127 · styles.css:1006–1018,4769–4808</div></div>
+<div class="pair wide center"><figure><figcaption>Live page &nbsp; / &nbsp; 1025px</figcaption><a href="images/collision-1025.webp"><img width="1025" height="900" src="images/collision-1025.webp" alt="Package IDs, live page at 1025px"></a></figure>
+<figure><figcaption>Proposed layout &nbsp; / &nbsp; 1025px</figcaption><a href="images/trial-packages.webp"><img width="1025" height="900" src="images/trial-packages.webp" alt="Package IDs, browser trial at 1025px"></a></figure></div></article>
+<article class="panel beforeafter" hidden>
+<div><span class="tag">Comparison results</span><h3>Put a shortcut to blockers under the score</h3>
+<p>The first blocker section begins at 1,419px on a 390px phone and 968px on desktop. The chart explanation and Markdown export come first. The sample contains 12 blocker mentions.</p><p><b>Try this.</b> Keep the score. Follow it with a direct link to the blockers, then expandable per-patch scores and export. Keep the warning about cross-version evidence visible.</p><p><b>Check.</b> The link appears at 600px and the section at 893px in the trial. Verify zero blockers, a long range, a filtered result and working export. Label counts as mentions when they include duplicates.</p>
+<div class="source">src/app/<br>_components/UpgradeScoreCard.tsx:37–59 · compare/page.tsx:1123–1144</div></div>
+<div class="pair"><figure><figcaption>Live page &nbsp; / &nbsp; 390px</figcaption><a href="images/diff-390.webp"><img width="390" height="844" src="images/diff-390.webp" alt="Comparison results, live page at 390px"></a></figure>
+<figure><figcaption>Proposed layout &nbsp; / &nbsp; 390px</figcaption><a href="images/trial-diff.webp"><img width="390" height="844" src="images/trial-diff.webp" alt="Comparison results, browser trial at 390px"></a></figure></div></article>
+<article class="panel beforeafter" hidden>
+<div><span class="tag">Home timestamp</span><h3>Make room for the local time</h3>
+<p>On a 412px phone the release section moved from y=135 to 177 as the timestamp moved to a new line. The trace recorded a layout shift of 0.042. The existing 390px layout already wraps.</p><p><b>Try this.</b> Use one compact metadata row under the heading on phones. Reserve its space before the local time replaces the UTC text. The release cards stay first.</p><p><b>Check.</b> After loading, the first card began at about 144px across 320, 390, 412 and 430px in the trial. Check long locales and rerun cold traces to confirm the shift is gone.</p>
+<div class="source">src/app/<br>_components/LocalUpdatedTime.tsx:5–19 · styles.css:7347–7351</div></div>
+<div class="pair"><figure><figcaption>Live page &nbsp; / &nbsp; 390px</figcaption><a href="images/home-390.webp"><img width="390" height="844" src="images/home-390.webp" alt="Home timestamp, live page at 390px"></a></figure>
+<figure><figcaption>Proposed layout &nbsp; / &nbsp; 390px</figcaption><a href="images/trial-home.webp"><img width="390" height="844" src="images/trial-home.webp" alt="Home timestamp, browser trial at 390px"></a></figure></div></article>
+<p class="hint">Open either image for the full screenshot. The trials check layout only. A production change still needs keyboard, screen reader, long text and theme checks.</p>
+</section>
+<section id="speed">
+<span class="num">03 &nbsp; / &nbsp; Performance</span>
+<h2>Quick first paint, with room on slow connections</h2>
+<p class="lede">All 57 standard cold loads painted their largest visible element within 2.32 seconds. The slowest mobile median was Visualizer at 2.30 seconds. The highest layout shift score was 0.042 and the most blocking time was 22 ms.</p>
+<div class="control" role="group" aria-label="Performance device"><button type="button" data-mode="mobile" aria-pressed="true">Mobile</button><button type="button" data-mode="desktop" aria-pressed="false">Desktop</button><label for="order">Sort by</label><select id="order"><option value="lcp_ms">Slowest main content</option><option value="transfer_kib">Largest transfer</option><option value="server_ms">Longest server time</option><option value="id">Page name</option></select></div>
+<div class="sheet" tabindex="0" role="region" aria-label="Performance by page"><table><thead><tr><th>Page</th><th>Score</th><th>First paint</th><th class="bar">Largest paint</th><th>Range (s)</th><th>Server</th><th>Transfer</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="hint" id="number" aria-live="polite"></p>
+<p class="hint">Medians of three runs. First paint means first contentful paint. Bars show largest contentful paint (LCP) against 2.5 seconds. Server is Lighthouse’s initial document response metric. <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring">Lighthouse scores</a> are lab scores. <a href="https://web.dev/articles/vitals">Core Web Vitals</a> use the 75th percentile of real visits, including interaction latency. These tests cannot establish a field pass.</p>
+<h3>Where the bytes go</h3>
+<div class="breakdown">
+<div class="control"><label for="weight">Mobile page</label><select id="weight"></select><strong id="total"></strong></div>
+<div class="stack" id="stack" aria-hidden="true"></div><div class="legend" id="legend" aria-live="polite"></div>
+<p class="hint" id="doc"></p></div>
+<p class="hint">One fresh browser followed by a repeat navigation per page showed strong asset reuse. Home went from 771 to 36 KiB. The guide went from 815 to 30 KiB. Visualizer still transferred 285 KiB on repeat, mostly its page document.</p>
+<h3>What a slower connection changes</h3>
+<div class="sheet" tabindex="0" role="region" aria-label="Separate slow network experiments"><table><thead><tr><th>Page</th><th>First paint</th><th>Largest paint</th><th>Last font response*</th><th>Load event</th></tr></thead><tbody><tr><td>Home</td><td>1.38 s</td><td>2.72 s</td><td>6.83 s</td><td>6.83 s</td></tr>
+<tr><td>Unity 6.7 guide</td><td>1.35 s</td><td>2.76 s</td><td>7.03 s</td><td>7.04 s</td></tr>
+<tr><td>Release detail</td><td>1.42 s</td><td>1.42 s</td><td>7.11 s</td><td>7.11 s</td></tr>
+<tr><td>Visualizer</td><td>1.48 s</td><td>1.48 s</td><td>7.53 s</td><td>7.53 s</td></tr></tbody></table></div>
+<p class="hint">* Last font response completed. Separate Chromium experiment with 1 Mbps download, 0.5 Mbps upload, 200 ms latency and 4× CPU slowdown. Three cold runs per page. These timings come from the browser, while the standard table uses Lighthouse simulation. Compare within each test. Text was visible well before the fonts finished.</p>
+<h3>Performance work in order</h3>
+<div class="grid">
+<div class="panel"><h4>1 &nbsp; Reduce the default font download</h4><p>Inter is 350,244 bytes. It accounts for about 46% of home’s median transfer. Pages with JetBrains Mono spend about 413 KiB on fonts. A local Latin-only Inter trial was 107,452 bytes, a potential saving of <b>237 KiB</b> for that character set.</p><p>Use separate Unicode ranges, keep all needed scripts available and preload only the common subset. Check Japanese and Korean names, arrows and version strings. Measure again before claiming speed gains.</p><div class="source">src/app/layout.tsx · localFont declarations</div></div>
+<div class="panel"><h4>2 &nbsp; Stop building a closed picker on every visit</h4><p>The hidden dialog contains 547 versions and 566 descendants, nearly half of home’s 1,157 elements. Its HTML alone was 27,255 bytes before compression. The same versions also arrive as client data. The only opener found is in a sidebar component that appears unused.</p><p>Confirm whether the dialog still has a caller. Remove it from the root if unused, or load its data on demand. Keep all versions reachable and preserve the saved From selection in Compare.</p><div class="source">src/app/layout.tsx:93–139<br>_components/UserVersionDialog.tsx:38–98<br>src/lib/db/repositories.ts:767</div></div>
+<div class="panel"><h4>3 &nbsp; Prepare smaller guide images at build time</h4><p>The first image already loads eagerly at high priority. Lighthouse estimates about 64 KiB of image savings on home and 200 KiB on the 6.7 guide. One 1200×637 card only needed about 634×336 device pixels in the test.</p><p>Generate a small set of WebP widths during publishing and serve them with responsive image markup. Preserve lazy loading below the fold and the existing protection against bursts of server resizing.</p><div class="source">src/app/whats-new/CardImage.tsx:11–27</div></div>
+<div class="panel"><h4>4 &nbsp; Profile Visualizer and release detail</h4><p>Visualizer’s initial document was 289 KiB transferred and 1.13 MiB decoded. The corresponding release detail was 239 KiB and 969 KiB. Median server times were 455 and 305 ms. These measurements do not isolate database cost.</p><p>Time each query and server render. Start the independent package matrix request earlier if capacity allows. Test deferring below-the-fold charts and tooltip details while preserving partial failure warnings, links and readable summaries.</p><div class="source">src/app/visualizer/page.tsx:81–114<br>src/app/releases/[version]/page.tsx</div></div>
+</div>
+<p class="hint">Avoid a broad JavaScript rewrite. Home transferred about 114 KiB of scripts and 24 KiB of styles. Lighthouse estimated zero LCP savings from removing unused JavaScript and CSS on the first home run. Start with the measured costs above.</p>
+</section>
+<section id="design">
+<span class="num">04 &nbsp; / &nbsp; Design and usability</span>
+<h2>Keep the guides direct. Make tools easier to scan.</h2>
+<p class="lede">The strongest pages put a recognizable version, its support status and a concrete example together. The weaker ones ask readers to sort through counters, filters or charts before they can act.</p>
+<div class="panel gallery">
+<div><h3>Page walkthrough</h3><label for="gallery">View a production screenshot</label><div class="control"><select id="gallery"><option value="0">Home · desktop</option><option value="1">Unity 6.7 guide · phone</option><option value="2">Unity 6.7 guide · dark</option><option value="3">Navigation · phone</option><option value="4">Comparison · desktop</option><option value="5">Filter drawer · phone</option><option value="6">Editor Releases · desktop</option><option value="7">Issue notes · 320px</option><option value="8">Issue Explorer · phone</option><option value="9">Packages · 320px</option><option value="10">Package dialog · phone</option><option value="11">Visualizer · phone</option><option value="12">Search Notes · phone</option><option value="13">No results · dark</option><option value="14">Staff Discussions · phone</option><option value="15">Product Updates · phone</option><option value="16">Resources · phone</option><option value="17">Feature catalog · phone</option><option value="18">Stats · phone</option><option value="19">Activity Feed · phone</option><option value="20">Missing release · dark</option></select></div><p id="description" aria-live="polite"></p><a id="full" href="images/home-1440.webp">Open screenshot at full size ↗</a></div>
+<figure><a id="enlarge" href="images/home-1440.webp"><img id="preview" src="images/home-1440.webp" alt="Home on desktop"></a></figure>
+</div>
+<h3>Accessibility and interaction</h3>
+<details open><summary><span>Release list</span> Make the entire release row clickable</summary>
+<p>At 1440px, axe flagged 50 version links in both themes. Each 20px-tall badge duplicates a stretched link to the same release. The pointer cursor covers the row, yet the Stream and Age text intercepted clicks. On the first row, hit testing found no link at either point.</p>
+<p>Trial result — keeping one named row link, rendering the badge as text and raising the external action above the row cleared the target-size flags. The badge, stream and age then pointed to the release, and the external icon still pointed to Unity. Retest keyboard order, accessible names and any score popovers. <a href="https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html">WCAG 2.2 target sizing</a> includes spacing and equivalent-control exceptions. Treat these flags as review findings.</p>
+<div class="source">src/app/releases/page.tsx:169–213 · src/app/styles.css:1602–1615,4628 · VersionPill.tsx</div></details>
+<details open><summary><span>Charts</span> Give touch and keyboard users a way to select a release</summary>
+<p>On a 390px phone the comparison graphic is 29px tall. Labels scale down to 3.7px, and its links are 2.2px wide. Axe found links inside an SVG exposed as a single image on desktop and mobile in both themes. Visualizer’s stability strip fits 119 links into 324px. Three precise automated taps reached the correct releases. The controls are still hard to aim at by hand.</p>
+<p>Keep the overview graphic. Offer a short version and score list with clearly named links, expandable for a long comparison. Expose interactive graphics as a group with accessible controls, or make a redundant image noninteractive. Pair red and green with text or symbols. Replace hover-only instructions on touch screens.</p>
+<div class="source">src/app/_components/UpgradeScoreCard.tsx:88–189 · src/app/visualizer/_components/StabilityHeatStrip.tsx:59–158</div></details>
+<details open><summary><span>Dark theme</span> Make missing pages readable</summary>
+<p>A deliberate request for a nonexistent release returned the expected 404. With the site set to dark on a light operating system, its fallback used black text on <code>#11151e</code>. Axe measured 1.14:1 for both lines. The same text color appeared in all three browser engines. <a href="images/missing-390d.webp">See the missing page</a>.</p>
+<p>Add a theme-aware missing-page component with a clear heading and a route back to Editor Releases or Search. Keep the 404 response. Test both combinations where system and site themes disagree.</p>
+<div class="source">Proposed src/app/not-found.tsx · src/app/_components/NoFlashScript.tsx · src/app/styles.css</div></details>
+<details><summary><span>Readability</span> Tune type and reduce filter clutter on phones</summary>
+<p>Compare uses 13px selects, Issue Explorer uses a 14px input and some product filters use 12px text. The blank Compare picker truncates “Pick a version” on a narrow screen. Use shorter prompts, 16px text in editable mobile fields and generous touch padding. Verify focus and zoom on a real iPhone. Keep the smaller metadata style for secondary values.</p>
+<p>Keep one consistent treatment for applied filters. Show search, the active count and Clear first. Place less common controls in a labeled group. Staff Discussions starts its first title 749px down at 390px. Show its first result earlier by moving descriptive copy and counts behind an About link.</p></details>
+<details><summary><span>Navigation</span> Keep the first task close</summary>
+<p>The sidebar supplies 19 destinations in four groups. The highlighted page and mobile drawer work well, though a new phone visitor must open the drawer to find Compare. Try one compact Compare link beside the current guide links or in the mobile header. Preserve the first-card position and avoid adding a separate introductory banner.</p>
+<p>News and FAQ are scannable. Retain the FAQ’s section links. For Product Updates, make the horizontally scrolling family navigation more obvious. Keep the precise difference between historical release stream and current support, but shorten repeated LTS text in cards. Give “Last updated” a specific label such as “Data refreshed” so readers can distinguish it from guide review dates.</p></details>
+<details><summary><span>Long lists</span> Give people a shorter way back</summary>
+<p>At 390px, Resources reached 40,124px, Packages 36,000px, the feature catalog 35,132px and Activity Feed 32,750px. These are page heights, not evidence that people read to the bottom. Resources serves up to 200 results and Packages displayed all 197.</p>
+<p>Try smaller URL-addressable pages for resources, grouped jumps for features and a compact return to filters on long lists. Preserve the back button, search state and shareable links. Keep Package search over the entire collection if introducing pagination. Put public product changes first on the activity feed and keep successful ingestion runs one filter away. Leave failures visible.</p>
+<div class="source">src/app/resources/page.tsx:54,158 · src/app/packages/page.tsx · src/app/timeline/page.tsx · src/app/whats-new/unity-6-features</div></details>
+<h3>Tasks that worked</h3>
+<ul>
+<li>Opened the Unity 6.7 guide by keyboard, tapped a feature and returned to the same guide. The first feature starts at 151px on desktop and 187px on a 390px phone.</li>
+<li>Added Beta to the release filters and opened the 6.7.1f1 notes. Searched for UUM-123124, found 155 matches, tried a zero-result search and cleared it on both widths.</li>
+<li>Submitted a two-version comparison. The filter drawer focused Close, then returned focus to Filter on Escape. The App UI package dialog returned focus to the button that opened it.</li>
+<li>Opened and dismissed the mobile menu, verified focus return and reloaded with the chosen theme. The skip link reached main in Chromium and Firefox. Ordinary Tab did not confirm it in the WebKit test environment. Recheck with Safari’s keyboard navigation setting.</li>
+<li>Selected Rendering in Visualizer and verified both the selected control and the URL. Both light and dark guide cards kept the release hierarchy, imagery and readable support labels.</li>
+</ul>
+</section>
+<section id="evidence">
+<span class="num">05 &nbsp; / &nbsp; Scope and verification</span>
+<h2>What was tested</h2>
+<p class="lede"><a href="https://unityreleases.com/">unityreleases.com</a> on December 27, 2026, Pacific time. Production ran <code>4e6515d</code>. Source locations refer to <code>main</code> at <code>8b48a38</code>, which had the same page code.</p>
+<div class="grid">
+<div class="panel"><h4>Layout and accessibility</h4><p>39 routes and states sampled across all 36 page templates, selected from navigation and a 1,795-URL sitemap. Includes an empty and a populated comparison, a legacy redirect, a zero-result search and a missing release. The 38 valid samples ended at HTTP 200. The missing release returned 404.</p><p>Chromium 151 used 320×670, 390×844, 768×900, 1024×900, 1025×900 and 1440×900. This made 234 layout checks. At 390 and 1440, both themes were captured and tested with axe-core 4.12.1, for 156 automated scans. Other widths were resized in light mode. Selected controls and breakpoints were cross-checked in WebKit 26.5 and Firefox 155.</p></div>
+<div class="panel"><h4>Lab and field limits</h4><p>Lighthouse 13.9.1, headless Chrome 159, three cold runs for each of 16 mobile and three desktop cases. Mobile used 412×823, 150 ms round trip, 1,638 Kbps and 4× CPU slowdown. Desktop used 1350×940, 40 ms, 10,240 Kbps and 1× CPU. Some browser checks ran concurrently. Analytics beacons were suppressed.</p><p>These tests sampled representative records and workflows. They did not exhaust every sitemap URL, locale, result combination, physical device, screen reader or regional network. No real-user latency dataset or user study was used. Automated scans cannot establish full accessibility conformance.</p></div>
+</div>
+<h3>Checks for the next release</h3>
+<ul>
+<li>Cover fresh, populated and edited comparisons. Test the exact resulting pair and stream filters after Swap. Fail on unexpected page errors, including React 418.</li>
+<li>Check both document width and individual note, package and action bounds. Add widths around 1025px to the existing phone and desktop suite. Keep first guide cards within 180px and first features within 260px.</li>
+<li>Repeat the axe checks in both themes, including a missing release, and manually navigate the controls by keyboard and touch. Validate the score list with a screen reader.</li>
+<li>Repeat the same cold and constrained network profiles after each performance change. Add sampled page-level LCP, layout shift and interaction latency by route template and device class. Keep query strings, search text and identifiers out of metrics.</li>
+</ul>
+<div class="files"><a href="coverage.csv" download>234 layout checks ↓</a><a href="performance.csv" download>57 Lighthouse runs ↓</a><a href="slow-network.csv" download>12 slow loads ↓</a><a href="checks.json" download>Browser measurements ↓</a><a href="README.md">Short report ↗</a></div>
+</section>
+</main>
+<footer class="wrap">Unity Releases site review &nbsp; / &nbsp; December 27, 2026 &nbsp; / &nbsp; Analysis only</footer>
+<script>
+const titles={"home":"Home","releases":"Editor Releases","release":"Release detail","diff":"Compare results","compare":"Compare form","packages":"Packages","issues":"Issue Explorer","issue":"Issue detail","search":"Search Notes","visualizer":"Visualizer","resources":"Resources","timeline":"Activity Feed","stats":"Stats","guide":"Unity 6.7 guide","all":"All Unity 6 features","family":"Editor Tooling"},
+studies=[["Issue notes","390px","Give the note a full line","issue-390","trial-issue","The table grows to 400px inside 364px. Its wrapper hides overflow. At 320px even more of the final column disappears.","Group version, section and status above each note. Keep the desktop columns. Allow long method names to wrap and retain the table headers for assistive technology.","The trial fit at 320, 390, 412 and 430px. Check a long note and all risk badges. Verify the full note remains reachable without sideways scrolling.","issues/[issueId]/page.tsx:188 · styles.css:1548"],["Editor Tooling","1025px","Size the cards to the space available","family-1025","trial-family","At 1024px the navigation is collapsed. One pixel wider, the sidebar appears but two tool cards remain side by side. The first controls extend 34px into the next card and the page is 41px too wide.","Let the grid stack when two cards cannot fit. The preview uses auto-fit with a 450px minimum capped at the container width, and allows buttons to wrap.","The trial removed overflow at 1025, 1100, 1180, 1280 and 1440px. Keep testing around both 900px and 1025px with the full sidebar visible where applicable.","styles.css:3499–3530,3929–3976"],["Package IDs","1025px","Keep identifiers out of the version column","collision-1025","trial-packages","55 identifiers cross into version space at 1025px. Three still do so at 1120px and none at 1280px. The count measures horizontal intrusion, including identifiers that sit on a lower line.","Let the identifier wrap. Prefer breaks after dots, with overflow-wrap:anywhere as a fallback. In the trial some names leave a single trailing letter. Giving the first column more room would improve that.","The trial kept identifiers inside their cells at all five tested desktop widths. Retest the longest Android package, a prerelease and keyboard access to the changelog.","packages/page.tsx:127 · styles.css:1006–1018,4769–4808"],["Comparison results","390px","Put a shortcut to blockers under the score","diff-390","trial-diff","The first blocker section begins at 1,419px on a 390px phone and 968px on desktop. The chart explanation and Markdown export come first. The sample contains 12 blocker mentions.","Keep the score. Follow it with a direct link to the blockers, then expandable per-patch scores and export. Keep the warning about cross-version evidence visible.","The link appears at 600px and the section at 893px in the trial. Verify zero blockers, a long range, a filtered result and working export. Label counts as mentions when they include duplicates.","_components/UpgradeScoreCard.tsx:37–59 · compare/page.tsx:1123–1144"],["Home timestamp","390px","Make room for the local time","home-390","trial-home","On a 412px phone the release section moved from y=135 to 177 as the timestamp moved to a new line. The trace recorded a layout shift of 0.042. The existing 390px layout already wraps.","Use one compact metadata row under the heading on phones. Reserve its space before the local time replaces the UTC text. The release cards stay first.","After loading, the first card began at about 144px across 320, 390, 412 and 430px in the trial. Check long locales and rerun cold traces to confirm the shift is gone.","_components/LocalUpdatedTime.tsx:5–19 · styles.css:7347–7351"]],
+gallery=[["home-1440","Home · desktop","The first card starts at 99px and puts support dates up front. Two large columns make 6.7 and 6.3 easy to compare. The third 6.0 card sits alone. Keep the larger images and consider grouping it under extended support when that status matters."],["guide-390","Unity 6.7 guide · phone","Each card explains a concrete benefit. Keep the entire card clickable. The category and Explore feature link are visually distinct from the description."],["guide-1440d","Unity 6.7 guide · dark","The quiet background, images and short headings provide a useful model for other guide and event pages. Keep status colors paired with words."],["menu-390","Navigation · phone","The group labels help with a long list. Compare sits inside Developer Tools. Consider giving this task a single direct link outside the drawer and verify it with usage data."],["diff-1440","Comparison · desktop","The From and To values are easy to scan. The aggregate score dominates, while the blockers sit below a 900px screen. Keep the upgrade score distinct from each release’s build score."],["drawer-390","Filter drawer · phone","The search and issue filters are one level deep, with Reset and Done available at the bottom. Keep focus return and show the active filter count."],["releases-1440","Editor Releases · desktop","Consistent columns support fast scanning. Unify the duplicated destinations and keep the official external link separate. The historical stream disclaimer can be shortened."],["issue-320","Issue notes · 320px","The Note column is almost gone. A wrapper can hide missing content even when the whole document fits."],["issues-390","Issue Explorer · phone","The search field is well placed. Four stacked summary cards push the newest issues down. A two-column summary would shorten the path."],["packages-320","Packages · 320px","The table becomes stacked entries, but long identifiers still widen the table inside its scroll container. Let them wrap and keep the detail button visible."],["pkg-390","Package dialog · phone","Registry information and version history stay in context. The long modal makes a clear close button and reliable focus return especially important."],["visualizer-390","Visualizer · phone","The stability strip is useful as a trend. Provide a larger way to inspect an individual patch. Put the scope note next to the charts affected by a domain filter."],["search-390","Search Notes · phone","The source link and issue ID are useful. A long reproduction excerpt competes with the note it supports. Try a short preview with expandable steps."],["zero-390d","No results · dark","The query, filter count, recovery hint and Clear action all remain available. Keep this pattern on other filtered pages."],["discussions-390","Staff Discussions · phone","Statistics and explanatory text take up most of the opening screen. Prioritize search and a recent result, then place secondary counts in a disclosure."],["updates-390","Product Updates · phone","The product family cards clearly distinguish tools and services. Indicate that more family tabs are available off the right edge."],["resources-390","Resources · phone","Search and topic choices work well above the cards. With 200 results per page, returning to the filters takes too much scrolling."],["all-390","Feature catalog · phone","A large form takes priority over the first image. Keep keyword search visible, group optional filters and show any selected values."],["stats-390","Stats · phone","Stacked counts are legible. Data freshness is lower down. A compact last-success or exception summary near the top would help people checking site health."],["timeline-390","Activity Feed · phone","Several similar successful jobs lead the feed. Group repeated successes and make product changes and failed jobs easy to separate."],["missing-390d","Missing release · dark","Black fallback text nearly disappears when the site theme is dark and the operating system is light. Use the normal page tokens and a recovery link."]],
+med=[{"id":"home","mode":"mobile","run":2,"score":99,"fcp_ms":1068,"lcp_ms":2118,"min":2108,"max":2295,"cls":0.04164,"tbt_ms":1,"speed_index_ms":1068,"server_ms":62,"requests":29,"transfer_kib":751.2,"font_kib":342.5,"image_kib":233.7,"script_kib":113.5,"css_kib":24.1,"doc_kib":35.6,"decoded_doc_kib":172.5,"image_est_kib":64.4},{"id":"home","mode":"desktop","run":2,"score":100,"fcp_ms":289,"lcp_ms":569,"min":568,"max":659,"cls":0.00013,"tbt_ms":0,"speed_index_ms":335,"server_ms":63,"requests":31,"transfer_kib":764.9,"font_kib":342.6,"image_kib":247.4,"script_kib":113.5,"css_kib":24.1,"doc_kib":35.6,"decoded_doc_kib":172.5,"image_est_kib":106.9},{"id":"releases","mode":"mobile","run":2,"score":100,"fcp_ms":1078,"lcp_ms":1078,"min":1075,"max":1086,"cls":0,"tbt_ms":1,"speed_index_ms":1078,"server_ms":84,"requests":15,"transfer_kib":618.5,"font_kib":412.7,"image_kib":0,"script_kib":122.4,"css_kib":22.4,"doc_kib":59.4,"decoded_doc_kib":289.5,"image_est_kib":0},{"id":"release","mode":"mobile","run":2,"score":98,"fcp_ms":2009,"lcp_ms":2009,"min":1998,"max":2055,"cls":0,"tbt_ms":6,"speed_index_ms":2009,"server_ms":305,"requests":16,"transfer_kib":805.9,"font_kib":412.6,"image_kib":0,"script_kib":130.4,"css_kib":22.5,"doc_kib":238.8,"decoded_doc_kib":969.3,"image_est_kib":0},{"id":"compare","mode":"mobile","run":2,"score":100,"fcp_ms":928,"lcp_ms":928,"min":927,"max":939,"cls":0,"tbt_ms":1,"speed_index_ms":928,"server_ms":78,"requests":16,"transfer_kib":597.2,"font_kib":412.6,"image_kib":0,"script_kib":131.9,"css_kib":22.4,"doc_kib":28.6,"decoded_doc_kib":193.1,"image_est_kib":0},{"id":"diff","mode":"mobile","run":2,"score":99,"fcp_ms":1699,"lcp_ms":1699,"min":1694,"max":1721,"cls":0,"tbt_ms":5,"speed_index_ms":1699,"server_ms":209,"requests":16,"transfer_kib":745.8,"font_kib":412.6,"image_kib":0,"script_kib":131.9,"css_kib":22.4,"doc_kib":177.2,"decoded_doc_kib":777.4,"image_est_kib":0},{"id":"diff","mode":"desktop","run":2,"score":100,"fcp_ms":390,"lcp_ms":390,"min":389,"max":490,"cls":0.00003,"tbt_ms":0,"speed_index_ms":528,"server_ms":209,"requests":16,"transfer_kib":745.7,"font_kib":412.7,"image_kib":0,"script_kib":131.9,"css_kib":22.4,"doc_kib":177,"decoded_doc_kib":777.4,"image_est_kib":0},{"id":"packages","mode":"mobile","run":2,"score":100,"fcp_ms":1432,"lcp_ms":1432,"min":1397,"max":1435,"cls":0,"tbt_ms":1,"speed_index_ms":1432,"server_ms":108,"requests":14,"transfer_kib":669.9,"font_kib":412.7,"image_kib":0,"script_kib":115.1,"css_kib":22.4,"doc_kib":118,"decoded_doc_kib":587.1,"image_est_kib":0},{"id":"packages","mode":"desktop","run":2,"score":100,"fcp_ms":351,"lcp_ms":351,"min":349,"max":376,"cls":0,"tbt_ms":0,"speed_index_ms":432,"server_ms":103,"requests":14,"transfer_kib":670,"font_kib":412.5,"image_kib":0,"script_kib":115.1,"css_kib":22.4,"doc_kib":118.3,"decoded_doc_kib":587.1,"image_est_kib":0},{"id":"search","mode":"mobile","run":2,"score":99,"fcp_ms":1583,"lcp_ms":1583,"min":1573,"max":1590,"cls":0,"tbt_ms":2,"speed_index_ms":1583,"server_ms":271,"requests":15,"transfer_kib":720.3,"font_kib":412.5,"image_kib":0,"script_kib":122.2,"css_kib":22.4,"doc_kib":161.4,"decoded_doc_kib":713.2,"image_est_kib":0},{"id":"issues","mode":"mobile","run":2,"score":100,"fcp_ms":1085,"lcp_ms":1085,"min":1076,"max":1104,"cls":0.00088,"tbt_ms":0,"speed_index_ms":1104,"server_ms":58,"requests":13,"transfer_kib":587.6,"font_kib":412.5,"image_kib":0,"script_kib":107.1,"css_kib":22.4,"doc_kib":43.8,"decoded_doc_kib":211.5,"image_est_kib":0},{"id":"issue","mode":"mobile","run":2,"score":100,"fcp_ms":1061,"lcp_ms":1061,"min":1059,"max":1080,"cls":0,"tbt_ms":1,"speed_index_ms":1061,"server_ms":87,"requests":14,"transfer_kib":556.1,"font_kib":342.6,"image_kib":0,"script_kib":122.2,"css_kib":22.4,"doc_kib":67.2,"decoded_doc_kib":293.9,"image_est_kib":0},{"id":"visualizer","mode":"mobile","run":2,"score":96,"fcp_ms":2297,"lcp_ms":2297,"min":2296,"max":2319,"cls":0,"tbt_ms":6,"speed_index_ms":2297,"server_ms":455,"requests":15,"transfer_kib":849.1,"font_kib":412.7,"image_kib":0,"script_kib":123.3,"css_kib":22.4,"doc_kib":288.9,"decoded_doc_kib":1152.4,"image_est_kib":0},{"id":"timeline","mode":"mobile","run":2,"score":99,"fcp_ms":1563,"lcp_ms":1563,"min":1562,"max":1590,"cls":0,"tbt_ms":1,"speed_index_ms":1563,"server_ms":150,"requests":14,"transfer_kib":689.1,"font_kib":412.6,"image_kib":0,"script_kib":109.8,"css_kib":22.4,"doc_kib":142.6,"decoded_doc_kib":739.8,"image_est_kib":0},{"id":"stats","mode":"mobile","run":2,"score":100,"fcp_ms":911,"lcp_ms":911,"min":906,"max":928,"cls":0,"tbt_ms":0,"speed_index_ms":911,"server_ms":140,"requests":12,"transfer_kib":493.7,"font_kib":342.6,"image_kib":0,"script_kib":107.1,"css_kib":22.4,"doc_kib":19.9,"decoded_doc_kib":111.5,"image_est_kib":0},{"id":"resources","mode":"mobile","run":2,"score":99,"fcp_ms":1586,"lcp_ms":1586,"min":1586,"max":1590,"cls":0,"tbt_ms":0,"speed_index_ms":1586,"server_ms":106,"requests":13,"transfer_kib":613.1,"font_kib":342.7,"image_kib":0,"script_kib":109.7,"css_kib":22.4,"doc_kib":136.6,"decoded_doc_kib":469.3,"image_est_kib":0},{"id":"family","mode":"mobile","run":2,"score":100,"fcp_ms":931,"lcp_ms":931,"min":929,"max":935,"cls":0,"tbt_ms":0,"speed_index_ms":931,"server_ms":74,"requests":12,"transfer_kib":514.9,"font_kib":342.6,"image_kib":0,"script_kib":107.1,"css_kib":22.4,"doc_kib":41,"decoded_doc_kib":203.2,"image_est_kib":0},{"id":"guide","mode":"mobile","run":2,"score":99,"fcp_ms":921,"lcp_ms":2107,"min":2106,"max":2121,"cls":0,"tbt_ms":0,"speed_index_ms":921,"server_ms":61,"requests":21,"transfer_kib":814.4,"font_kib":342.7,"image_kib":312.2,"script_kib":107.1,"css_kib":22.5,"doc_kib":28.4,"decoded_doc_kib":128.1,"image_est_kib":199.8},{"id":"all","mode":"mobile","run":2,"score":98,"fcp_ms":1080,"lcp_ms":2260,"min":2258,"max":2315,"cls":0,"tbt_ms":0,"speed_index_ms":1080,"server_ms":75,"requests":19,"transfer_kib":781.3,"font_kib":342.7,"image_kib":237.5,"script_kib":107.1,"css_kib":22.4,"doc_kib":69.8,"decoded_doc_kib":274.8,"image_est_kib":145}],
+routes={"home":"/","releases":"/releases","release":"/releases/6000.7.1f1","compare":"/compare","diff":"/compare?from=6000.3.31f1&to=6000.7.1f1","packages":"/packages","search":"/explorer","issues":"/issues","issue":"/issues/UUM-123124","visualizer":"/visualizer","timeline":"/timeline","stats":"/stats","news":"/news","discussions":"/discussions","resources":"/resources","github":"/github","faq":"/faq","updates":"/updates","family":"/updates/editor-tooling","product":"/updates/products/unity-hub","update":"/updates/products/unity-hub/3.21.1","overview":"/whats-new","guide":"/whats-new/unity-6-7","feature":"/whats-new/unity-6-7/surface-cache-gi","all":"/whats-new/unity-6-features","areas":"/whats-new/by-feature","area":"/whats-new/by-feature/3d","past":"/whats-new/past-releases","events":"/whats-new/events","tokyo":"/whats-new/unite-tokyo-2026","tokyotopic":"/whats-new/unite-tokyo-2026/coreclr-upgrade","seoul":"/whats-new/unite-seoul-2026","seoultopic":"/whats-new/unite-seoul-2026/unity-7-announcement","cli":"/whats-new/unity-cli","pipeline":"/whats-new/unity-pipeline","ai":"/guides/agentic-coding-with-unity","upgrade":"/upgrade","zero":"/explorer?q=zzzzfakeexample8819","missing":"/releases/6000.7.99999f1"}
+const $=id=>document.getElementById(id)
+let mode='mobile'
+const sec=ms=>(ms/1000).toFixed(2)
+function choose(){
+  let i=$('example').selectedIndex
+  document.querySelectorAll('.beforeafter').forEach((node,j)=>node.hidden=j!==i)
+  $('position').textContent=(i+1)+' of '+studies.length
+}
+$('example').onchange=choose
+for(const [name,n] of [['prev',-1],['next',1]])$(name).onclick=()=>{
+  $('example').selectedIndex=($('example').selectedIndex+n+studies.length)%studies.length
+  choose()
+}
+function display(){
+  let k=$('order').value
+  let items=med.filter(m=>m.mode===mode).sort((a,b)=>k==='id'?titles[a.id].localeCompare(titles[b.id]):b[k]-a[k])
+  $('scores').innerHTML=items.map(m=>`<tr><td><a href="https://unityreleases.com${routes[m.id].replaceAll('&','&amp;')}">${titles[m.id]}</a></td><td>${m.score}</td><td>${sec(m.fcp_ms)} s</td><td class="bar"><div class="track"><div class="line"><i style="width:${m.lcp_ms/25}%"></i></div><b>${sec(m.lcp_ms)} s</b></div></td><td>${sec(m.min)}–${sec(m.max)}</td><td>${m.server_ms} ms</td><td>${Math.round(m.transfer_kib)} KiB</td></tr>`).join('')
+  $('number').textContent=items.length+' '+mode+' cases across '+items.length*3+' runs. Open a page name to visit the tested URL.'
+  addLabels()
+}
+$('order').onchange=display
+document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+  mode=b.dataset.mode
+  document.querySelectorAll('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',t===b))
+  display()
+})
+function parts(){
+  const m=med.find(a=>a.id===$('weight').value&&a.mode==='mobile')
+  const chunks=[['Fonts',m.font_kib,'#066958'],['Images',m.image_kib,'#c1683c'],['Scripts',m.script_kib,'#49619c'],['HTML',m.doc_kib,'#67558c'],['Styles',m.css_kib,'#ae8607'],['Other',Math.max(0,m.transfer_kib-m.font_kib-m.image_kib-m.script_kib-m.doc_kib-m.css_kib),'#72848d']]
+  $('stack').innerHTML=chunks.map(([label,kb,c])=>`<i style="--hue:${c};width:${100*kb/m.transfer_kib}%"></i>`).join('')
+  $('legend').innerHTML=chunks.map(([label,kb,c])=>`<span style="--hue:${c}">${label} <b>${Math.round(kb)} KiB</b></span>`).join('')
+  $('total').textContent=Math.round(m.transfer_kib)+' KiB transferred'
+  $('doc').textContent='The page made '+m.requests+' requests. Its HTML expanded to '+Math.round(m.decoded_doc_kib).toLocaleString('en-US')+' KiB after decoding. Components are rounded medians.'
+}
+for(let m of med.filter(m=>m.mode==='mobile')) $('weight').add(new Option(titles[m.id],m.id))
+$('weight').onchange=parts
+function browse(){
+  const [src,label,note]=gallery[$('gallery').selectedIndex]
+  $('description').textContent=note
+  $('preview').alt=label
+  $('enlarge').href=$('full').href=$('preview').src='images/'+src+'.webp'
+}
+$('gallery').onchange=browse
+let opened=[]
+window.addEventListener('beforeprint',()=>{
+  opened=[...document.querySelectorAll('details:not([open])')]
+  opened.forEach(e=>e.open=true)
+  document.querySelectorAll('.beforeafter').forEach(n=>n.hidden=false)
+})
+window.addEventListener('afterprint',()=>{opened.forEach(e=>e.open=false);choose()})
+choose()
+display()
+parts()
+browse()
+function addLabels(){
+  for (const table of document.querySelectorAll('table')){
+    const headings = [...table.querySelectorAll('th')].map(x=>x.textContent)
+    for (const tr of table.querySelectorAll('tbody tr')){
+      for(const cell of tr.cells) cell.dataset.label=headings[cell.cellIndex]
+    }
+  }
+}
+addLabels()
+</script>
+</body></html>

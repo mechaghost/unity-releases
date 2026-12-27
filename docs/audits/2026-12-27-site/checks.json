@@ -1,0 +1,1307 @@
+{
+  "origin": "https://unityreleases.com",
+  "date": "2026-12-27",
+  "siteCommit": "4e6515d",
+  "reviewedMain": "8b48a38",
+  "viewports": "CSS pixels. Desktop 1440 × 900, phone 390 × 844. Other widths use the same contexts resized. Firefox narrow window, Chromium and WebKit phone emulation.",
+  "paths": {
+    "home": "/",
+    "releases": "/releases",
+    "release": "/releases/6000.7.1f1",
+    "compare": "/compare",
+    "diff": "/compare?from=6000.3.31f1&to=6000.7.1f1",
+    "packages": "/packages",
+    "search": "/explorer",
+    "issues": "/issues",
+    "issue": "/issues/UUM-123124",
+    "visualizer": "/visualizer",
+    "timeline": "/timeline",
+    "stats": "/stats",
+    "news": "/news",
+    "discussions": "/discussions",
+    "resources": "/resources",
+    "github": "/github",
+    "faq": "/faq",
+    "updates": "/updates",
+    "family": "/updates/editor-tooling",
+    "product": "/updates/products/unity-hub",
+    "update": "/updates/products/unity-hub/3.21.1",
+    "overview": "/whats-new",
+    "guide": "/whats-new/unity-6-7",
+    "feature": "/whats-new/unity-6-7/surface-cache-gi",
+    "all": "/whats-new/unity-6-features",
+    "areas": "/whats-new/by-feature",
+    "area": "/whats-new/by-feature/3d",
+    "past": "/whats-new/past-releases",
+    "events": "/whats-new/events",
+    "tokyo": "/whats-new/unite-tokyo-2026",
+    "tokyotopic": "/whats-new/unite-tokyo-2026/coreclr-upgrade",
+    "seoul": "/whats-new/unite-seoul-2026",
+    "seoultopic": "/whats-new/unite-seoul-2026/unity-7-announcement",
+    "cli": "/whats-new/unity-cli",
+    "pipeline": "/whats-new/unity-pipeline",
+    "ai": "/guides/agentic-coding-with-unity",
+    "upgrade": "/upgrade",
+    "zero": "/explorer?q=zzzzfakeexample8819",
+    "missing": "/releases/6000.7.99999f1"
+  },
+  "engines": {
+    "chromium": {
+      "version": "151.0.7922.34",
+      "phone": {
+        "issue": [
+          364,
+          400,
+          "hidden",
+          153.078125
+        ],
+        "comparison": {
+          "axisPx": 3.681640625,
+          "link": 2.208984375,
+          "plot": 29.453125,
+          "blocker": 1418.734375,
+          "export": 1109.734375
+        },
+        "nav": {
+          "first": "skip-link",
+          "skip": "main",
+          "nav": "lnav__brand",
+          "lock": "",
+          "return": "Open navigation",
+          "theme": "dark",
+          "missing": "rgb(0, 0, 0)"
+        },
+        "visualizer": [
+          [
+            119,
+            2.3037109375,
+            324
+          ],
+          "https://unityreleases.com/visualizer?domain=Rendering",
+          "true"
+        ],
+        "packageFocus": [
+          "Close",
+          "Show release notes for App UI",
+          0
+        ],
+        "releaseLinks": [
+          "https://unityreleases.com/releases?stream=none&stream=6000.7-lts&stream=6000.3-lts&stream=6000.0-lts&stream=update&stream=beta",
+          "https://unityreleases.com/releases/6000.7.1f1"
+        ],
+        "errors": []
+      },
+      "desktop": {
+        "issue": [
+          1150,
+          1150,
+          "hidden",
+          640
+        ],
+        "comparison": {
+          "axisPx": 12.61328125,
+          "link": 7.567962646484375,
+          "plot": 100.90625,
+          "blocker": 968.296875,
+          "export": 816.296875
+        },
+        "nav": {
+          "first": "skip-link",
+          "skip": "main",
+          "theme": "dark",
+          "missing": "rgb(0, 0, 0)"
+        },
+        "visualizer": [
+          [
+            119,
+            5.4482421875,
+            766
+          ],
+          "https://unityreleases.com/visualizer?domain=Rendering",
+          "true"
+        ],
+        "packageFocus": [
+          "Close",
+          "Show release notes for App UI",
+          0
+        ],
+        "releaseLinks": [
+          "https://unityreleases.com/releases?stream=none&stream=6000.7-lts&stream=6000.3-lts&stream=6000.0-lts&stream=update&stream=beta",
+          "https://unityreleases.com/releases/6000.7.1f1"
+        ],
+        "errors": [
+          [
+            "/compare?from=6000.3.31f1&to=6000.7.1f1",
+            "Minified React error #418"
+          ],
+          [
+            "/releases?stream=none&stream=6000.7-lts&stream=6000.3-lts&stream=6000.0-lts&stream=update&stream=beta",
+            "Minified React error #418"
+          ]
+        ]
+      }
+    },
+    "webkit": {
+      "version": "26.5",
+      "phone": {
+        "issue": [
+          364,
+          400,
+          "hidden",
+          153.078125
+        ],
+        "comparison": {
+          "axisPx": 3.681640625,
+          "link": 2.208984375,
+          "plot": 29.453125,
+          "blocker": 1418.25,
+          "export": 1109.25
+        },
+        "nav": {
+          "first": "",
+          "skip": "",
+          "nav": "lnav__brand",
+          "lock": "",
+          "return": "Open navigation",
+          "theme": "dark",
+          "missing": "rgb(0, 0, 0)"
+        },
+        "errors": [
+          [
+            "/compare?from=6000.3.31f1&to=6000.7.1f1",
+            "Minified React error #418"
+          ]
+        ]
+      },
+      "desktop": {
+        "issue": [
+          1150,
+          1150,
+          "hidden",
+          640
+        ],
+        "comparison": {
+          "axisPx": 12.61328125,
+          "link": 7.567962646484375,
+          "plot": 100.90625,
+          "blocker": 968.015625,
+          "export": 816.015625
+        },
+        "errors": [
+          [
+            "/compare?from=6000.3.31f1&to=6000.7.1f1",
+            "Minified React error #418"
+          ]
+        ]
+      }
+    },
+    "firefox": {
+      "version": "155.0",
+      "phone": {
+        "issue": [
+          364,
+          400,
+          "hidden",
+          153.0833282470703
+        ],
+        "comparison": {
+          "axisPx": 3.681250214576721,
+          "link": 2.23333740234375,
+          "plot": 29.449996948242188,
+          "blocker": 1418.25,
+          "export": 1109.25
+        },
+        "nav": {
+          "first": "skip-link",
+          "skip": "main",
+          "nav": "lnav__brand",
+          "lock": "",
+          "return": "Open navigation",
+          "theme": "dark",
+          "missing": "rgb(0, 0, 0)"
+        },
+        "errors": []
+      },
+      "desktop": {
+        "issue": [
+          1150,
+          1150,
+          "hidden",
+          640
+        ],
+        "comparison": {
+          "axisPx": 12.613636255264282,
+          "link": 7.5833282470703125,
+          "plot": 100.91667175292969,
+          "blocker": 968.316650390625,
+          "export": 816.316650390625
+        },
+        "errors": [
+          [
+            "/compare?from=6000.3.31f1&to=6000.7.1f1",
+            "Minified React error #418"
+          ]
+        ]
+      }
+    }
+  },
+  "issueColumns": "available px, required px, overflow-x, note width px",
+  "familyColumns": "viewport px, document excess px, CLI and Hub card excess px, CLI controls overlap into Hub card px (negative is free space)",
+  "tooling": [
+    [
+      900,
+      0,
+      0,
+      0,
+      801
+    ],
+    [
+      901,
+      0,
+      0,
+      17,
+      -25
+    ],
+    [
+      932,
+      0,
+      0,
+      2,
+      -25
+    ],
+    [
+      1024,
+      0,
+      0,
+      0,
+      -25
+    ],
+    [
+      1025,
+      41,
+      47,
+      83,
+      34
+    ],
+    [
+      1060,
+      24,
+      30,
+      66,
+      17
+    ],
+    [
+      1080,
+      14,
+      20,
+      56,
+      7
+    ],
+    [
+      1100,
+      4,
+      10,
+      46,
+      -3
+    ],
+    [
+      1120,
+      0,
+      0,
+      36,
+      -13
+    ],
+    [
+      1140,
+      0,
+      0,
+      26,
+      -23
+    ],
+    [
+      1160,
+      0,
+      0,
+      16,
+      -25
+    ],
+    [
+      1180,
+      0,
+      0,
+      6,
+      -25
+    ],
+    [
+      1200,
+      0,
+      0,
+      0,
+      -25
+    ],
+    [
+      1240,
+      0,
+      0,
+      0,
+      -25
+    ],
+    [
+      1280,
+      0,
+      0,
+      0,
+      -25
+    ],
+    [
+      1366,
+      0,
+      0,
+      0,
+      -25
+    ],
+    [
+      1440,
+      0,
+      0,
+      0,
+      -25
+    ]
+  ],
+  "packagesColumns": "viewport px, count of IDs extending into version area, widest example with overlap in px (negative is free space)",
+  "packages": [
+    [
+      1025,
+      55,
+      [
+        "com.unity.adaptiveperformance.samsung.android",
+        137
+      ]
+    ],
+    [
+      1120,
+      3,
+      [
+        "com.unity.adaptiveperformance.samsung.android",
+        42
+      ]
+    ],
+    [
+      1280,
+      0,
+      [
+        "com.unity.render-pipelines.high-definition-config",
+        -89
+      ]
+    ],
+    [
+      1440,
+      0,
+      [
+        "com.unity.render-pipelines.high-definition-config",
+        -249
+      ]
+    ]
+  ],
+  "compare": {
+    "390": {
+      "errors": [],
+      "options": 338,
+      "disabled": true,
+      "ms": 798,
+      "url": "https://unityreleases.com/compare?from=6000.3.31f1&to=6000.7.1f1&stream=LTS",
+      "filter": "Close",
+      "return": "filter-trigger",
+      "swapNew": "6000.7.0f1",
+      "swapLink": "/compare?from=6000.7.1f1&to=6000.3.31f1&stream=LTS",
+      "afterSwap": [
+        "6000.7.1f1",
+        "6000.3.31f1"
+      ],
+      "msNote": "Time from Compare click to a visible blockers section in one sample. Includes page loads and test overhead. Options include the placeholder."
+    },
+    "1440": {
+      "errors": [],
+      "options": 338,
+      "disabled": true,
+      "ms": 799,
+      "url": "https://unityreleases.com/compare?from=6000.3.31f1&to=6000.7.1f1&stream=LTS",
+      "filter": "Close",
+      "return": "filter-trigger",
+      "swapNew": "6000.7.0f1",
+      "swapLink": "/compare?from=6000.7.1f1&to=6000.3.31f1&stream=LTS",
+      "afterSwap": [
+        "6000.7.1f1",
+        "6000.3.31f1"
+      ],
+      "msNote": "Time from Compare click to a visible blockers section in one sample. Includes page loads and test overhead. Options include the placeholder."
+    }
+  },
+  "followedHeatStripLinks": [
+    {
+      "index": 50,
+      "href": "/releases/6000.6.0b6",
+      "actual": "/releases/6000.6.0b6",
+      "box": {
+        "x": 171.22265625,
+        "y": 726.025390625,
+        "width": 2.3037109375,
+        "height": 10.942626953125
+      },
+      "metrics": [
+        390,
+        390,
+        390,
+        1,
+        [
+          "score-table",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "index": 95,
+      "href": "/releases/6000.3.27f2",
+      "actual": "/releases/6000.3.27f2",
+      "box": {
+        "x": 289.69921875,
+        "y": 726.025390625,
+        "width": 2.3037109375,
+        "height": 10.942626953125
+      },
+      "metrics": [
+        390,
+        390,
+        390,
+        1,
+        [
+          "score-table",
+          "",
+          ""
+        ]
+      ]
+    },
+    {
+      "index": 75,
+      "href": "/releases/6000.6.3f1",
+      "actual": "/releases/6000.6.3f1",
+      "box": {
+        "x": 237.04296875,
+        "y": 726.025390625,
+        "width": 2.3037109375,
+        "height": 9.21484375
+      },
+      "metrics": [
+        390,
+        390,
+        390,
+        1,
+        [
+          "score-table",
+          "",
+          ""
+        ]
+      ]
+    }
+  ],
+  "releaseRowFirstLinkCheck": [
+    {
+      "stage": "production",
+      "links": [
+        "/releases/6000.7.1f1",
+        "/releases/6000.7.1f1",
+        "https://unity.com/releases/editor/whats-new/6000.7.1f1"
+      ],
+      "hits": [
+        [
+          ".chip",
+          "/releases/6000.7.1f1"
+        ],
+        [
+          "td:nth-child(2) .release-stream",
+          null
+        ],
+        [
+          "td:nth-child(4) .muted",
+          null
+        ],
+        [
+          ".release-action",
+          "https://unity.com/releases/editor/whats-new/6000.7.1f1"
+        ]
+      ],
+      "flags": [
+        50
+      ]
+    },
+    {
+      "stage": "single-link trial",
+      "links": [
+        "/releases/6000.7.1f1",
+        "https://unity.com/releases/editor/whats-new/6000.7.1f1"
+      ],
+      "hits": [
+        [
+          ".chip",
+          "/releases/6000.7.1f1"
+        ],
+        [
+          "td:nth-child(2) .release-stream",
+          "/releases/6000.7.1f1"
+        ],
+        [
+          "td:nth-child(4) .muted",
+          "/releases/6000.7.1f1"
+        ],
+        [
+          ".release-action",
+          "https://unity.com/releases/editor/whats-new/6000.7.1f1"
+        ]
+      ],
+      "flags": []
+    }
+  ],
+  "repeatLoads": [
+    {
+      "route": "diff",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "home",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "diff",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "releases",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "diff",
+      "errors": [
+        "Minified React error #418"
+      ],
+      "shellRemoved": true
+    },
+    {
+      "route": "home",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "diff",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "releases",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "diff",
+      "errors": [
+        "Minified React error #418"
+      ],
+      "shellRemoved": true
+    },
+    {
+      "route": "home",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "diff",
+      "errors": [],
+      "shellRemoved": false
+    },
+    {
+      "route": "releases",
+      "errors": [],
+      "shellRemoved": false
+    }
+  ],
+  "layoutTrials": "Temporary styles and DOM changes only. Page is excess document width in px. tableClip counts overflowing elements among checked tables, tool cards and package IDs. Jump, blockers and first are y positions in CSS pixels.",
+  "trialColumns": "route id, viewport width px, observations",
+  "trials": [
+    [
+      "issue",
+      390,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "issue",
+      320,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "issue",
+      412,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "issue",
+      430,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "family",
+      1025,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "family",
+      1100,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "family",
+      1180,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "family",
+      1280,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "family",
+      1440,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "packages",
+      1025,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "packages",
+      1100,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "packages",
+      1180,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "packages",
+      1280,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "packages",
+      1440,
+      {
+        "page": 0,
+        "tableClip": 0
+      }
+    ],
+    [
+      "diff",
+      390,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "jump": 600.28125,
+        "blockers": 892.78125
+      }
+    ],
+    [
+      "diff",
+      320,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "jump": 640.28125,
+        "blockers": 953.78125
+      }
+    ],
+    [
+      "diff",
+      412,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "jump": 600.28125,
+        "blockers": 874.78125
+      }
+    ],
+    [
+      "diff",
+      430,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "jump": 576.890625,
+        "blockers": 851.390625
+      }
+    ],
+    [
+      "home",
+      390,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "first": 143.796875
+      }
+    ],
+    [
+      "home",
+      320,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "first": 143.796875
+      }
+    ],
+    [
+      "home",
+      412,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "first": 143.796875
+      }
+    ],
+    [
+      "home",
+      430,
+      {
+        "page": 0,
+        "tableClip": 0,
+        "first": 143.796875
+      }
+    ]
+  ],
+  "networkNotes": "First and repeat full navigation in a new Chromium context per route at 412 × 823. No network or CPU throttling. Wire and sizes in bytes, times in milliseconds. Fonts are individual transfer sizes. Shifts list score and affected element, start and end y. These are single samples.",
+  "network": {
+    "home": [
+      {
+        "wire": 789464,
+        "ttfb": 206,
+        "encoded": 35761,
+        "decoded": 176639,
+        "loaded": 604,
+        "lcp": 544,
+        "shifts": [
+          [
+            0.04164066086712073,
+            [
+              [
+                "",
+                134.875,
+                176.875
+              ],
+              [
+                "guide-updated",
+                68,
+                110
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1157,
+        "prefetch": 0,
+        "font": [
+          350544
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 36661,
+        "ttfb": 64,
+        "encoded": 35761,
+        "decoded": 176639,
+        "loaded": 107,
+        "lcp": 88,
+        "shifts": [
+          [
+            0.04164066086712073,
+            [
+              [
+                "",
+                134.875,
+                176.875
+              ],
+              [
+                "guide-updated",
+                68,
+                110
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1157,
+        "prefetch": 0,
+        "font": [
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "diff": [
+      {
+        "wire": 761716,
+        "ttfb": 350,
+        "encoded": 178966,
+        "decoded": 796104,
+        "loaded": 550,
+        "lcp": 528,
+        "shifts": [
+          [
+            0.00005366193383212962,
+            [
+              [
+                "hover-info__trigger",
+                531.28125,
+                531.28125
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4046,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 179266,
+        "ttfb": 236,
+        "encoded": 178966,
+        "decoded": 796104,
+        "loaded": 382,
+        "lcp": 268,
+        "shifts": [],
+        "dialogElements": 565,
+        "dialogVersions": 547,
+        "dialogBytes": 27401,
+        "all": 4043,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "visualizer": [
+      {
+        "wire": 865444,
+        "ttfb": 541,
+        "encoded": 291653,
+        "decoded": 1180091,
+        "loaded": 797,
+        "lcp": 704,
+        "shifts": [
+          [
+            0.00040660273340656307,
+            [
+              [
+                null,
+                668.3125,
+                668.3125
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4462,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 291929,
+        "ttfb": 554,
+        "encoded": 291629,
+        "decoded": 1180069,
+        "loaded": 600,
+        "lcp": 596,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4462,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "guide": [
+      {
+        "wire": 834198,
+        "ttfb": 250,
+        "encoded": 28337,
+        "decoded": 131223,
+        "loaded": 465,
+        "lcp": 384,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1029,
+        "prefetch": 0,
+        "font": [
+          350544
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 30737,
+        "ttfb": 81,
+        "encoded": 28337,
+        "decoded": 131223,
+        "loaded": 130,
+        "lcp": 100,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1029,
+        "prefetch": 0,
+        "font": [
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "release": [
+      {
+        "wire": 823395,
+        "ttfb": 467,
+        "encoded": 242185,
+        "decoded": 992515,
+        "loaded": 815,
+        "lcp": 780,
+        "shifts": [
+          [
+            0.000511002046057926,
+            [
+              [
+                "hover-info__trigger",
+                347.5,
+                347.5
+              ],
+              [
+                null,
+                378.5,
+                378.5
+              ],
+              [
+                "hover-info__trigger",
+                347.5,
+                347.5
+              ],
+              [
+                "chip issue-links__history",
+                693,
+                693
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4034,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 242485,
+        "ttfb": 357,
+        "encoded": 242185,
+        "decoded": 992515,
+        "loaded": 402,
+        "lcp": 396,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4034,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "search": [
+      {
+        "wire": 735967,
+        "ttfb": 337,
+        "encoded": 163383,
+        "decoded": 730333,
+        "loaded": 625,
+        "lcp": 604,
+        "shifts": [
+          [
+            0.00008600314940666356,
+            [
+              [
+                "chip issue-links__history",
+                656.828125,
+                656.828125
+              ]
+            ]
+          ]
+        ],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 3539,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 163683,
+        "ttfb": 272,
+        "encoded": 163383,
+        "decoded": 730333,
+        "loaded": 387,
+        "lcp": 296,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 3539,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "packages": [
+      {
+        "wire": 683979,
+        "ttfb": 195,
+        "encoded": 118863,
+        "decoded": 601159,
+        "loaded": 536,
+        "lcp": 440,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4746,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 119163,
+        "ttfb": 129,
+        "encoded": 118863,
+        "decoded": 601159,
+        "loaded": 179,
+        "lcp": 168,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 4746,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "stats": [
+      {
+        "wire": 504632,
+        "ttfb": 206,
+        "encoded": 19759,
+        "decoded": 114200,
+        "loaded": 484,
+        "lcp": 464,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1047,
+        "prefetch": 0,
+        "font": [
+          350544
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 20060,
+        "ttfb": 222,
+        "encoded": 19760,
+        "decoded": 114200,
+        "loaded": 234,
+        "lcp": 244,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 1047,
+        "prefetch": 0,
+        "font": [
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ],
+    "releases": [
+      {
+        "wire": 632679,
+        "ttfb": 197,
+        "encoded": 59884,
+        "decoded": 296481,
+        "loaded": 396,
+        "lcp": 356,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 2083,
+        "prefetch": 0,
+        "font": [
+          350544,
+          71888
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      },
+      {
+        "wire": 60079,
+        "ttfb": 81,
+        "encoded": 59779,
+        "decoded": 296438,
+        "loaded": 179,
+        "lcp": 180,
+        "shifts": [],
+        "dialogElements": 566,
+        "dialogVersions": 547,
+        "dialogBytes": 27252,
+        "all": 2082,
+        "prefetch": 0,
+        "font": [
+          0,
+          0
+        ],
+        "server": "private, no-cache, no-store, max-age=0, must-revalidate",
+        "ssrDialogB": 27255,
+        "clientVersions": 547
+      }
+    ]
+  }
+}
