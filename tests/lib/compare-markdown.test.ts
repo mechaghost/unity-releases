@@ -12,6 +12,21 @@ describe("compareToMarkdown", () => {
     expect(md).not.toContain("?q=");
   });
 
+  test.each(["by-release", "by-issue"] as const)("keeps UUM-85399 without its removed tracker link in %s exports", mode => {
+    const url = "https://issuetracker.unity3d.com/issues/the-player-does-not-receive-gamepad-input-when-the-window-is-in-the-background";
+    const row = {
+      version: "6000.1.0b4", body: "Changed canRunInBackground to false for Windows Gaming Input gamepads.",
+      issue_ids: ["UUM-85399"], issue_links_json: [{ id: "UUM-85399", url }], release_date: null
+    };
+    const md = compareToMarkdown({
+      fromVersion: "6000.1.0b1", toVersion: row.version,
+      lanes: [{ id: "changes", title: "Changes", mode, totalCount: 1, rows: [row] }]
+    });
+    expect(md).toContain(row.body);
+    expect(md).toContain("UUM-85399 (Source unavailable)");
+    expect(md).not.toContain(url);
+  });
+
   test("explains the limit of cross-line comparisons", () => {
     const md = compareToMarkdown({ fromVersion: "6000.0.85f1", toVersion: "6000.3.0f1", lanes: [] });
     expect(md).toContain("A listed fix is not proof it was included in the target version");

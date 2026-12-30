@@ -48,6 +48,12 @@ test("UUM-54561's stored release-note text and history survive its unavailable s
 
 test.each([
   {
+    issueId: "UUM-85399", version: "6000.1.0b4", area: "Editor",
+    section: "Changes", impact_kind: "change",
+    url: "https://issuetracker.unity3d.com/issues/the-player-does-not-receive-gamepad-input-when-the-window-is-in-the-background",
+    body: "Changed canRunInBackground to false for Windows Gaming Input gamepads since they cannot be used while the application is in background."
+  },
+  {
     issueId: "UUM-67108", version: "6000.0.0b12", area: "License",
     section: "Known Issues", impact_kind: "known_issue",
     url: "https://issuetracker.unity3d.com/issues/hub-crashes-if-the-user-is-marked-as-non-compliant-in-the-genesis-backend",

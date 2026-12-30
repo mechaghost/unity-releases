@@ -1,5 +1,6 @@
 import { groupIssueReports, issueReportsMarkdown, type IssueReportContext } from "./issue-reports/context";
 import { cleanReleaseNoteText, normalizeIssueLinks } from "./release-notes/format";
+import { resolveExternalLink } from "./external-links";
 import { dedupeByIssue, issueGroupKey } from "./diff-grouping";
 import { issueStatusSuffix, type IssueStatus } from "./issue-status";
 
@@ -186,8 +187,9 @@ function issueSuffix(
   rawLinks?: unknown
 ): string {
   if (!id) return "";
-  const href = normalizeIssueLinks([id], rawLinks).find(link => link.id === id)!.url;
-  const link = `[${id}](${href})`;
+  const source = normalizeIssueLinks([id], rawLinks).find(link => link.id === id)!.url;
+  const { href } = resolveExternalLink(source);
+  const link = href ? `[${id}](${href})` : `${id} (Source unavailable)`;
   const status = statuses?.get(id);
   const suffix = status ? issueStatusSuffix(status) : null;
   return suffix ? ` - ${link} (${suffix})` : ` - ${link}`;
