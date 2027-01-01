@@ -27,6 +27,21 @@ describe("compareToMarkdown", () => {
     expect(md).not.toContain(url);
   });
 
+  test.each(["by-release", "by-issue"] as const)("keeps UUM-15361 without its removed tracker link in %s exports", mode => {
+    const url = "https://issuetracker.unity3d.com/issues/unable-to-get-textureoverridesettings-from-buildpipeline-dot-getbuildtargetname-when-trying-to-pass-in-the-platform-string";
+    const row = {
+      version: "2021.3.14f1", body: "Fixed an issue where TextureImporter.GetPlatformTextureSettings would not perform fix-up on the platform string argument correctly.",
+      issue_ids: ["UUM-15361"], issue_links_json: [{ id: "UUM-15361", url }], release_date: null
+    };
+    const md = compareToMarkdown({
+      fromVersion: "2021.3.13f1", toVersion: row.version,
+      lanes: [{ id: "fixes", title: "Fixes", mode, totalCount: 1, rows: [row] }]
+    });
+    expect(md).toContain(row.body);
+    expect(md).toContain("UUM-15361 (Source unavailable)");
+    expect(md).not.toContain(url);
+  });
+
   test("explains the limit of cross-line comparisons", () => {
     const md = compareToMarkdown({ fromVersion: "6000.0.85f1", toVersion: "6000.3.0f1", lanes: [] });
     expect(md).toContain("A listed fix is not proof it was included in the target version");

@@ -48,6 +48,18 @@ test("UUM-54561's stored release-note text and history survive its unavailable s
 
 test.each([
   {
+    issueId: "UUM-15361", version: "2021.3.14f1", area: "Editor",
+    section: "Fixes", impact_kind: "fix",
+    url: "https://issuetracker.unity3d.com/issues/unable-to-get-textureoverridesettings-from-buildpipeline-dot-getbuildtargetname-when-trying-to-pass-in-the-platform-string",
+    body: "Fixed an issue where TextureImporter.GetPlatformTextureSettings would not perform fix-up on the platform string argument correctly."
+  },
+  {
+    issueId: "UUM-15361", version: "2020.3.42f1", area: "Editor",
+    section: "Fixes", impact_kind: "fix",
+    url: "https://issuetracker.unity3d.com/issues/unable-to-get-textureoverridesettings-from-buildpipeline-dot-getbuildtargetname-when-trying-to-pass-in-the-platform-string",
+    body: "Fixed an issue where TextureImporter.GetPlatformTextureSettings would not perform fix-up on the platform string argument correctly."
+  },
+  {
     issueId: "UUM-85399", version: "6000.1.0b4", area: "Editor",
     section: "Changes", impact_kind: "change",
     url: "https://issuetracker.unity3d.com/issues/the-player-does-not-receive-gamepad-input-when-the-window-is-in-the-background",

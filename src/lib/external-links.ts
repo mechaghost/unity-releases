@@ -19,6 +19,9 @@ export const REVIEWED_UNAVAILABLE_LINKS = [
   // 2026-12-30: 6000.1.0b2–b4 cite UUM-85399. Both this slug and Unity's
   // issue ID resolver redirect to /not-found (HTTP 200).
   { url: "https://issuetracker.unity3d.com/issues/the-player-does-not-receive-gamepad-input-when-the-window-is-in-the-background", reason: "Unity Issue Tracker reports that the original issue page was not found." },
+  // 2027-01-01: UUM-15361 is cited by 2021.3.14f1 and 2020.3.42f1.
+  // The original tracker slug and issue resolver lead to /not-found.
+  { url: "https://issuetracker.unity3d.com/issues/unable-to-get-textureoverridesettings-from-buildpipeline-dot-getbuildtargetname-when-trying-to-pass-in-the-platform-string", reason: "Unity Issue Tracker reports that the original issue page was not found." },
   { url: "https://unity.com/blog/unity-plugin-for-codex", reason: "The original article returns 404." },
   { url: "https://docs.unity.com/en-us/asset-transformer-sdk/2026.4/manual", reason: "The original documentation page returns 404." },
   { url: "https://github.com/LukeUnityDev", reason: "The original GitHub profile returns 404." },
